@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -43,6 +43,7 @@ const Cart = () => {
         bestCoupon,
         couponDiscount,
         shippingFee,
+        rawShippingFee,
         rewardPoints,
         maxPointsValue,
         pointsDiscount,
@@ -65,17 +66,16 @@ const Cart = () => {
     );
 
     // Tự động phân loại danh sách coupon thành: Mã giảm giá & Mã freeship (PHẢI KHAI BÁO TRƯỚC EARLY RETURN)
+    const isShippingCoupon = (c) =>
+        Boolean(
+            c &&
+                (c.discountType === "FREESHIP" ||
+                    c.discountType === "SHIPPING" ||
+                    String(c.code || "").toUpperCase().includes("SHIP")),
+        );
+    const shippingDiscounts = (coupons || []).filter(isShippingCoupon);
     const orderDiscounts = (coupons || []).filter(
-        (c) =>
-            c &&
-            (c.discountType === "PERCENT" ||
-                !String(c.code || "").toUpperCase().includes("SHIP")),
-    );
-    const shippingDiscounts = (coupons || []).filter(
-        (c) =>
-            c &&
-            (String(c.code || "").toUpperCase().includes("SHIP") ||
-                c.discountType === "SHIPPING"),
+        (c) => c && !isShippingCoupon(c),
     );
 
     // Fallback dữ liệu mẫu nếu chưa có mã freeship từ DB
@@ -106,23 +106,10 @@ const Cart = () => {
               ];
 
     const eligibleCouponsCount = (coupons || []).filter(
-        (c) => calculateDiscount && calculateDiscount(c, totalAmount) > 0,
+        (c) =>
+            calculateDiscount &&
+            calculateDiscount(c, totalAmount, rawShippingFee) > 0,
     ).length;
-
-    // Tự động tính toán mã tốt nhất cho đơn hàng (LUÔN CHẠY TRƯỚC EARLY RETURN ĐỂ ĐẢM BẢO RULES OF HOOKS)
-    const computedBestCoupon = useMemo(() => {
-        if (!coupons || coupons.length === 0) return null;
-        let maxDisc = 0;
-        let best = null;
-        coupons.forEach((c) => {
-            const disc = calculateDiscount ? calculateDiscount(c, totalAmount) : 0;
-            if (disc > maxDisc) {
-                maxDisc = disc;
-                best = c;
-            }
-        });
-        return best || bestCoupon;
-    }, [coupons, totalAmount, calculateDiscount, bestCoupon]);
 
     if (validItems.length === 0) {
         return (
@@ -148,11 +135,12 @@ const Cart = () => {
 
     // Component render từng Item thẻ khuyến mãi
     const renderCouponCard = (c, isShippingType = false) => {
-        const discountVal = calculateDiscount(c, totalAmount);
+        const discountVal = calculateDiscount(c, totalAmount, rawShippingFee);
         const isEligible = totalAmount >= (c.minOrderValue || 0);
         const isSelected = couponCode === c.code;
-        const isBest =
-            Boolean(computedBestCoupon && computedBestCoupon.id === c.id && discountVal > 0);
+        const isBest = Boolean(
+            bestCoupon && bestCoupon.id === c.id && discountVal > 0,
+        );
         const missingAmount = Math.max(0, (c.minOrderValue || 0) - totalAmount);
         const progressPercent = Math.min(
             100,
@@ -199,11 +187,6 @@ const Cart = () => {
                             Đơn hàng từ {formatPrice(c.minOrderValue)} - Mã:{" "}
                             <strong>{c.code}</strong>
                         </p>
-                        {isBest && (
-                            <span className="coupon-best-tag">
-                                Mã tốt nhất
-                            </span>
-                        )}
                     </div>
 
                     <div className="coupon-expiry-txt">
