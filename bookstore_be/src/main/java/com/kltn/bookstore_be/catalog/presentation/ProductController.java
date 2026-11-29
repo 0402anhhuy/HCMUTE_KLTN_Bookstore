@@ -30,6 +30,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
@@ -174,6 +176,12 @@ public class ProductController {
                     : (product.getCategory() != null ? product.getCategory().getId() : null);
             if (targetCatId == null) {
                 return ResponseEntity.badRequest().body(Map.of("error", "Danh mục không được để trống"));
+            }
+            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+            boolean isAdmin = auth != null && auth.getAuthorities().stream()
+                    .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
+            if (!isAdmin) {
+                product.setStatus(Product.ProductStatus.PENDING);
             }
             Product created = productService.createProduct(product, targetCatId);
             return ResponseEntity.ok(created);
