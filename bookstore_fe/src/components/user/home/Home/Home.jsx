@@ -91,8 +91,6 @@ const Home = () => {
         fetchProducts,
         getOriginalPrice,
         getDiscountPercent,
-        activeTrendTab,
-        setActiveTrendTab,
         trendingProducts,
         timeLeft,
         flashSaleProducts,
@@ -608,35 +606,12 @@ const Home = () => {
                         })()}
                     </div>
 
-                    {/* D. XU HƯỚNG MUA SẮM (TRENDING SECTION VỚI TABS) */}
+                    {/* D. XU HƯỚNG MUA SẮM */}
                     <div className="home-fahasa-section">
                         <div className="home-fahasa-section-header trend-header">
                             <h3 className="home-fahasa-title">
                                 <TrendingUp size={20} color="#0a422d" /> Xu hướng mua sắm
                             </h3>
-                        </div>
-                        <div className="home-tabs-bar">
-                            <button
-                                type="button"
-                                className={`home-tab-btn ${activeTrendTab === "all" ? "active" : ""}`}
-                                onClick={() => setActiveTrendTab("all")}
-                            >
-                                Xu hướng theo ngày
-                            </button>
-                            <button
-                                type="button"
-                                className={`home-tab-btn ${activeTrendTab === "hot" ? "active" : ""}`}
-                                onClick={() => setActiveTrendTab("hot")}
-                            >
-                                Sách Hot - Giảm sốc
-                            </button>
-                            <button
-                                type="button"
-                                className={`home-tab-btn ${activeTrendTab === "bestseller" ? "active" : ""}`}
-                                onClick={() => setActiveTrendTab("bestseller")}
-                            >
-                                Bestseller ngoại văn
-                            </button>
                         </div>
 
                         <div className="home-fahasa-products-grid">
@@ -648,13 +623,7 @@ const Home = () => {
                                     addToCart={addToCart}
                                     formatPrice={formatPrice}
                                     getProductImage={getProductImage}
-                                    showBadge={
-                                        activeTrendTab === "hot"
-                                            ? "Giảm sốc"
-                                            : activeTrendTab === "bestseller"
-                                              ? "Ngoại văn"
-                                              : "Xu hướng"
-                                    }
+                                    showBadge="Xu hướng"
                                     originalPrice={getOriginalPrice(product)}
                                 />
                             ))}
