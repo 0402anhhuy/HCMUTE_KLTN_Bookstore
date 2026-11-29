@@ -12,6 +12,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.kltn.bookstore_be.audit.application.AuditLogService;
+import com.kltn.bookstore_be.catalog.domain.FavoriteProductRepository;
+import com.kltn.bookstore_be.catalog.domain.StockMovementRepository;
 import com.kltn.bookstore_be.identity.domain.OtpToken;
 import com.kltn.bookstore_be.identity.domain.User;
 import com.kltn.bookstore_be.identity.domain.UserRepository;
@@ -19,7 +21,9 @@ import com.kltn.bookstore_be.notification.application.NotificationService;
 import com.kltn.bookstore_be.notification.domain.Notification;
 import com.kltn.bookstore_be.ordering.domain.Cart;
 import com.kltn.bookstore_be.ordering.domain.CartRepository;
+import com.kltn.bookstore_be.ordering.domain.Coupon;
 import com.kltn.bookstore_be.ordering.domain.OrderRepository;
+import com.kltn.bookstore_be.ordering.domain.ReturnRequestRepository;
 import com.kltn.bookstore_be.review.domain.ProductReviewRepository;
 import com.kltn.bookstore_be.identity.domain.OtpTokenRepository;
 import com.kltn.bookstore_be.audit.domain.AuditLogRepository;
@@ -31,6 +35,12 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 public class UserService {
+
+    public static class AccountLockedFallbackException extends RuntimeException {
+        public AccountLockedFallbackException(String message) {
+            super(message);
+        }
+    }
 
     private final UserRepository userRepository;
     private final CartRepository cartRepository;
@@ -44,6 +54,9 @@ public class UserService {
     private final OtpTokenRepository otpTokenRepository;
     private final AuditLogRepository auditLogRepository;
     private final NotificationRepository notificationRepository;
+    private final FavoriteProductRepository favoriteProductRepository;
+    private final ReturnRequestRepository returnRequestRepository;
+    private final StockMovementRepository stockMovementRepository;
 
     @Transactional
     public User register(RegisterRequest request) {
@@ -264,27 +277,40 @@ public class UserService {
         return userRepository.findAll();
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = AccountLockedFallbackException.class)
     public void deleteUserByAdmin(Long id) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Không tìm thấy người dùng với ID: " + id));
 
         boolean hasOrders = !orderRepository.findByUserIdOrderByCreatedAtDesc(id).isEmpty();
         boolean hasReviews = productReviewRepository.existsByUserId(id);
+        boolean hasReturns = returnRequestRepository.existsByUserId(id);
+        boolean hasStockMovements = stockMovementRepository.existsByManagerId(id);
 
-        if (hasOrders || hasReviews) {
+        if (hasOrders || hasReviews || hasReturns || hasStockMovements) {
             user.setStatus(User.UserStatus.LOCKED);
-            user.setLockedReason("Vi phạm ràng buộc dữ liệu: Tài khoản có lịch sử giao dịch/đánh giá.");
+            user.setLockedReason("Vi phạm ràng buộc dữ liệu: Tài khoản có lịch sử giao dịch/đánh giá/kho.");
             user.setLockedAt(LocalDateTime.now());
             userRepository.save(user);
-            throw new RuntimeException("Tài khoản không thể xóa vĩnh viễn do đã có lịch sử. Hệ thống đã tự động khóa tài khoản thay thế.");
+            throw new AccountLockedFallbackException(
+                    "Tài khoản không thể xóa vĩnh viễn do đã có lịch sử. Hệ thống đã tự động khóa tài khoản thay thế."
+            );
         }
 
+        favoriteProductRepository.deleteByUserId(id);
+        for (Coupon coupon : couponRepository.findByUserId(id)) {
+            if (coupon.getUsedCount() != null && coupon.getUsedCount() > 0) {
+                coupon.setUser(null);
+                couponRepository.save(coupon);
+            } else {
+                couponRepository.delete(coupon);
+            }
+        }
         cartRepository.findByUserId(id).ifPresent(cartRepository::delete);
         otpTokenRepository.deleteByUserId(id);
         notificationRepository.deleteByUserId(id);
         auditLogRepository.deleteByUserId(id);
-        
+
         userRepository.delete(user);
     }
 
