@@ -131,4 +131,31 @@ class PromotionServiceTest {
         assertNotNull(created);
         assertEquals(Promotion.PromotionStatus.EXPIRED, overduePromo.getStatus());
     }
+
+    @Test
+    @DisplayName("Lấy CTKM đang hoạt động cho trang chủ - đồng bộ PENDING đã đến giờ sang ACTIVE")
+    void getActivePromotions_syncsPendingDuePromotions() {
+        LocalDateTime now = LocalDateTime.now();
+        Promotion pendingDue = Promotion.builder()
+                .id(5L)
+                .title("Flash Sale vừa bắt đầu")
+                .discountType(Promotion.DiscountType.PERCENT)
+                .discountValue(BigDecimal.valueOf(15))
+                .minOrderValue(BigDecimal.ZERO)
+                .maxDiscountAmount(BigDecimal.ZERO)
+                .usageLimit(100)
+                .usedCount(0)
+                .startDate(now.minusMinutes(2))
+                .endDate(now.plusHours(4))
+                .status(Promotion.PromotionStatus.PENDING)
+                .build();
+
+        when(promotionRepository.findAll()).thenReturn(List.of(pendingDue));
+
+        List<Promotion> active = promotionService.getActivePromotions();
+
+        assertEquals(1, active.size());
+        assertEquals(Promotion.PromotionStatus.ACTIVE, active.get(0).getStatus());
+        verify(promotionRepository).saveAll(anyList());
+    }
 }
