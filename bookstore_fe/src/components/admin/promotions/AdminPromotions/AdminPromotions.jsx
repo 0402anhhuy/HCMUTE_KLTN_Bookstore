@@ -20,6 +20,7 @@ import AdminAddPromotion from "../AdminAddPromotion/AdminAddPromotion";
 import AdminEditPromotion from "../AdminEditPromotion/AdminEditPromotion";
 import AdminViewPromotion from "../AdminViewPromotion/AdminViewPromotion";
 import EmptyState from "@/components/common/EmptyState/EmptyState";
+import AdminPagination from "@/components/common/AdminPagination/AdminPagination";
 import "./AdminPromotions.css";
 
 const AdminPromotions = () => {
@@ -41,6 +42,10 @@ const AdminPromotions = () => {
         typeFilter,
         setTypeFilter,
         filteredPromotions,
+        paginatedPromotions,
+        currentPage,
+        setCurrentPage,
+        totalPages,
         formatDateOnly,
         formatTimeOnly,
         getStatusStyle,
@@ -258,7 +263,7 @@ const AdminPromotions = () => {
                                 </tr>
                             </thead>
                             <tbody>
-                                {filteredPromotions.map((promo) => {
+                                {paginatedPromotions.map((promo) => {
                                     const status = getStatusStyle(promo.status);
                                     const isExpanded = expandedPromoId === promo.id;
                                     const discountLabel =
@@ -442,11 +447,20 @@ const AdminPromotions = () => {
                                 })}
                             </tbody>
                         </table>
+
+                        <AdminPagination
+                            currentPage={currentPage}
+                            totalPages={totalPages}
+                            visibleCount={paginatedPromotions.length}
+                            totalCount={filteredPromotions.length}
+                            itemLabel="chương trình khuyến mãi"
+                            onPageChange={setCurrentPage}
+                        />
                     </div>
 
                     {/* Mobile Cards List View */}
                     <div className="admin-mobile-card-list">
-                        {filteredPromotions.map((promo) => {
+                        {paginatedPromotions.map((promo) => {
                             const status = getStatusStyle(promo.status);
                             const discountLabel =
                                 promo.discountType === "PERCENT"
@@ -517,6 +531,15 @@ const AdminPromotions = () => {
                                 </div>
                             );
                         })}
+
+                        <AdminPagination
+                            currentPage={currentPage}
+                            totalPages={totalPages}
+                            visibleCount={paginatedPromotions.length}
+                            totalCount={filteredPromotions.length}
+                            itemLabel="chương trình khuyến mãi"
+                            onPageChange={setCurrentPage}
+                        />
                     </div>
                 </>
             )}

@@ -16,6 +16,7 @@ import {
 import { useAdminCoupons } from "./useAdminCoupons";
 import AdminEditCoupon from "../AdminEditCoupon/AdminEditCoupon";
 import EmptyState from "@/components/common/EmptyState/EmptyState";
+import AdminPagination from "@/components/common/AdminPagination/AdminPagination";
 import "./AdminCoupons.css";
 
 const AdminCoupons = ({
@@ -39,6 +40,10 @@ const AdminCoupons = ({
         formData,
         handleFormChange,
         filteredCoupons,
+        paginatedCoupons,
+        currentPage,
+        setCurrentPage,
+        totalPages,
         formatPrice,
         handleCreateCoupon,
         handleDeleteCoupon,
@@ -370,7 +375,7 @@ const AdminCoupons = ({
                                 </tr>
                             </thead>
                             <tbody>
-                                {filteredCoupons.map((c) => (
+                                {paginatedCoupons.map((c) => (
                                     <tr key={c.id} className="admin-coupons-row">
                                         <td className="admin-coupons-td">
                                             <div className="admin-coupons-code-wrap">
@@ -451,11 +456,20 @@ const AdminCoupons = ({
                                 ))}
                             </tbody>
                         </table>
+
+                        <AdminPagination
+                            currentPage={currentPage}
+                            totalPages={totalPages}
+                            visibleCount={paginatedCoupons.length}
+                            totalCount={filteredCoupons.length}
+                            itemLabel="mã giảm giá"
+                            onPageChange={setCurrentPage}
+                        />
                     </div>
 
                     {/* Mobile Cards List View */}
                     <div className="admin-mobile-card-list">
-                        {filteredCoupons.map((c) => (
+                        {paginatedCoupons.map((c) => (
                             <div key={c.id} className="admin-card-item">
                                 <div className="admin-card-header">
                                     <div className="admin-coupons-code-wrap">
@@ -532,6 +546,15 @@ const AdminCoupons = ({
                                 </div>
                             </div>
                         ))}
+
+                        <AdminPagination
+                            currentPage={currentPage}
+                            totalPages={totalPages}
+                            visibleCount={paginatedCoupons.length}
+                            totalCount={filteredCoupons.length}
+                            itemLabel="mã giảm giá"
+                            onPageChange={setCurrentPage}
+                        />
                     </div>
                 </>
             )}

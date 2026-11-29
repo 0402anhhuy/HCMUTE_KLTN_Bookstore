@@ -1,0 +1,77 @@
+.admin-shared-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--adm-border, #e2e8f0);
+    background-color: #f8fafc;
+}
+
+.admin-shared-pagination-info {
+    font-size: 0.85rem;
+    color: var(--adm-text-muted, #64748b);
+}
+
+.admin-shared-pagination-info strong {
+    color: var(--adm-text-main, #0f172a);
+}
+
+.admin-shared-pagination-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.admin-shared-page-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: var(--adm-radius-sm, 8px);
+    border: 1px solid var(--adm-border, #e2e8f0);
+    background-color: #ffffff;
+    color: #475569;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-shared-page-btn.arrow {
+    gap: 4px;
+    padding: 0 12px;
+}
+
+.admin-shared-page-btn:hover:not(:disabled) {
+    border-color: var(--adm-primary, #e11d48);
+    color: var(--adm-primary, #e11d48);
+    background-color: var(--adm-primary-subtle, #fff1f2);
+}
+
+.admin-shared-page-btn.active {
+    background-color: var(--adm-primary, #e11d48);
+    border-color: var(--adm-primary, #e11d48);
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.25);
+}
+
+.admin-shared-page-btn:disabled {
+    background-color: #f1f5f9;
+    border-color: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+    .admin-shared-pagination {
+        padding: 14px 16px;
+        justify-content: center;
+        text-align: center;
+    }
+}
