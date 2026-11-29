@@ -237,7 +237,16 @@ export const useHome = (options = {}) => {
             fetchActivePromotions();
             fetchPublishers();
         }, 0);
-        return () => window.clearTimeout(timer);
+        const handleWindowFocus = () => {
+            fetchActivePromotions();
+        };
+        const refreshPromoTimer = window.setInterval(fetchActivePromotions, 60000);
+        window.addEventListener("focus", handleWindowFocus);
+        return () => {
+            window.clearTimeout(timer);
+            window.clearInterval(refreshPromoTimer);
+            window.removeEventListener("focus", handleWindowFocus);
+        };
     }, [fetchCategories, fetchActivePromotions, fetchPublishers]);
 
     useEffect(() => {

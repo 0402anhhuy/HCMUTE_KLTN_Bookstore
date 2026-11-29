@@ -83,8 +83,16 @@ public class PromotionService {
         return Promotion.PromotionStatus.PENDING;
     }
 
+    @Transactional
     public List<Promotion> getActivePromotions() {
-        return promotionRepository.findActivePromotions(LocalDateTime.now());
+        LocalDateTime now = LocalDateTime.now();
+        List<Promotion> promotions = promotionRepository.findAll();
+        syncPromotionStatuses(promotions, now);
+        return promotions.stream()
+                .filter(p -> p.getStatus() == Promotion.PromotionStatus.ACTIVE
+                        && (p.getStartDate() == null || !p.getStartDate().isAfter(now))
+                        && (p.getEndDate() == null || !p.getEndDate().isBefore(now)))
+                .toList();
     }
 
     @Transactional
