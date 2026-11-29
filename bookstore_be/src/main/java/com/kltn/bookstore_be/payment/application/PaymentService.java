@@ -24,6 +24,7 @@ import com.kltn.bookstore_be.payment.domain.PaymentRepository;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,6 +35,8 @@ import java.util.Map;
 @Service
 @RequiredArgsConstructor
 public class PaymentService {
+
+    private static final long VNPAY_EXPIRE_MINUTES = 16L;
 
     private final PaymentRepository paymentRepository;
     private final OrderRepository orderRepository;
@@ -78,9 +81,12 @@ public class PaymentService {
         payment.setTransactionCode(transactionCode);
 
         if ("00".equals(responseCode)) {
+            if (payment.getPaymentStatus() == Payment.PaymentStatus.PAID) {
+                return true;
+            }
             payment.setPaymentStatus(Payment.PaymentStatus.PAID);
             payment.setPaidAt(LocalDateTime.now());
-            
+
             paymentRepository.save(payment);
 
             // Audit & Notify
@@ -95,53 +101,99 @@ public class PaymentService {
             );
             return true;
         } else {
-            payment.setPaymentStatus(Payment.PaymentStatus.FAILED);
-            paymentRepository.save(payment);
-
-            // Cancel order if still in pending status
-            if (order.getStatus() == Order.OrderStatus.pending) {
-                order.setStatus(Order.OrderStatus.cancelled);
-                order.setCancelledReason("Thanh toán qua VNPay không thành công hoặc người dùng hủy giao dịch (Mã lỗi: " + responseCode + ")");
-                order.setCancelledAt(LocalDateTime.now());
-                orderRepository.save(order);
-
-                // Restore inventory stock
-                if (orderItemRepository != null && productService != null) {
-                    List<OrderItem> items = orderItemRepository.findByOrderId(orderId);
-                    for (OrderItem item : items) {
-                        Product product = item.getProduct();
-                        product.setStockQuantity(product.getStockQuantity() + item.getQuantity());
-                        productService.updateProduct(product.getId(), product);
-                    }
-                }
-
-                // Restore reward points
-                if (userRepository != null && order.getPointsUsed() != null && order.getPointsUsed() > 0) {
-                    User customer = order.getUser();
-                    customer.setRewardPoints((customer.getRewardPoints() != null ? customer.getRewardPoints() : 0) + order.getPointsUsed());
-                    userRepository.save(customer);
-                }
-
-                // Restore coupon
-                if (couponRepository != null && order.getCoupon() != null) {
-                    Coupon coupon = order.getCoupon();
-                    if (coupon.getUsedCount() != null && coupon.getUsedCount() > 0) {
-                        coupon.setUsedCount(coupon.getUsedCount() - 1);
-                        couponRepository.save(coupon);
-                    }
-                }
+            if (payment.getPaymentStatus() == Payment.PaymentStatus.FAILED
+                    && order.getStatus() == Order.OrderStatus.cancelled) {
+                return false;
             }
-
-            auditLogService.log(order.getUser(), "PAYMENT_FAILED", "Thanh toán thất bại qua VNPay cho đơn hàng #" + orderId + ", Mã lỗi: " + responseCode);
-            notificationService.createNotification(
-                    order.getUser(),
-                    "Thanh toán thất bại",
-                    "Giao dịch thanh toán qua VNPay cho đơn hàng #" + orderId + " không thành công. Đơn hàng đã được tự động hủy.",
-                    Notification.NotificationType.ORDER,
-                    "orders",
-                    orderId
+            cancelUnpaidVNPayOrder(
+                    order,
+                    payment,
+                    "Thanh toán qua VNPay không thành công hoặc người dùng hủy giao dịch (Mã lỗi: " + responseCode + ")",
+                    "Thanh toán thất bại qua VNPay cho đơn hàng #" + orderId + ", Mã lỗi: " + responseCode,
+                    "Giao dịch thanh toán qua VNPay cho đơn hàng #" + orderId + " không thành công. Đơn hàng đã được tự động hủy."
             );
             return false;
         }
+    }
+
+    @Scheduled(fixedDelay = 60000)
+    @Transactional
+    public void cancelExpiredVNPayOrders() {
+        LocalDateTime cutoff = LocalDateTime.now().minusMinutes(VNPAY_EXPIRE_MINUTES);
+        List<Order> staleOrders = orderRepository.findByStatusAndPaymentMethodAndCreatedAtBefore(
+                Order.OrderStatus.pending,
+                Order.PaymentMethod.VNPAY,
+                cutoff
+        );
+        for (Order order : staleOrders) {
+            Payment payment = paymentRepository.findByOrderId(order.getId()).orElse(null);
+            if (payment != null && payment.getPaymentStatus() != Payment.PaymentStatus.PENDING) {
+                continue;
+            }
+            cancelUnpaidVNPayOrder(
+                    order,
+                    payment,
+                    "Đơn hàng VNPay quá hạn thanh toán (15 phút) nên đã tự động hủy",
+                    "Thanh toán VNPay quá hạn cho đơn hàng #" + order.getId(),
+                    "Đơn hàng #" + order.getId() + " đã bị hủy tự động do quá thời gian thanh toán qua VNPay."
+            );
+        }
+    }
+
+    private void cancelUnpaidVNPayOrder(
+            Order order,
+            Payment payment,
+            String cancelledReason,
+            String auditDescription,
+            String notifMessage
+    ) {
+        if (payment != null) {
+            payment.setPaymentStatus(Payment.PaymentStatus.FAILED);
+            paymentRepository.save(payment);
+        }
+
+        // Cancel order if still in pending status
+        if (order.getStatus() == Order.OrderStatus.pending) {
+            order.setStatus(Order.OrderStatus.cancelled);
+            order.setCancelledReason(cancelledReason);
+            order.setCancelledAt(LocalDateTime.now());
+            orderRepository.save(order);
+
+            // Restore inventory stock
+            if (orderItemRepository != null && productService != null) {
+                List<OrderItem> items = orderItemRepository.findByOrderId(order.getId());
+                for (OrderItem item : items) {
+                    Product product = item.getProduct();
+                    product.setStockQuantity(product.getStockQuantity() + item.getQuantity());
+                    productService.updateProduct(product.getId(), product);
+                }
+            }
+
+            // Restore reward points
+            if (userRepository != null && order.getPointsUsed() != null && order.getPointsUsed() > 0) {
+                User customer = order.getUser();
+                customer.setRewardPoints((customer.getRewardPoints() != null ? customer.getRewardPoints() : 0) + order.getPointsUsed());
+                userRepository.save(customer);
+            }
+
+            // Restore coupon
+            if (couponRepository != null && order.getCoupon() != null) {
+                Coupon coupon = order.getCoupon();
+                if (coupon.getUsedCount() != null && coupon.getUsedCount() > 0) {
+                    coupon.setUsedCount(coupon.getUsedCount() - 1);
+                    couponRepository.save(coupon);
+                }
+            }
+        }
+
+        auditLogService.log(order.getUser(), "PAYMENT_FAILED", auditDescription);
+        notificationService.createNotification(
+                order.getUser(),
+                "Thanh toán thất bại",
+                notifMessage,
+                Notification.NotificationType.ORDER,
+                "orders",
+                order.getId()
+        );
     }
 }

@@ -75,6 +75,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/upload").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/ws/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/payment/vnpay-callback").permitAll()
                         .requestMatchers("/api/v1/admin/**").hasAnyRole("ADMIN", "MANAGER")
                         .anyRequest().authenticated());
 
