@@ -208,5 +208,27 @@ class PaymentServiceTest {
 
             assertThrows(IllegalStateException.class, () -> paymentService.processVNPayCallback(params));
         }
+
+        @Test
+        @DisplayName("Tự động hủy đơn VNPay quá hạn thanh toán chưa có callback và hoàn tồn kho")
+        void cancelExpiredVNPayOrders_cancelsStaleUnpaidOrder() {
+            sampleOrder.setCreatedAt(LocalDateTime.now().minusMinutes(20));
+
+            when(orderRepository.findByStatusAndPaymentMethodAndCreatedAtBefore(
+                    eq(Order.OrderStatus.pending),
+                    eq(Order.PaymentMethod.VNPAY),
+                    any(LocalDateTime.class)))
+                    .thenReturn(java.util.List.of(sampleOrder));
+            when(paymentRepository.findByOrderId(1L)).thenReturn(Optional.of(samplePayment));
+            when(orderItemRepository.findByOrderId(1L)).thenReturn(java.util.List.of());
+
+            paymentService.cancelExpiredVNPayOrders();
+
+            assertEquals(Payment.PaymentStatus.FAILED, samplePayment.getPaymentStatus());
+            assertEquals(Order.OrderStatus.cancelled, sampleOrder.getStatus());
+            verify(paymentRepository).save(samplePayment);
+            verify(orderRepository).save(sampleOrder);
+            verify(auditLogService).log(eq(sampleUser), eq("PAYMENT_FAILED"), anyString());
+        }
     }
 }

@@ -49,7 +49,7 @@ public class PaymentController {
             } else {
                 return ResponseEntity.badRequest().body(Map.of(
                         "status", "failed",
-                        "message", "Thanh toán không thành công.",
+                        "message", "Thanh toán không thành công. Đơn hàng đã được hủy.",
                         "orderId", queryParams.get("vnp_TxnRef")
                 ));
             }
