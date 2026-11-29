@@ -1,16 +1,37 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import api from "@/services/api";
 import { useApp } from "@/context/AppContext";
+import { paginateItems } from "@/utils/pagination";
+
+const USERS_PER_PAGE = 6;
 
 export const useAdminUsers = ({ users = [], showToast }) => {
     const { user: currentUser } = useApp();
-    const [searchTerm, setSearchTerm] = useState("");
+    const [searchTerm, setSearchTermState] = useState("");
     const [updatingId, setUpdatingId] = useState(null);
     const [editingUser, setEditingUser] = useState(null);
     const [activeDropdownId, setActiveDropdownId] = useState(null);
-    const [roleFilter, setRoleFilter] = useState("ALL");
-    const [statusFilter, setStatusFilter] = useState("ALL");
-    const [pointsSort, setPointsSort] = useState("DEFAULT");
+    const [roleFilter, setRoleFilterState] = useState("ALL");
+    const [statusFilter, setStatusFilterState] = useState("ALL");
+    const [pointsSort, setPointsSortState] = useState("DEFAULT");
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const setSearchTerm = (val) => {
+        setSearchTermState(val);
+        setCurrentPage(1);
+    };
+    const setRoleFilter = (val) => {
+        setRoleFilterState(val);
+        setCurrentPage(1);
+    };
+    const setStatusFilter = (val) => {
+        setStatusFilterState(val);
+        setCurrentPage(1);
+    };
+    const setPointsSort = (val) => {
+        setPointsSortState(val);
+        setCurrentPage(1);
+    };
     const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [passwordTargetUser, setPasswordTargetUser] = useState(null);
@@ -32,28 +53,42 @@ export const useAdminUsers = ({ users = [], showToast }) => {
     }, []);
 
     // Lọc và sắp xếp trên localUsers
-    const filteredUsers = localUsers
-        .filter((user) => {
-            const keyword = searchTerm.toLowerCase();
-            const searchRegex =
-                (user.fullName || "").toLowerCase().includes(keyword) ||
-                (user.email || "").toLowerCase().includes(keyword) ||
-                (user.phone || "").toLowerCase().includes(keyword);
+    const filteredUsers = useMemo(
+        () =>
+            localUsers
+                .filter((user) => {
+                    const keyword = searchTerm.toLowerCase();
+                    const searchRegex =
+                        (user.fullName || "").toLowerCase().includes(keyword) ||
+                        (user.email || "").toLowerCase().includes(keyword) ||
+                        (user.phone || "").toLowerCase().includes(keyword);
 
-            const matchRole = roleFilter === "ALL" || user.role === roleFilter;
-            const matchStatus =
-                statusFilter === "ALL" || user.status === statusFilter;
+                    const matchRole =
+                        roleFilter === "ALL" || user.role === roleFilter;
+                    const matchStatus =
+                        statusFilter === "ALL" || user.status === statusFilter;
 
-            return searchRegex && matchRole && matchStatus;
-        })
-        .sort((a, b) => {
-            if (pointsSort === "ASC") {
-                return (a.rewardPoints || 0) - (b.rewardPoints || 0);
-            } else if (pointsSort === "DESC") {
-                return (b.rewardPoints || 0) - (a.rewardPoints || 0);
-            }
-            return 0;
-        });
+                    return searchRegex && matchRole && matchStatus;
+                })
+                .sort((a, b) => {
+                    if (pointsSort === "ASC") {
+                        return (a.rewardPoints || 0) - (b.rewardPoints || 0);
+                    } else if (pointsSort === "DESC") {
+                        return (b.rewardPoints || 0) - (a.rewardPoints || 0);
+                    }
+                    return 0;
+                }),
+        [localUsers, searchTerm, roleFilter, statusFilter, pointsSort],
+    );
+
+    const {
+        items: paginatedUsers,
+        currentPage: safeCurrentPage,
+        totalPages,
+    } = useMemo(
+        () => paginateItems(filteredUsers, currentPage, USERS_PER_PAGE),
+        [filteredUsers, currentPage],
+    );
 
     // 1. Cập nhật trạng thái tức thì
     const handleToggleStatus = async (user) => {
@@ -133,9 +168,11 @@ export const useAdminUsers = ({ users = [], showToast }) => {
     };
 
     const handleResetFilter = () => {
-        setRoleFilter("ALL");
-        setStatusFilter("ALL");
-        setPointsSort("DEFAULT");
+        setSearchTermState("");
+        setRoleFilterState("ALL");
+        setStatusFilterState("ALL");
+        setPointsSortState("DEFAULT");
+        setCurrentPage(1);
     };
 
     return {
@@ -165,6 +202,10 @@ export const useAdminUsers = ({ users = [], showToast }) => {
         localUsers,
         setLocalUsers,
         filteredUsers,
+        paginatedUsers,
+        currentPage: safeCurrentPage,
+        setCurrentPage,
+        totalPages,
         handleToggleStatus,
         handleDeleteUser,
         executeDeleteUser,
