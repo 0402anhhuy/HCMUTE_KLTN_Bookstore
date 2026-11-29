@@ -13,6 +13,9 @@ import {
   X, 
   Package, 
   UserCheck, 
+  Loader2,
+  MapPin,
+  User,
   Truck as TruckIcon
 } from 'lucide-react';
 import api from '../../services/api';
@@ -30,6 +33,25 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
 
   // Selected shipper for viewing orders
   const [selectedShipperForOrders, setSelectedShipperForOrders] = useState(null);
+  const [selectedOrderDetailId, setSelectedOrderDetailId] = useState(null);
+  const [selectedOrderDetail, setSelectedOrderDetail] = useState(null);
+  const [loadingOrderDetail, setLoadingOrderDetail] = useState(false);
+
+  const handleViewOrderDetails = async (orderId) => {
+    setSelectedOrderDetailId(orderId);
+    setLoadingOrderDetail(true);
+    setSelectedOrderDetail(null);
+    try {
+      const response = await api.get(`/orders/${orderId}`);
+      setSelectedOrderDetail(response.data);
+    } catch (error) {
+      console.error(error);
+      showToast('Lỗi khi lấy chi tiết đơn hàng!', 'error');
+      setSelectedOrderDetailId(null);
+    } finally {
+      setLoadingOrderDetail(false);
+    }
+  };
 
   // Modals state for Shippers
   const [showShipperModal, setShowShipperModal] = useState(false);
@@ -1001,11 +1023,12 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
                 <table className="manager-table">
                   <thead>
                     <tr>
-                      <th style={{ width: '14%' }}>MÃ ĐH</th>
-                      <th style={{ width: '26%' }}>KHÁCH HÀNG</th>
-                      <th style={{ width: '28%' }}>ĐỊA CHỈ GIAO HÀNG</th>
-                      <th style={{ width: '16%' }}>TỔNG TIỀN</th>
-                      <th style={{ width: '16%', textAlign: 'center' }}>TRẠNG THÁI</th>
+                      <th style={{ width: '12%' }}>MÃ ĐH</th>
+                      <th style={{ width: '22%' }}>KHÁCH HÀNG</th>
+                      <th style={{ width: '26%' }}>ĐỊA CHỈ GIAO HÀNG</th>
+                      <th style={{ width: '14%' }}>TỔNG TIỀN</th>
+                      <th style={{ width: '14%', textAlign: 'center' }}>TRẠNG THÁI</th>
+                      <th style={{ width: '12%', textAlign: 'right' }}>CHI TIẾT</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1035,12 +1058,24 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
                         <td style={{ textAlign: 'center' }}>
                           {renderOrderStatusBadge(order.status)}
                         </td>
+                        <td style={{ textAlign: 'right' }}>
+                          <button
+                            type="button"
+                            onClick={() => handleViewOrderDetails(order.id)}
+                            className="manager-btn-action view"
+                            title="Xem chi tiết sản phẩm trong đơn"
+                            style={{ width: 'auto', padding: '6px 10px', gap: '4px', fontSize: '0.78rem', fontWeight: 600 }}
+                          >
+                            <Eye size={14} />
+                            <span>Chi tiết</span>
+                          </button>
+                        </td>
                       </tr>
                     ))}
 
                     {orders.filter(o => o.shipper?.id === selectedShipperForOrders.id).length === 0 && (
                       <tr>
-                        <td colSpan={5} style={{ padding: '36px 16px' }}>
+                        <td colSpan={6} style={{ padding: '36px 16px' }}>
                           <EmptyState
                             icon={Package}
                             title="Chưa có đơn hàng nào"
@@ -1083,6 +1118,16 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
                         </span>
                       </div>
                     </div>
+                    <div className="manager-card-footer">
+                      <button
+                        type="button"
+                        onClick={() => handleViewOrderDetails(order.id)}
+                        className="manager-card-btn"
+                      >
+                        <Eye size={14} />
+                        <span>Xem chi tiết đơn hàng</span>
+                      </button>
+                    </div>
                   </div>
                 ))}
 
@@ -1104,6 +1149,163 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
                 onClick={() => setSelectedShipperForOrders(null)}
                 className="manager-btn-secondary"
                 style={{ minHeight: '44px' }}
+              >
+                Đóng
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================================
+          SHIPPER ORDER DETAILS MODAL (PRODUCTS IN ORDER)
+          ========================================================================= */}
+      {selectedOrderDetailId && (
+        <div className="manager-modal-overlay" style={{ zIndex: 1100 }}>
+          <div className="manager-modal-box" style={{ maxWidth: '760px' }}>
+            <div className="manager-modal-header">
+              <h2>Chi tiết đơn hàng #{selectedOrderDetailId}</h2>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedOrderDetailId(null);
+                  setSelectedOrderDetail(null);
+                }}
+                className="manager-modal-close-btn"
+                aria-label="Đóng chi tiết đơn hàng"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="manager-modal-body">
+              {loadingOrderDetail ? (
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '48px 0', gap: '12px', color: 'var(--mgr-text-muted)' }}>
+                  <Loader2 size={32} className="animate-spin" style={{ color: 'var(--mgr-primary)' }} />
+                  <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>Đang tải thông tin đơn hàng...</span>
+                </div>
+              ) : selectedOrderDetail ? (
+                <>
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                    gap: '16px',
+                    backgroundColor: '#f8fafc',
+                    padding: '16px',
+                    borderRadius: 'var(--mgr-radius-lg)',
+                    border: '1px solid var(--mgr-border)'
+                  }}>
+                    <div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--mgr-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700, marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <User size={14} style={{ color: 'var(--mgr-primary)' }} />
+                        Thông tin khách hàng
+                      </div>
+                      <div style={{ fontSize: '0.95rem', color: 'var(--mgr-text-dark)', fontWeight: 700 }}>
+                        {selectedOrderDetail.order?.user?.fullName || 'Khách vãng lai'}
+                      </div>
+                      <div style={{ fontSize: '0.85rem', color: 'var(--mgr-text-muted)', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <Phone size={12} />
+                        {selectedOrderDetail.order?.shippingPhone || selectedOrderDetail.order?.user?.phone || 'Chưa cập nhật'}
+                      </div>
+                    </div>
+
+                    <div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--mgr-text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700, marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <MapPin size={14} style={{ color: 'var(--mgr-primary)' }} />
+                        Địa chỉ &amp; Trạng thái
+                      </div>
+                      <div style={{ fontSize: '0.85rem', color: 'var(--mgr-text-main)', lineHeight: 1.4 }}>
+                        <strong>Địa chỉ:</strong> {selectedOrderDetail.order?.shippingAddress || 'Chưa cung cấp'}
+                      </div>
+                      <div style={{ fontSize: '0.85rem', color: 'var(--mgr-text-main)', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <strong>Trạng thái:</strong> {renderOrderStatusBadge(selectedOrderDetail.order?.status)}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 style={{ fontSize: '0.9rem', color: 'var(--mgr-text-dark)', margin: '0 0 10px 0', fontWeight: 700 }}>
+                      Sản phẩm cần giao ({selectedOrderDetail.items?.length || 0})
+                    </h4>
+                    <div className="manager-table-responsive">
+                      <table className="manager-table" style={{ fontSize: '0.85rem' }}>
+                        <thead>
+                          <tr>
+                            <th style={{ width: '50%' }}>Tên sách</th>
+                            <th style={{ textAlign: 'center' }}>Số lượng</th>
+                            <th style={{ textAlign: 'right' }}>Đơn giá</th>
+                            <th style={{ textAlign: 'right' }}>Tổng</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {(selectedOrderDetail.items || []).map(item => (
+                            <tr key={item.id}>
+                              <td>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                  {item.product?.imageUrl && (
+                                    <img
+                                      src={item.product.imageUrl}
+                                      alt={item.product.name}
+                                      style={{ width: '36px', height: '50px', objectFit: 'cover', borderRadius: '4px', border: '1px solid var(--mgr-border)', flexShrink: 0 }}
+                                    />
+                                  )}
+                                  <span style={{ fontWeight: 600, color: 'var(--mgr-text-dark)' }}>
+                                    {item.product?.name}
+                                  </span>
+                                </div>
+                              </td>
+                              <td style={{ textAlign: 'center', fontWeight: 600 }}>
+                                {item.quantity}
+                              </td>
+                              <td style={{ textAlign: 'right' }}>
+                                {parseFloat(item.unitPrice || 0).toLocaleString('vi-VN')}đ
+                              </td>
+                              <td style={{ textAlign: 'right', fontWeight: 700, color: 'var(--mgr-text-dark)' }}>
+                                {parseFloat(item.subtotal || ((item.unitPrice || 0) * (item.quantity || 0))).toLocaleString('vi-VN')}đ
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', alignSelf: 'flex-end', minWidth: '240px', padding: '0 8px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'var(--mgr-text-muted)' }}>
+                      <span>Tổng tiền hàng:</span>
+                      <span>{parseFloat(selectedOrderDetail.order?.totalAmount || 0).toLocaleString('vi-VN')}đ</span>
+                    </div>
+                    {parseFloat(selectedOrderDetail.order?.discountAmount || 0) > 0 && (
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: '#ef4444' }}>
+                        <span>Giảm giá:</span>
+                        <span>-{parseFloat(selectedOrderDetail.order?.discountAmount).toLocaleString('vi-VN')}đ</span>
+                      </div>
+                    )}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'var(--mgr-text-muted)' }}>
+                      <span>Phí vận chuyển:</span>
+                      <span>{parseFloat(selectedOrderDetail.order?.shippingFee || 0).toLocaleString('vi-VN')}đ</span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.05rem', fontWeight: 800, color: 'var(--mgr-primary)', borderTop: '1px solid var(--mgr-border)', paddingTop: '8px', marginTop: '4px' }}>
+                      <span>Thành tiền:</span>
+                      <span>{parseFloat(selectedOrderDetail.order?.finalAmount || 0).toLocaleString('vi-VN')}đ</span>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div style={{ textAlign: 'center', padding: '24px', color: 'var(--mgr-text-muted)' }}>
+                  Không tìm thấy chi tiết đơn hàng.
+                </div>
+              )}
+            </div>
+
+            <div className="manager-modal-footer">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedOrderDetailId(null);
+                  setSelectedOrderDetail(null);
+                }}
+                className="manager-btn-secondary"
               >
                 Đóng
               </button>
