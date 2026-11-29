@@ -281,6 +281,14 @@ public class ProductService {
                     "products",
                     saved.getId()
             );
+        } else if (saved.getStatus() == Product.ProductStatus.PENDING) {
+            notificationService.notifyManagersAndAdmins(
+                    "Sản phẩm mới chờ duyệt",
+                    "Sách '" + saved.getName() + "' đã được tạo và đang chờ Admin phê duyệt.",
+                    Notification.NotificationType.SYSTEM,
+                    "products",
+                    saved.getId()
+            );
         }
         return saved;
     }

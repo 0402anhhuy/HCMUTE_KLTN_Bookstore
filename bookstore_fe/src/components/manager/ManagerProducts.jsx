@@ -52,6 +52,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [editingProductId, setEditingProductId] = useState(null);
+  const [editingOriginalStatus, setEditingOriginalStatus] = useState('ACTIVE');
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(null);
 
   // Form states
@@ -71,7 +72,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
     language: 'Tiếng Việt',
     stockQuantity: 0,
     imageUrl: '',
-    status: 'ACTIVE',
+    status: 'PENDING',
     categoryId: ''
   });
 
@@ -94,7 +95,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
       language: 'Tiếng Việt',
       stockQuantity: 0,
       imageUrl: '',
-      status: 'ACTIVE',
+      status: 'PENDING',
       categoryId: defaultCategoryId
     });
     setShowAddModal(true);
@@ -148,6 +149,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
 
   const handleOpenEditModal = (product) => {
     setEditingProductId(product.id);
+    setEditingOriginalStatus(product.status || 'ACTIVE');
     setProductForm({
       name: product.name || '',
       author: product.author || '',
@@ -1177,16 +1179,15 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
 
                   <div>
                     <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--mgr-text-main)', marginBottom: '6px' }}>
-                      Trạng thái kinh doanh <span style={{ color: 'var(--mgr-danger)' }}>*</span>
+                      Trạng thái phê duyệt <span style={{ color: 'var(--mgr-danger)' }}>*</span>
                     </label>
                     <select
                       required
+                      disabled
                       value={productForm.status}
-                      onChange={(e) => setProductForm({ ...productForm, status: e.target.value })}
-                      style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: '#ffffff', boxSizing: 'border-box' }}
+                      style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: '#f8fafc', color: 'var(--mgr-text-muted)', cursor: 'not-allowed', boxSizing: 'border-box' }}
                     >
-                      <option value="ACTIVE">Đang bán</option>
-                      <option value="INACTIVE">Tạm ẩn</option>
+                      <option value="PENDING">Chờ Admin duyệt</option>
                     </select>
                   </div>
 
@@ -1485,12 +1486,22 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
                     </label>
                     <select
                       required
+                      disabled={editingOriginalStatus === 'PENDING' || editingOriginalStatus === 'REJECTED'}
                       value={productForm.status}
                       onChange={(e) => setProductForm({ ...productForm, status: e.target.value })}
-                      style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: '#ffffff', boxSizing: 'border-box' }}
+                      style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: (editingOriginalStatus === 'PENDING' || editingOriginalStatus === 'REJECTED') ? '#f8fafc' : '#ffffff', boxSizing: 'border-box' }}
                     >
-                      <option value="ACTIVE">Đang bán</option>
-                      <option value="INACTIVE">Tạm ẩn</option>
+                      {editingOriginalStatus === 'PENDING' || editingOriginalStatus === 'REJECTED' ? (
+                        <>
+                          <option value="PENDING">Chờ Admin duyệt</option>
+                          <option value="REJECTED">Bị từ chối</option>
+                        </>
+                      ) : (
+                        <>
+                          <option value="ACTIVE">Đang bán</option>
+                          <option value="INACTIVE">Tạm ẩn</option>
+                        </>
+                      )}
                     </select>
                   </div>
 
