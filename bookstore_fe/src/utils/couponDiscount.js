@@ -29,16 +29,66 @@ export const calculateCouponDiscount = (
     return coupon.discountValue;
 };
 
-export const findBestCoupon = (coupons, currentSubtotal, rawShipping = 30000) => {
-    if (!Array.isArray(coupons) || coupons.length === 0) return null;
-    let maxDisc = 0;
-    let best = null;
-    coupons.forEach((c) => {
-        const disc = calculateCouponDiscount(c, currentSubtotal, rawShipping);
-        if (disc > maxDisc) {
-            maxDisc = disc;
-            best = c;
-        }
+export const sortCouponsByBestDiscount = (
+    coupons,
+    currentSubtotal,
+    rawShipping = 30000,
+    now = new Date(),
+) => {
+    if (!Array.isArray(coupons) || coupons.length === 0) return [];
+    return [...coupons].sort((a, b) => {
+        const discB = calculateCouponDiscount(b, currentSubtotal, rawShipping, now);
+        const discA = calculateCouponDiscount(a, currentSubtotal, rawShipping, now);
+        if (discB !== discA) return discB - discA;
+
+        const valB = Number(b?.discountValue) || 0;
+        const valA = Number(a?.discountValue) || 0;
+        return valB - valA;
     });
-    return best;
+};
+
+export const findBestCoupon = (
+    coupons,
+    currentSubtotal,
+    rawShipping = 30000,
+    now = new Date(),
+) => {
+    const sorted = sortCouponsByBestDiscount(
+        coupons,
+        currentSubtotal,
+        rawShipping,
+        now,
+    );
+    if (sorted.length === 0) return null;
+    const top = sorted[0];
+    return calculateCouponDiscount(top, currentSubtotal, rawShipping, now) > 0
+        ? top
+        : null;
+};
+
+export const resolveEffectiveCouponCode = ({
+    coupons,
+    subtotal,
+    rawShipping = 30000,
+    manualSelection = null,
+    contextKey = "",
+    now = new Date(),
+}) => {
+    if (manualSelection && manualSelection.contextKey === contextKey) {
+        if (manualSelection.code === "") {
+            return "";
+        }
+        if (manualSelection.code && Array.isArray(coupons)) {
+            const matched = coupons.find((c) => c?.code === manualSelection.code);
+            if (
+                matched &&
+                calculateCouponDiscount(matched, subtotal, rawShipping, now) > 0
+            ) {
+                return matched.code;
+            }
+        }
+    }
+
+    const best = findBestCoupon(coupons, subtotal, rawShipping, now);
+    return best?.code || "";
 };

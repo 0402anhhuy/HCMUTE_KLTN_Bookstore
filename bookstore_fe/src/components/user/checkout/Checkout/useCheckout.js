@@ -2,7 +2,12 @@ import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useApp } from "@/context/AppContext";
 import api from "@/services/api";
-import { calculateCouponDiscount, findBestCoupon } from "@/utils/couponDiscount";
+import {
+    calculateCouponDiscount,
+    findBestCoupon,
+    sortCouponsByBestDiscount,
+    resolveEffectiveCouponCode,
+} from "@/utils/couponDiscount";
 
 const parseAddress = (addrStr, defaultName = "", defaultPhone = "") => {
     if (!addrStr) return { name: defaultName, phone: defaultPhone, address: "" };
@@ -27,6 +32,8 @@ export const useCheckout = () => {
     const navigate = useNavigate();
 
     const initialCoupon = searchParams.get("coupon") || "";
+    const isInitialManualCoupon = searchParams.get("manualCoupon") === "1";
+    const initialManualContext = searchParams.get("manualContext") || "";
     const productId = searchParams.get("productId");
     const qty = parseInt(searchParams.get("qty") || "1", 10);
 
@@ -48,24 +55,15 @@ export const useCheckout = () => {
         () => !user?.address || savedAddresses.length === 0,
     );
     const [paymentMethod, setPaymentMethod] = useState("COD");
-    const [rawCouponCode, setRawCouponCode] = useState(initialCoupon);
-    const [rawCouponInput, setRawCouponInput] = useState(initialCoupon);
-    const [hasManualCoupon, setHasManualCoupon] = useState(!!initialCoupon);
-    const [hasEditedCouponInput, setHasEditedCouponInput] = useState(!!initialCoupon);
-
-    const setCouponCode = (code, isManual = true) => {
-        if (isManual) {
-            setHasManualCoupon(true);
-        }
-        setHasEditedCouponInput(true);
-        setRawCouponCode(code);
-        setRawCouponInput(code);
-    };
-
-    const setCouponInput = (val) => {
-        setHasEditedCouponInput(true);
-        setRawCouponInput(val);
-    };
+    const [manualSelection, setManualSelection] = useState(() =>
+        isInitialManualCoupon && initialCoupon && initialManualContext
+            ? {
+                  contextKey: initialManualContext,
+                  code: initialCoupon.trim().toUpperCase(),
+              }
+            : null,
+    );
+    const [editedCouponInput, setEditedCouponInput] = useState(null);
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
@@ -346,19 +344,56 @@ export const useCheckout = () => {
     };
 
     const rawShippingFee = getShippingFee(addressOnly, subtotal);
+    const checkoutItemsSignature = productId
+        ? `${productId}:${qty}`
+        : checkoutItems.map((item) => `${item.id}:${item.quantity || 1}`).join(",");
+    const currentCheckoutContextKey = `${subtotal}:${rawShippingFee}:${checkoutItemsSignature}`;
 
     const calculateDiscount = calculateCouponDiscount;
 
-    const bestCoupon = useMemo(
-        () => findBestCoupon(coupons, subtotal, rawShippingFee),
+    const sortedCoupons = useMemo(
+        () => sortCouponsByBestDiscount(coupons, subtotal, rawShippingFee),
         [coupons, subtotal, rawShippingFee],
     );
 
-    const couponCode =
-        rawCouponCode || (!hasManualCoupon && bestCoupon ? bestCoupon.code : "");
-    const couponInput = hasEditedCouponInput ? rawCouponInput : couponCode;
+    const bestCoupon = useMemo(
+        () => findBestCoupon(sortedCoupons, subtotal, rawShippingFee),
+        [sortedCoupons, subtotal, rawShippingFee],
+    );
 
-    const activeCouponObj = coupons.find((c) => c.code === couponCode);
+    const couponCode = resolveEffectiveCouponCode({
+        coupons: sortedCoupons,
+        subtotal,
+        rawShipping: rawShippingFee,
+        manualSelection,
+        contextKey: currentCheckoutContextKey,
+    });
+    const couponInput =
+        editedCouponInput &&
+        editedCouponInput.contextKey === currentCheckoutContextKey
+            ? editedCouponInput.value
+            : couponCode;
+
+    const setCouponInput = (val) => {
+        setEditedCouponInput({
+            contextKey: currentCheckoutContextKey,
+            value: val,
+        });
+    };
+
+    const setCouponCode = (code, isManual = true) => {
+        setEditedCouponInput(null);
+        if (isManual) {
+            setManualSelection({
+                contextKey: currentCheckoutContextKey,
+                code: (code || "").trim().toUpperCase(),
+            });
+        } else {
+            setManualSelection(null);
+        }
+    };
+
+    const activeCouponObj = sortedCoupons.find((c) => c.code === couponCode);
     const couponDiscount = calculateDiscount(activeCouponObj, subtotal, rawShippingFee);
     const isFreeshipCoupon = activeCouponObj?.discountType === "FREESHIP";
 
@@ -497,7 +532,7 @@ export const useCheckout = () => {
         handleApplyManualCoupon,
         loading,
         error,
-        coupons,
+        coupons: sortedCoupons,
         usePoints,
         setUsePoints,
         bestCoupon,
@@ -510,6 +545,7 @@ export const useCheckout = () => {
         checkoutItems,
         subtotal,
         shippingFee,
+        rawShippingFee,
         calculateDiscount,
         couponDiscount,
         rewardPoints,

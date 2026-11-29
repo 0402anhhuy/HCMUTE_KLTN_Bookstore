@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
     MapPin,
@@ -60,6 +59,7 @@ const Checkout = () => {
         checkoutItems,
         subtotal,
         shippingFee,
+        rawShippingFee,
         calculateDiscount,
         couponDiscount,
         rewardPoints,
@@ -98,21 +98,6 @@ const Checkout = () => {
     const totalItemsCount = buyNowProduct
         ? (qty || 1)
         : (checkoutItems || []).reduce((acc, item) => acc + (item.quantity || 1), 0);
-
-    // Tự động tính toán mã tốt nhất cho đơn hàng khi thanh toán (LUÔN CHẠY TRƯỚC EARLY RETURN)
-    const computedBestCoupon = useMemo(() => {
-        if (!coupons || coupons.length === 0) return null;
-        let maxDisc = 0;
-        let best = null;
-        coupons.forEach((c) => {
-            const disc = calculateDiscount ? calculateDiscount(c, subtotal) : 0;
-            if (disc > maxDisc) {
-                maxDisc = disc;
-                best = c;
-            }
-        });
-        return best || bestCoupon;
-    }, [coupons, subtotal, calculateDiscount, bestCoupon]);
 
     if (!user) {
         const returnUrl = encodeURIComponent(window.location.pathname + window.location.search);
@@ -691,10 +676,14 @@ const Checkout = () => {
                                     <div className="checkout-voucher-scroll-list">
                                         {coupons.map((c) => {
                                             const discountVal =
-                                                calculateDiscount(c, subtotal);
+                                                calculateDiscount(
+                                                    c,
+                                                    subtotal,
+                                                    rawShippingFee,
+                                                );
                                             const isBest = Boolean(
-                                                computedBestCoupon &&
-                                                computedBestCoupon.id === c.id &&
+                                                bestCoupon &&
+                                                bestCoupon.id === c.id &&
                                                 discountVal > 0,
                                             );
                                             const isEligible = discountVal > 0;
