@@ -16,6 +16,11 @@ import {
 import api from '../../services/api';
 import { useApp } from '../../context/AppContext';
 import {
+  getInitialEditProductStatus,
+  isReviewStatusLocked,
+  resolveManagerProductSaveStatus,
+} from './managerProductForm';
+import {
   buildCategoryTree,
   flattenCategoryTree,
   formatCategoryLabel,
@@ -128,7 +133,9 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
       stockQuantity: parseInt(productForm.stockQuantity, 10) || 0,
       imageUrl: imageList[0] || '',
       imageUrls: imageList,
-      status: productForm.status
+      status: showEditModal
+        ? resolveManagerProductSaveStatus(editingOriginalStatus, productForm.status)
+        : productForm.status
     };
   };
 
@@ -166,7 +173,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
       language: product.language || 'Tiếng Việt',
       stockQuantity: product.stockQuantity ?? 0,
       imageUrl: getImagesList(product.imageUrls || product.imageUrl).join(' || '),
-      status: product.status || 'ACTIVE',
+      status: getInitialEditProductStatus(product.status),
       categoryId: product.category ? product.category.id : ''
     });
     setShowEditModal(true);
@@ -177,7 +184,12 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
     try {
       const payload = buildProductPayload();
       await api.put(`/products/${editingProductId}?categoryId=${productForm.categoryId}`, payload);
-      showToast('Cập nhật thông tin sản phẩm thành công!', 'success');
+      showToast(
+        editingOriginalStatus === 'REJECTED'
+          ? 'Đã gửi lại sản phẩm chờ Admin phê duyệt!'
+          : 'Cập nhật thông tin sản phẩm thành công!',
+        'success'
+      );
       setShowEditModal(false);
       loadData();
     } catch (error) {
@@ -1486,16 +1498,17 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
                     </label>
                     <select
                       required
-                      disabled={editingOriginalStatus === 'PENDING' || editingOriginalStatus === 'REJECTED'}
+                      disabled={isReviewStatusLocked(editingOriginalStatus)}
                       value={productForm.status}
                       onChange={(e) => setProductForm({ ...productForm, status: e.target.value })}
-                      style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: (editingOriginalStatus === 'PENDING' || editingOriginalStatus === 'REJECTED') ? '#f8fafc' : '#ffffff', boxSizing: 'border-box' }}
+                      style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: isReviewStatusLocked(editingOriginalStatus) ? '#f8fafc' : '#ffffff', boxSizing: 'border-box' }}
                     >
-                      {editingOriginalStatus === 'PENDING' || editingOriginalStatus === 'REJECTED' ? (
-                        <>
-                          <option value="PENDING">Chờ Admin duyệt</option>
-                          <option value="REJECTED">Bị từ chối</option>
-                        </>
+                      {isReviewStatusLocked(editingOriginalStatus) ? (
+                        <option value="PENDING">
+                          {editingOriginalStatus === 'REJECTED'
+                            ? 'Gửi lại chờ Admin duyệt'
+                            : 'Chờ Admin duyệt'}
+                        </option>
                       ) : (
                         <>
                           <option value="ACTIVE">Đang bán</option>

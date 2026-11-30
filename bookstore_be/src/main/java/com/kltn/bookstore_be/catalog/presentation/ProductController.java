@@ -166,6 +166,12 @@ public class ProductController {
         }
     }
 
+    private boolean isCurrentUserAdmin() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        return auth != null && auth.getAuthorities().stream()
+                .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
+    }
+
     @PostMapping
     @PreAuthorize("hasRole('MANAGER') or hasRole('ADMIN')")
     public ResponseEntity<?> createProduct(
@@ -177,10 +183,7 @@ public class ProductController {
             if (targetCatId == null) {
                 return ResponseEntity.badRequest().body(Map.of("error", "Danh mục không được để trống"));
             }
-            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-            boolean isAdmin = auth != null && auth.getAuthorities().stream()
-                    .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
-            if (!isAdmin) {
+            if (!isCurrentUserAdmin()) {
                 product.setStatus(Product.ProductStatus.PENDING);
             }
             Product created = productService.createProduct(product, targetCatId);
@@ -199,12 +202,7 @@ public class ProductController {
         try {
             Long targetCatId = categoryId != null ? categoryId
                     : (product.getCategory() != null ? product.getCategory().getId() : null);
-            Product updated;
-            if (targetCatId != null) {
-                updated = productService.updateProduct(id, product, targetCatId);
-            } else {
-                updated = productService.updateProduct(id, product);
-            }
+            Product updated = productService.updateProduct(id, product, targetCatId, isCurrentUserAdmin());
             return ResponseEntity.ok(updated);
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
