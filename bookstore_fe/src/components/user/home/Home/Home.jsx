@@ -91,6 +91,7 @@ const Home = () => {
         fetchProducts,
         getOriginalPrice,
         getDiscountPercent,
+        getSalePrice,
         trendingProducts,
         timeLeft,
         flashSaleProducts,
@@ -225,8 +226,8 @@ const Home = () => {
                                         fetchProducts();
                                     }}
                                     className={`home-category-node-btn ${selectedCategory === ""
-                                            ? "selected"
-                                            : ""
+                                        ? "selected"
+                                        : ""
                                         }`}
                                 >
                                     Tất cả danh mục
@@ -662,17 +663,17 @@ const Home = () => {
                                 })
                                 .slice(0, 8)
                                 .map((cat) => (
-                                <button
-                                    key={cat.id}
-                                    type="button"
-                                    className={`bestseller-tab-btn ${activeBestsellerTab === String(cat.id) ? "active" : ""}`}
-                                    onClick={() =>
-                                        handleBestsellerTabChange(cat.id)
-                                    }
-                                >
-                                    {cat.name}
-                                </button>
-                            ))}
+                                    <button
+                                        key={cat.id}
+                                        type="button"
+                                        className={`bestseller-tab-btn ${activeBestsellerTab === String(cat.id) ? "active" : ""}`}
+                                        onClick={() =>
+                                            handleBestsellerTabChange(cat.id)
+                                        }
+                                    >
+                                        {cat.name}
+                                    </button>
+                                ))}
                         </div>
 
                         {/* 2-Column Interactive Container */}
@@ -805,7 +806,9 @@ const Home = () => {
                                                 <div className="bestseller-detail-price-row">
                                                     <span className="bestseller-detail-price">
                                                         {formatPrice(
-                                                            activeBestseller.price,
+                                                            getSalePrice(
+                                                                activeBestseller,
+                                                            ),
                                                         )}
                                                     </span>
                                                     {getDiscountPercent(activeBestseller) > 0 && getOriginalPrice(activeBestseller) && (
@@ -854,11 +857,10 @@ const Home = () => {
                                                 Mô tả sản phẩm
                                             </h5>
                                             <div
-                                                className={`bestseller-desc-text ${
-                                                    !isBestsellerDescExpanded
-                                                        ? "collapsed"
-                                                        : ""
-                                                }`}
+                                                className={`bestseller-desc-text ${!isBestsellerDescExpanded
+                                                    ? "collapsed"
+                                                    : ""
+                                                    }`}
                                             >
                                                 {formatCleanDescription(
                                                     activeBestseller.description,
@@ -1072,7 +1074,7 @@ const BookCard = ({
     originalPrice,
     isFlashSale,
 }) => {
-    const { discountPercent, computedOriginalPrice, hasDiscount } = resolveBookCardPricing({
+    const { discountPercent, computedOriginalPrice, salePrice, hasDiscount } = resolveBookCardPricing({
         product,
         originalPrice,
         showBadge,
@@ -1130,7 +1132,7 @@ const BookCard = ({
                     <div className="book-card-original-price-placeholder" />
                 )}
                 <span className="book-card-price-val">
-                    {formatPrice(product.price)}
+                    {formatPrice(salePrice)}
                 </span>
             </div>
 
@@ -1176,8 +1178,8 @@ const BookCard = ({
                         {product.averageRating && product.averageRating > 0
                             ? `(${product.averageRating.toFixed(1)})`
                             : product.reviewCount
-                            ? `(${product.reviewCount})`
-                            : "(0)"}
+                                ? `(${product.reviewCount})`
+                                : "(0)"}
                     </span>
                 </div>
                 <button

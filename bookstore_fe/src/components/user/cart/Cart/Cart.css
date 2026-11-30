@@ -279,6 +279,15 @@
     text-decoration: line-through;
 }
 
+.cart-item-discount-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #dc2626;
+    background: #fef2f2;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
 .cart-product-warning {
     font-size: 0.78rem;
     color: #ef4444;

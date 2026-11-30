@@ -143,8 +143,7 @@ public class OrderService {
             }
         }
 
-        // Apply Promotion only to products explicitly listed in active promotion's
-        // applicableProducts
+        // Apply Promotion only to products explicitly listed in active promotion's applicableProducts
         LocalDateTime nowVN = LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh"));
         List<Promotion> promotions = promotionRepository.findActivePromotions(nowVN);
         int singleQty = request.getQuantity() != null ? request.getQuantity() : 1;
@@ -183,8 +182,7 @@ public class OrderService {
             if (coupon.getDiscountType() == Coupon.DiscountType.PERCENT) {
                 couponDiscount = subtotalAfterPromo.multiply(coupon.getDiscountValue())
                         .divide(BigDecimal.valueOf(100), 0, java.math.RoundingMode.HALF_UP);
-                if (coupon.getMaxDiscountAmount() != null
-                        && couponDiscount.compareTo(coupon.getMaxDiscountAmount()) > 0) {
+                if (coupon.getMaxDiscountAmount() != null && couponDiscount.compareTo(coupon.getMaxDiscountAmount()) > 0) {
                     couponDiscount = coupon.getMaxDiscountAmount();
                 }
             } else if (coupon.getDiscountType() == Coupon.DiscountType.FREESHIP) {
@@ -480,17 +478,13 @@ public class OrderService {
                 .orElseThrow(() -> new RuntimeException("Không tìm thấy đơn hàng với ID: " + id));
     }
 
-    private record OrderLineInput(Product product, int quantity) {
-    }
+    private record OrderLineInput(Product product, int quantity) {}
 
-    private record PromotionApplicationResult(BigDecimal discount, Promotion primaryPromotion) {
-    }
+    private record PromotionApplicationResult(BigDecimal discount, Promotion primaryPromotion) {}
 
     /**
-     * Computes Flash Sale discount strictly for items explicitly listed in active
-     * promotion
-     * {@code applicableProducts}, choosing the best qualifying promotion per
-     * product.
+     * Computes Flash Sale discount strictly for items explicitly listed in active promotion
+     * {@code applicableProducts}, choosing the best qualifying promotion per product.
      */
     private PromotionApplicationResult calculatePromotionDiscount(
             Product singleProduct,

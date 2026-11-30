@@ -8,6 +8,11 @@ import {
     sortCouponsByBestDiscount,
     resolveEffectiveCouponCode,
 } from "@/utils/couponDiscount";
+import {
+    buildActivePromoDiscountMap,
+    calculatePromotionCartDiscount,
+    resolveCartItemPromotionPricing,
+} from "@/utils/productPricing";
 
 const parseAddress = (addrStr, defaultName = "", defaultPhone = "") => {
     if (!addrStr) return { name: defaultName, phone: defaultPhone, address: "" };
@@ -58,9 +63,9 @@ export const useCheckout = () => {
     const [manualSelection, setManualSelection] = useState(() =>
         isInitialManualCoupon && initialCoupon && initialManualContext
             ? {
-                  contextKey: initialManualContext,
-                  code: initialCoupon.trim().toUpperCase(),
-              }
+                contextKey: initialManualContext,
+                code: initialCoupon.trim().toUpperCase(),
+            }
             : null,
     );
     const [editedCouponInput, setEditedCouponInput] = useState(null);
@@ -69,6 +74,7 @@ export const useCheckout = () => {
     const [error, setError] = useState("");
 
     const [coupons, setCoupons] = useState([]);
+    const [activePromotions, setActivePromotions] = useState([]);
     const [usePoints, setUsePoints] = useState(
         searchParams.get("usePoints") === "true",
     );
@@ -148,6 +154,12 @@ export const useCheckout = () => {
     }, [showToast]);
 
     useEffect(() => {
+        api.get("/promotions/active")
+            .then((res) => setActivePromotions(res.data || []))
+            .catch(() => setActivePromotions([]));
+    }, []);
+
+    useEffect(() => {
         if (!user) return;
         let active = true;
         Promise.resolve().then(() => {
@@ -204,17 +216,43 @@ export const useCheckout = () => {
         }).format(price || 0);
 
     const cartItemIdsParam = searchParams.get("cartItemIds") || "";
-    const selectedCartItemIds = cartItemIdsParam
-        ? cartItemIdsParam.split(",").map(Number)
-        : [];
+    const selectedCartItemIds = useMemo(
+        () => (cartItemIdsParam ? cartItemIdsParam.split(",").map(Number) : []),
+        [cartItemIdsParam],
+    );
 
-    const checkoutItems = productId
-        ? []
-        : selectedCartItemIds.length > 0
-            ? (cart?.items || []).filter((item) =>
-                item && item.product && selectedCartItemIds.includes(item.id),
-            )
-            : (cart?.items || []).filter((item) => item && item.product);
+    const checkoutItems = useMemo(
+        () =>
+            productId
+                ? []
+                : selectedCartItemIds.length > 0
+                  ? (cart?.items || []).filter(
+                        (item) =>
+                            item && item.product && selectedCartItemIds.includes(item.id),
+                    )
+                  : (cart?.items || []).filter((item) => item && item.product),
+        [productId, cart?.items, selectedCartItemIds],
+    );
+
+    const activeCheckoutLines = useMemo(
+        () =>
+            productId
+                ? buyNowProduct
+                    ? [{ product: buyNowProduct, quantity: qty }]
+                    : []
+                : checkoutItems,
+        [productId, buyNowProduct, qty, checkoutItems],
+    );
+
+    const promoProductMap = useMemo(
+        () => buildActivePromoDiscountMap(activePromotions),
+        [activePromotions],
+    );
+
+    const getCheckoutItemPricing = useCallback(
+        (prod) => resolveCartItemPromotionPricing(prod, promoProductMap),
+        [promoProductMap],
+    );
 
     const subtotal = productId
         ? (buyNowProduct ? (Number(buyNowProduct.price) || 0) * qty : 0)
@@ -222,6 +260,13 @@ export const useCheckout = () => {
             (sum, item) => sum + (Number(item?.product?.price) || 0) * (Number(item?.quantity) || 1),
             0,
         );
+
+    const promotionDiscount = useMemo(
+        () => calculatePromotionCartDiscount(activeCheckoutLines, activePromotions),
+        [activeCheckoutLines, activePromotions],
+    );
+
+    const subtotalAfterPromo = Math.max(0, subtotal - promotionDiscount);
 
     const getShippingFee = (address, amt) => {
         if (amt >= 500000) return 0;
@@ -343,34 +388,34 @@ export const useCheckout = () => {
         return 35000;
     };
 
-    const rawShippingFee = getShippingFee(addressOnly, subtotal);
+    const rawShippingFee = getShippingFee(addressOnly, subtotalAfterPromo);
     const checkoutItemsSignature = productId
         ? `${productId}:${qty}`
         : checkoutItems.map((item) => `${item.id}:${item.quantity || 1}`).join(",");
-    const currentCheckoutContextKey = `${subtotal}:${rawShippingFee}:${checkoutItemsSignature}`;
+    const currentCheckoutContextKey = `${subtotalAfterPromo}:${rawShippingFee}:${checkoutItemsSignature}`;
 
     const calculateDiscount = calculateCouponDiscount;
 
     const sortedCoupons = useMemo(
-        () => sortCouponsByBestDiscount(coupons, subtotal, rawShippingFee),
-        [coupons, subtotal, rawShippingFee],
+        () => sortCouponsByBestDiscount(coupons, subtotalAfterPromo, rawShippingFee),
+        [coupons, subtotalAfterPromo, rawShippingFee],
     );
 
     const bestCoupon = useMemo(
-        () => findBestCoupon(sortedCoupons, subtotal, rawShippingFee),
-        [sortedCoupons, subtotal, rawShippingFee],
+        () => findBestCoupon(sortedCoupons, subtotalAfterPromo, rawShippingFee),
+        [sortedCoupons, subtotalAfterPromo, rawShippingFee],
     );
 
     const couponCode = resolveEffectiveCouponCode({
         coupons: sortedCoupons,
-        subtotal,
+        subtotal: subtotalAfterPromo,
         rawShipping: rawShippingFee,
         manualSelection,
         contextKey: currentCheckoutContextKey,
     });
     const couponInput =
         editedCouponInput &&
-        editedCouponInput.contextKey === currentCheckoutContextKey
+            editedCouponInput.contextKey === currentCheckoutContextKey
             ? editedCouponInput.value
             : couponCode;
 
@@ -394,7 +439,7 @@ export const useCheckout = () => {
     };
 
     const activeCouponObj = sortedCoupons.find((c) => c.code === couponCode);
-    const couponDiscount = calculateDiscount(activeCouponObj, subtotal, rawShippingFee);
+    const couponDiscount = calculateDiscount(activeCouponObj, subtotalAfterPromo, rawShippingFee);
     const isFreeshipCoupon = activeCouponObj?.discountType === "FREESHIP";
 
     // For freeship coupons, discount reduces shipping fee
@@ -407,7 +452,7 @@ export const useCheckout = () => {
     const maxPointsValue = rewardPoints * 1000;
     const remainingAfterCoupon = Math.max(
         0,
-        subtotal + shippingFee - finalCouponDiscount,
+        subtotalAfterPromo + shippingFee - finalCouponDiscount,
     );
     const pointsDiscount = usePoints
         ? Math.min(maxPointsValue, remainingAfterCoupon)
@@ -416,7 +461,7 @@ export const useCheckout = () => {
 
     const total = Math.max(
         0,
-        subtotal + shippingFee - finalCouponDiscount - pointsDiscount,
+        subtotalAfterPromo + shippingFee - finalCouponDiscount - pointsDiscount,
     );
 
     const handlePlaceOrder = async (e) => {
@@ -493,9 +538,9 @@ export const useCheckout = () => {
             showToast?.(`Mã giảm giá "${code}" không tồn tại hoặc đã hết hạn`, "error");
             return;
         }
-        const disc = calculateDiscount(targetCoupon, subtotal, rawShippingFee);
+        const disc = calculateDiscount(targetCoupon, subtotalAfterPromo, rawShippingFee);
         if (disc <= 0) {
-            if (subtotal < targetCoupon.minOrderValue) {
+            if (subtotalAfterPromo < targetCoupon.minOrderValue) {
                 showToast?.(
                     `Đơn hàng chưa đạt mức tối thiểu ${formatPrice(targetCoupon.minOrderValue)} để áp dụng mã này`,
                     "warning",
@@ -544,6 +589,9 @@ export const useCheckout = () => {
         formatPrice,
         checkoutItems,
         subtotal,
+        promotionDiscount,
+        subtotalAfterPromo,
+        getCheckoutItemPricing,
         shippingFee,
         rawShippingFee,
         calculateDiscount,
