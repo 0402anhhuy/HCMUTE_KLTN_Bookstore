@@ -15,6 +15,7 @@ import {
     Award,
 } from "lucide-react";
 import { EmptyState } from "@/components/common/EmptyState";
+import AdminPagination from "@/components/common/AdminPagination/AdminPagination";
 import { useAdminUsers } from "./useAdminUsers";
 import {
     AdminAddUser,
@@ -51,6 +52,10 @@ const AdminUsers = ({ users = [], showToast }) => {
         localUsers,
         setLocalUsers,
         filteredUsers,
+        paginatedUsers,
+        currentPage,
+        setCurrentPage,
+        totalPages,
         handleToggleStatus,
         handleDeleteUser,
         executeDeleteUser,
@@ -268,7 +273,7 @@ const AdminUsers = ({ users = [], showToast }) => {
                                 </tr>
                             </thead>
                             <tbody>
-                                {filteredUsers.map((user) => {
+                                {paginatedUsers.map((user) => {
                                     const initials = (
                                         user.fullName ||
                                         user.email ||
@@ -447,11 +452,20 @@ const AdminUsers = ({ users = [], showToast }) => {
                                 })}
                             </tbody>
                         </table>
+
+                        <AdminPagination
+                            currentPage={currentPage}
+                            totalPages={totalPages}
+                            visibleCount={paginatedUsers.length}
+                            totalCount={filteredUsers.length}
+                            itemLabel="người dùng"
+                            onPageChange={setCurrentPage}
+                        />
                     </div>
 
                     {/* Mobile Card List View */}
                     <div className="admin-mobile-card-list">
-                        {filteredUsers.map((user) => {
+                        {paginatedUsers.map((user) => {
                             const initials = (
                                 user.fullName ||
                                 user.email ||
@@ -578,6 +592,15 @@ const AdminUsers = ({ users = [], showToast }) => {
                                 </div>
                             );
                         })}
+
+                        <AdminPagination
+                            currentPage={currentPage}
+                            totalPages={totalPages}
+                            visibleCount={paginatedUsers.length}
+                            totalCount={filteredUsers.length}
+                            itemLabel="người dùng"
+                            onPageChange={setCurrentPage}
+                        />
                     </div>
                 </>
             )}
