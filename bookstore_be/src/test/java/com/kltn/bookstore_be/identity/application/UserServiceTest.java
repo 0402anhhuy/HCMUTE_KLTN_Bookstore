@@ -1,11 +1,20 @@
 package com.kltn.bookstore_be.identity.application;
 
 import com.kltn.bookstore_be.audit.application.AuditLogService;
+import com.kltn.bookstore_be.audit.domain.AuditLogRepository;
+import com.kltn.bookstore_be.catalog.domain.FavoriteProductRepository;
+import com.kltn.bookstore_be.catalog.domain.StockMovementRepository;
 import com.kltn.bookstore_be.identity.domain.*;
 import com.kltn.bookstore_be.notification.application.NotificationService;
+import com.kltn.bookstore_be.notification.domain.NotificationRepository;
 import com.kltn.bookstore_be.ordering.domain.Cart;
 import com.kltn.bookstore_be.ordering.domain.CartRepository;
+import com.kltn.bookstore_be.ordering.domain.Coupon;
 import com.kltn.bookstore_be.ordering.domain.CouponRepository;
+import com.kltn.bookstore_be.ordering.domain.Order;
+import com.kltn.bookstore_be.ordering.domain.OrderRepository;
+import com.kltn.bookstore_be.ordering.domain.ReturnRequestRepository;
+import com.kltn.bookstore_be.review.domain.ProductReviewRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -15,6 +24,7 @@ import org.mockito.*;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -47,6 +57,30 @@ class UserServiceTest {
 
     @Mock
     private NotificationService notificationService;
+
+    @Mock
+    private OrderRepository orderRepository;
+
+    @Mock
+    private ProductReviewRepository productReviewRepository;
+
+    @Mock
+    private OtpTokenRepository otpTokenRepository;
+
+    @Mock
+    private AuditLogRepository auditLogRepository;
+
+    @Mock
+    private NotificationRepository notificationRepository;
+
+    @Mock
+    private FavoriteProductRepository favoriteProductRepository;
+
+    @Mock
+    private ReturnRequestRepository returnRequestRepository;
+
+    @Mock
+    private StockMovementRepository stockMovementRepository;
 
     private User sampleUser;
     private RegisterRequest registerRequest;
@@ -404,6 +438,57 @@ class UserServiceTest {
 
             assertNotNull(sampleUser.getLastLoginAt());
             verify(userRepository).save(sampleUser);
+        }
+    }
+
+    @Nested
+    @DisplayName("Admin - Xóa người dùng & Dọn ràng buộc khóa ngoại")
+    class DeleteUserTests {
+
+        @Test
+        @DisplayName("User chưa có giao dịch/đánh giá/kho - dọn sạch bảng phụ và xóa vĩnh viễn")
+        void deleteUserByAdmin_noHistory_cleansChildTablesAndDeletesUser() {
+            Cart userCart = Cart.builder().id(10L).user(sampleUser).build();
+            Coupon unusedPersonal = Coupon.builder().id(20L).user(sampleUser).usedCount(0).build();
+            Coupon usedPersonal = Coupon.builder().id(21L).user(sampleUser).usedCount(1).build();
+
+            when(userRepository.findById(1L)).thenReturn(Optional.of(sampleUser));
+            when(orderRepository.findByUserIdOrderByCreatedAtDesc(1L)).thenReturn(List.of());
+            when(productReviewRepository.existsByUserId(1L)).thenReturn(false);
+            when(returnRequestRepository.existsByUserId(1L)).thenReturn(false);
+            when(stockMovementRepository.existsByManagerId(1L)).thenReturn(false);
+            when(couponRepository.findByUserId(1L)).thenReturn(List.of(unusedPersonal, usedPersonal));
+            when(cartRepository.findByUserId(1L)).thenReturn(Optional.of(userCart));
+
+            userService.deleteUserByAdmin(1L);
+
+            verify(favoriteProductRepository).deleteByUserId(1L);
+            verify(couponRepository).delete(unusedPersonal);
+            assertNull(usedPersonal.getUser());
+            verify(couponRepository).save(usedPersonal);
+            verify(cartRepository).delete(userCart);
+            verify(otpTokenRepository).deleteByUserId(1L);
+            verify(notificationRepository).deleteByUserId(1L);
+            verify(auditLogRepository).deleteByUserId(1L);
+            verify(userRepository).delete(sampleUser);
+        }
+
+        @Test
+        @DisplayName("User đã có lịch sử đơn hàng - khóa tài khoản không rollback")
+        void deleteUserByAdmin_withOrders_locksAccountAndThrowsNoRollbackException() {
+            when(userRepository.findById(1L)).thenReturn(Optional.of(sampleUser));
+            when(orderRepository.findByUserIdOrderByCreatedAtDesc(1L)).thenReturn(List.of(Order.builder().id(99L).build()));
+
+            UserService.AccountLockedFallbackException ex = assertThrows(
+                    UserService.AccountLockedFallbackException.class,
+                    () -> userService.deleteUserByAdmin(1L)
+            );
+
+            assertTrue(ex.getMessage().contains("tự động khóa"));
+            assertEquals(User.UserStatus.LOCKED, sampleUser.getStatus());
+            assertNotNull(sampleUser.getLockedAt());
+            verify(userRepository).save(sampleUser);
+            verify(userRepository, never()).delete(any());
         }
     }
 }

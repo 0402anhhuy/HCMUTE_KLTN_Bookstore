@@ -10,4 +10,5 @@ public interface FavoriteProductRepository extends JpaRepository<FavoriteProduct
     List<FavoriteProduct> findByUserId(Long userId);
     Optional<FavoriteProduct> findByUserIdAndProductId(Long userId, Long productId);
     void deleteByUserIdAndProductId(Long userId, Long productId);
+    void deleteByUserId(Long userId);
 }
