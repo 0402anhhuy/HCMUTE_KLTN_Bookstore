@@ -20,14 +20,22 @@ public class CloudinaryConfig {
 
     @Bean
     public Cloudinary cloudinary() {
-        if (cloudName == null || cloudName.isBlank() || "YOUR_CLOUD_NAME".equals(cloudName)) {
+        if (isPlaceholderOrBlank(cloudName) || isPlaceholderOrBlank(apiKey) || isPlaceholderOrBlank(apiSecret)) {
             return null;
         }
         return new Cloudinary(ObjectUtils.asMap(
-                "cloud_name", cloudName,
-                "api_key", apiKey,
-                "api_secret", apiSecret,
+                "cloud_name", cloudName.trim(),
+                "api_key", apiKey.trim(),
+                "api_secret", apiSecret.trim(),
                 "secure", true
         ));
+    }
+
+    private boolean isPlaceholderOrBlank(String value) {
+        if (value == null || value.isBlank()) {
+            return true;
+        }
+        String normalized = value.trim().toLowerCase();
+        return normalized.startsWith("your_") || "your-cloud-name".equals(normalized);
     }
 }

@@ -111,7 +111,6 @@ export const useHome = (options = {}) => {
             : readCache(productsCache, "default") === null,
     );
 
-    const [activeTrendTab, setActiveTrendTab] = useState("all");
     const [activePromotions, setActivePromotions] = useState([]);
     const [activeBestsellerTab, setActiveBestsellerTab] = useState("all");
     const [flashSaleEndsAt, setFlashSaleEndsAt] = useState(() =>
@@ -238,7 +237,16 @@ export const useHome = (options = {}) => {
             fetchActivePromotions();
             fetchPublishers();
         }, 0);
-        return () => window.clearTimeout(timer);
+        const handleWindowFocus = () => {
+            fetchActivePromotions();
+        };
+        const refreshPromoTimer = window.setInterval(fetchActivePromotions, 60000);
+        window.addEventListener("focus", handleWindowFocus);
+        return () => {
+            window.clearTimeout(timer);
+            window.clearInterval(refreshPromoTimer);
+            window.removeEventListener("focus", handleWindowFocus);
+        };
     }, [fetchCategories, fetchActivePromotions, fetchPublishers]);
 
     useEffect(() => {
@@ -505,39 +513,11 @@ export const useHome = (options = {}) => {
         return getProductOriginalPrice(product);
     };
 
-    // Dữ liệu cho phần Xu hướng mua sắm phản hồi theo từng tab
+    // Dữ liệu cho phần Xu hướng mua sắm
     const trendingProducts = useMemo(() => {
         if (!products || products.length === 0) return [];
-
-        if (activeTrendTab === "hot") {
-            // Sách Hot - Giảm sốc: sắp xếp giảm giá cao nhất
-            return [...products]
-                .sort((a, b) => getDiscountPercent(b) - getDiscountPercent(a))
-                .slice(0, 10);
-        }
-
-        if (activeTrendTab === "bestseller") {
-            // Bestseller ngoại văn: lọc sách tiếng Anh / ngoại văn
-            const foreign = products.filter((p) => {
-                const lang = (p.language || "").toLowerCase();
-                const cat = (p.category?.name || "").toLowerCase();
-                return (
-                    lang.includes("anh") ||
-                    lang.includes("english") ||
-                    lang.includes("ngoại") ||
-                    cat.includes("ngoại văn") ||
-                    cat.includes("foreign")
-                );
-            });
-            if (foreign.length >= 4) {
-                return foreign.slice(0, 10);
-            }
-            return [...products].reverse().slice(0, 10);
-        }
-
-        // Tab "all": Xu hướng theo ngày
         return products.slice(0, 10);
-    }, [activeTrendTab, products]);
+    }, [products]);
 
     const handleClearFilters = () => {
         setSearchParams({});
@@ -751,8 +731,6 @@ export const useHome = (options = {}) => {
         formatPrice,
         getProductImage,
         fetchProducts,
-        activeTrendTab,
-        setActiveTrendTab,
         trendingProducts,
         activeBestsellerTab,
         setActiveBestsellerTab,

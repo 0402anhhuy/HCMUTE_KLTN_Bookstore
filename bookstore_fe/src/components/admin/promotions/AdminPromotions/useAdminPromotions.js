@@ -1,7 +1,10 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { promotionService } from "@/services/promotionService";
 import { useApp } from "@/context/AppContext";
 import { getEffectivePromotionStatus } from "@/utils/productPricing";
+import { paginateItems } from "@/utils/pagination";
+
+const PROMOTIONS_PER_PAGE = 5;
 
 export const useAdminPromotions = () => {
     const { showToast } = useApp();
@@ -12,9 +15,23 @@ export const useAdminPromotions = () => {
     const [deletingPromotion, setDeletingPromotion] = useState(null);
     const [viewingPromotionId, setViewingPromotionId] = useState(null);
     const [expandedPromoId, setExpandedPromoId] = useState(null);
-    const [searchTerm, setSearchTerm] = useState("");
-    const [statusFilter, setStatusFilter] = useState("ALL");
-    const [typeFilter, setTypeFilter] = useState("ALL");
+    const [searchTerm, setSearchTermState] = useState("");
+    const [statusFilter, setStatusFilterState] = useState("ALL");
+    const [typeFilter, setTypeFilterState] = useState("ALL");
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const setSearchTerm = (val) => {
+        setSearchTermState(val);
+        setCurrentPage(1);
+    };
+    const setStatusFilter = (val) => {
+        setStatusFilterState(val);
+        setCurrentPage(1);
+    };
+    const setTypeFilter = (val) => {
+        setTypeFilterState(val);
+        setCurrentPage(1);
+    };
 
     const toggleExpandRow = (id) => {
         setExpandedPromoId((prev) => (prev === id ? null : id));
@@ -149,12 +166,13 @@ export const useAdminPromotions = () => {
     };
 
     const handleResetFilter = () => {
-        setSearchTerm("");
-        setStatusFilter("ALL");
-        setTypeFilter("ALL");
+        setSearchTermState("");
+        setStatusFilterState("ALL");
+        setTypeFilterState("ALL");
+        setCurrentPage(1);
     };
 
-    const filteredPromotions = promotions.filter((promo) => {
+    const filteredPromotions = useMemo(() => promotions.filter((promo) => {
         const keyword = searchTerm.toLowerCase();
         const matchSearch = (promo.title || "").toLowerCase().includes(keyword);
         const matchStatus =
@@ -163,7 +181,16 @@ export const useAdminPromotions = () => {
             typeFilter === "ALL" || promo.discountType === typeFilter;
 
         return matchSearch && matchStatus && matchType;
-    });
+    }), [promotions, searchTerm, statusFilter, typeFilter]);
+
+    const {
+        items: paginatedPromotions,
+        currentPage: safeCurrentPage,
+        totalPages,
+    } = useMemo(
+        () => paginateItems(filteredPromotions, currentPage, PROMOTIONS_PER_PAGE),
+        [filteredPromotions, currentPage],
+    );
 
     const stats = {
         total: promotions.length,
@@ -197,6 +224,10 @@ export const useAdminPromotions = () => {
         typeFilter,
         setTypeFilter,
         filteredPromotions,
+        paginatedPromotions,
+        currentPage: safeCurrentPage,
+        setCurrentPage,
+        totalPages,
         formatDateTime,
         formatDateOnly,
         formatTimeOnly,

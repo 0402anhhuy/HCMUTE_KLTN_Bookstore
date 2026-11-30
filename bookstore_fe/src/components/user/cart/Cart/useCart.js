@@ -7,7 +7,12 @@ import {
     getProductDiscountPercent,
     getProductOriginalPrice,
 } from "@/utils/productPricing";
-import { calculateCouponDiscount, findBestCoupon } from "@/utils/couponDiscount";
+import {
+    calculateCouponDiscount,
+    findBestCoupon,
+    sortCouponsByBestDiscount,
+    resolveEffectiveCouponCode,
+} from "@/utils/couponDiscount";
 
 export const useCart = () => {
     const {
@@ -20,8 +25,7 @@ export const useCart = () => {
         fetchCart,
     } = useApp();
     const navigate = useNavigate();
-    const [rawCouponCode, setRawCouponCode] = useState("");
-    const [hasManualCoupon, setHasManualCoupon] = useState(false);
+    const [manualSelection, setManualSelection] = useState(null);
 
     useEffect(() => {
         let active = true;
@@ -32,13 +36,6 @@ export const useCart = () => {
             active = false;
         };
     }, [fetchCart]);
-
-    const setCouponCode = (code, isManual = true) => {
-        if (isManual) {
-            setHasManualCoupon(true);
-        }
-        setRawCouponCode(code);
-    };
     const [usePoints, setUsePoints] = useState(false);
     const [deselectedIds, setDeselectedIds] = useState(() => new Set());
 
@@ -187,15 +184,6 @@ export const useCart = () => {
 
     const calculateDiscount = calculateCouponDiscount;
 
-    const bestCoupon = useMemo(
-        () => findBestCoupon(coupons, totalAmount),
-        [coupons, totalAmount],
-    );
-
-    const couponCode =
-        rawCouponCode || (!hasManualCoupon && bestCoupon ? bestCoupon.code : "");
-
-    const activeCouponObj = coupons.find((c) => c?.code === couponCode);
     const savedAddresses =
         user && user.address ? user.address.split(" || ").filter(Boolean) : [];
     const defaultAddress = savedAddresses[0] || "";
@@ -320,9 +308,53 @@ export const useCart = () => {
         return 35000;
     };
 
+    const selectedItemsSignature = (cart?.items || [])
+        .filter((item) => item && item.product && activeSelectedItemIds.has(item.id))
+        .map((item) => `${item.id}:${item.quantity || 0}`)
+        .join(",");
     const hasSelectedItems = activeSelectedItemIds && activeSelectedItemIds.size > 0;
     const rawShippingFee = hasSelectedItems ? getShippingFee(defaultAddress, totalAmount) : 0;
-    const couponDiscount = hasSelectedItems ? calculateDiscount(activeCouponObj, totalAmount, rawShippingFee) : 0;
+    const cartContextKey = `${hasSelectedItems ? totalAmount : 0}:${rawShippingFee}:${selectedItemsSignature}`;
+
+    // Sắp xếp mã giảm giá: ưu tiên các mã áp dụng được và có mức giảm cao nhất lên đầu
+    const sortedCoupons = useMemo(
+        () => sortCouponsByBestDiscount(coupons, totalAmount, rawShippingFee),
+        [coupons, totalAmount, rawShippingFee],
+    );
+
+    const bestCoupon = useMemo(
+        () =>
+            hasSelectedItems
+                ? findBestCoupon(sortedCoupons, totalAmount, rawShippingFee)
+                : null,
+        [sortedCoupons, hasSelectedItems, totalAmount, rawShippingFee],
+    );
+
+    const couponCode = hasSelectedItems
+        ? resolveEffectiveCouponCode({
+              coupons: sortedCoupons,
+              subtotal: totalAmount,
+              rawShipping: rawShippingFee,
+              manualSelection,
+              contextKey: cartContextKey,
+          })
+        : "";
+
+    const setCouponCode = (code, isManual = true) => {
+        if (isManual) {
+            setManualSelection({
+                contextKey: cartContextKey,
+                code: (code || "").trim().toUpperCase(),
+            });
+        } else {
+            setManualSelection(null);
+        }
+    };
+
+    const activeCouponObj = sortedCoupons.find((c) => c?.code === couponCode);
+    const couponDiscount = hasSelectedItems
+        ? calculateDiscount(activeCouponObj, totalAmount, rawShippingFee)
+        : 0;
     const isFreeshipCoupon = activeCouponObj?.discountType === "FREESHIP";
 
     // For freeship coupons, discount is deducted from shipping fee
@@ -369,6 +401,10 @@ export const useCart = () => {
         const params = [];
         if (couponCode.trim()) {
             params.push(`coupon=${encodeURIComponent(couponCode.trim())}`);
+            if (manualSelection && manualSelection.contextKey === cartContextKey) {
+                params.push("manualCoupon=1");
+                params.push(`manualContext=${encodeURIComponent(cartContextKey)}`);
+            }
         }
         if (usePoints) {
             params.push(`usePoints=true`);
@@ -393,24 +429,23 @@ export const useCart = () => {
     };
 
     const handleApplyCouponFromModal = (code) => {
-        setCouponCode(code);
+        const normalized = String(code || "").trim().toUpperCase();
+        if (!normalized) return;
+        const target = sortedCoupons.find(
+            (c) => String(c?.code || "").toUpperCase() === normalized,
+        );
+        if (!target) {
+            showToast?.(`Mã khuyến mãi "${normalized}" không tồn tại hoặc đã hết hạn`, "error");
+            return;
+        }
+        if (calculateDiscount(target, totalAmount, rawShippingFee) <= 0) {
+            showToast?.(`Đơn hàng chưa đủ điều kiện áp dụng mã "${normalized}"`, "error");
+            return;
+        }
+        setCouponCode(target.code, true);
         closeCouponModal();
-        showToast?.(`Đã áp dụng mã ${code}`, "success");
+        showToast?.(`Đã áp dụng mã ${target.code}`, "success");
     };
-
-    // Sắp xếp mã giảm giá: ưu tiên các mã áp dụng được và có mức giảm cao nhất lên đầu
-    const sortedCoupons = useMemo(() => {
-        if (!coupons || coupons.length === 0) return [];
-        return [...coupons].sort((a, b) => {
-            const discB = calculateCouponDiscount(b, totalAmount, rawShippingFee);
-            const discA = calculateCouponDiscount(a, totalAmount, rawShippingFee);
-            if (discB !== discA) return discB - discA;
-
-            const valB = Number(b.discountValue) || 0;
-            const valA = Number(a.discountValue) || 0;
-            return valB - valA;
-        });
-    }, [coupons, totalAmount, rawShippingFee]);
 
     return {
         cart,
@@ -432,6 +467,7 @@ export const useCart = () => {
         bestCoupon,
         couponDiscount,
         shippingFee,
+        rawShippingFee,
         rewardPoints,
         maxPointsValue,
         pointsDiscount,

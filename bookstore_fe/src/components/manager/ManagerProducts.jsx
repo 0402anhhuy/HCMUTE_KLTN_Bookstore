@@ -25,6 +25,12 @@ import {
 import CategorySelector from '../common/CategorySelector/CategorySelector';
 import EmptyState from '../common/EmptyState/EmptyState';
 import { exportToCSV } from '../../utils/exportUtils';
+import {
+  MAX_PRODUCT_IMAGES,
+  parseProductImages,
+  mergeProductImages,
+  removeProductImageAt,
+} from '../../utils/productImages';
 
 const ManagerProducts = ({ products = [], categories = [], loadData }) => {
   const { showToast } = useApp();
@@ -46,6 +52,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [editingProductId, setEditingProductId] = useState(null);
+  const [editingOriginalStatus, setEditingOriginalStatus] = useState('ACTIVE');
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(null);
 
   // Form states
@@ -65,7 +72,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
     language: 'Tiếng Việt',
     stockQuantity: 0,
     imageUrl: '',
-    status: 'ACTIVE',
+    status: 'PENDING',
     categoryId: ''
   });
 
@@ -88,7 +95,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
       language: 'Tiếng Việt',
       stockQuantity: 0,
       imageUrl: '',
-      status: 'ACTIVE',
+      status: 'PENDING',
       categoryId: defaultCategoryId
     });
     setShowAddModal(true);
@@ -100,14 +107,10 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
     return Number.isNaN(parsed) ? null : parsed;
   };
 
-  const getImagesList = (urlStr) => {
-    if (!urlStr) return [];
-    if (Array.isArray(urlStr)) return urlStr.filter(Boolean);
-    return String(urlStr).split('||').map(s => s.trim()).filter(Boolean);
-  };
+  const getImagesList = (urlStr) => parseProductImages(urlStr);
 
   const buildProductPayload = () => {
-    const imageList = getImagesList(productForm.imageUrl);
+    const imageList = getImagesList(productForm.imageUrl).slice(0, MAX_PRODUCT_IMAGES);
     return {
       name: productForm.name,
       author: productForm.author,
@@ -146,6 +149,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
 
   const handleOpenEditModal = (product) => {
     setEditingProductId(product.id);
+    setEditingOriginalStatus(product.status || 'ACTIVE');
     setProductForm({
       name: product.name || '',
       author: product.author || '',
@@ -199,40 +203,203 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
   };
 
   const handleImageUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
+    const selectedFiles = Array.from(e.target.files || []);
+    if (selectedFiles.length === 0) return;
 
-    const formData = new FormData();
-    formData.append('file', file);
+    const currentList = getImagesList(productForm.imageUrl);
+    const remainingSlots = MAX_PRODUCT_IMAGES - currentList.length;
+
+    if (remainingSlots <= 0) {
+      showToast(`Mỗi sản phẩm chỉ được tải lên tối đa ${MAX_PRODUCT_IMAGES} ảnh!`, 'warning');
+      e.target.value = '';
+      return;
+    }
+
+    const filesToUpload = selectedFiles.slice(0, remainingSlots);
+    const skippedCount = selectedFiles.length - filesToUpload.length;
 
     setUploadingImage(true);
     try {
-      const response = await api.post('/upload', formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
+      const uploadedUrls = await Promise.all(
+        filesToUpload.map(async (file) => {
+          const formData = new FormData();
+          formData.append('file', file);
+          const response = await api.post('/upload', formData, {
+            headers: {
+              'Content-Type': 'multipart/form-data',
+            },
+          });
+          return response.data?.url;
+        }),
+      );
+
+      const validUrls = uploadedUrls.filter(Boolean);
+      const merged = mergeProductImages(currentList, validUrls, MAX_PRODUCT_IMAGES);
+      setProductForm((prev) => {
+        const latestMerged = mergeProductImages(prev.imageUrl, validUrls, MAX_PRODUCT_IMAGES);
+        return { ...prev, imageUrl: latestMerged.images.join(' || ') };
       });
-      const newUrl = response.data.url;
-      setProductForm(prev => {
-        const currentList = getImagesList(prev.imageUrl);
-        const newList = [...currentList, newUrl];
-        return { ...prev, imageUrl: newList.join(' || ') };
-      });
-      showToast('Tải ảnh lên thành công!', 'success');
+
+      if (skippedCount > 0 || merged.truncatedCount > 0) {
+        showToast(
+          `Đã tải ${validUrls.length} ảnh (giới hạn tối đa ${MAX_PRODUCT_IMAGES} ảnh/sản phẩm).`,
+          'warning',
+        );
+      } else {
+        showToast(`Tải thành công ${validUrls.length} ảnh!`, 'success');
+      }
     } catch (err) {
       console.error(err);
       showToast(err.response?.data?.error || 'Lỗi khi tải ảnh lên!', 'error');
     } finally {
       setUploadingImage(false);
+      e.target.value = '';
     }
   };
 
   const handleRemoveImage = (index) => {
-    setProductForm(prev => {
-      const currentList = getImagesList(prev.imageUrl);
-      const newList = currentList.filter((_, idx) => idx !== index);
-      return { ...prev, imageUrl: newList.join(' || ') };
-    });
+    setProductForm(prev => ({
+      ...prev,
+      imageUrl: removeProductImageAt(prev.imageUrl, index),
+    }));
+  };
+
+  const handleImageUrlInputChange = (value) => {
+    const parsed = getImagesList(value);
+    if (parsed.length > MAX_PRODUCT_IMAGES) {
+      showToast(`Tối đa ${MAX_PRODUCT_IMAGES} ảnh cho mỗi sản phẩm!`, 'warning');
+      setProductForm({
+        ...productForm,
+        imageUrl: parsed.slice(0, MAX_PRODUCT_IMAGES).join(' || '),
+      });
+      return;
+    }
+    setProductForm({ ...productForm, imageUrl: value });
+  };
+
+  const renderProductImagesSection = () => {
+    const images = getImagesList(productForm.imageUrl);
+    const isFull = images.length >= MAX_PRODUCT_IMAGES;
+
+    return (
+      <>
+        <div className="manager-form-section-title">
+          <ImageIcon size={16} />
+          <span>4. Hình ảnh sản phẩm ({images.length}/{MAX_PRODUCT_IMAGES})</span>
+        </div>
+
+        <div style={{ gridColumn: 'span 2' }}>
+          <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--mgr-text-main)', marginBottom: '6px' }}>
+            URL ảnh (cách nhau bởi ||) hoặc tải nhiều file từ thiết bị (tối đa {MAX_PRODUCT_IMAGES} ảnh)
+          </label>
+          <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+            <input
+              type="text"
+              placeholder="Nhập đường dẫn URL ảnh (hoặc dùng nút tải ảnh)..."
+              value={productForm.imageUrl}
+              onChange={(e) => handleImageUrlInputChange(e.target.value)}
+              style={{ flex: 1, minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', boxSizing: 'border-box' }}
+            />
+            <label
+              className="manager-btn-secondary"
+              style={{
+                height: '42px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                cursor: uploadingImage || isFull ? 'not-allowed' : 'pointer',
+                opacity: uploadingImage || isFull ? 0.6 : 1,
+                whiteSpace: 'nowrap'
+              }}
+              title={isFull ? `Đã đủ tối đa ${MAX_PRODUCT_IMAGES} ảnh` : 'Chọn tối đa 4 ảnh từ thiết bị'}
+            >
+              <Upload size={16} />
+              <span>{uploadingImage ? 'Đang tải...' : `Tải file (${images.length}/${MAX_PRODUCT_IMAGES})`}</span>
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                onChange={handleImageUpload}
+                disabled={uploadingImage || isFull}
+                style={{ display: 'none' }}
+              />
+            </label>
+          </div>
+
+          {/* Preview Images List */}
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '12px' }}>
+            {images.map((url, index) => (
+              <div
+                key={`${url}-${index}`}
+                style={{
+                  position: 'relative',
+                  width: '84px',
+                  height: '116px',
+                  borderRadius: 'var(--mgr-radius-sm)',
+                  border: '1px solid var(--mgr-border)',
+                  overflow: 'hidden',
+                  backgroundColor: '#fafafa',
+                  boxShadow: 'var(--mgr-shadow-xs)'
+                }}
+              >
+                <img
+                  src={url}
+                  alt={`Preview ${index + 1}`}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                />
+                <button
+                  type="button"
+                  onClick={() => handleRemoveImage(index)}
+                  style={{
+                    position: 'absolute',
+                    top: '4px',
+                    right: '4px',
+                    width: '22px',
+                    height: '22px',
+                    borderRadius: '50%',
+                    backgroundColor: 'rgba(239, 68, 68, 0.95)',
+                    color: '#ffffff',
+                    border: 'none',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '11px',
+                    fontWeight: 'bold',
+                    padding: 0
+                  }}
+                  title="Xóa ảnh này"
+                  aria-label={`Xóa ảnh ${index + 1}`}
+                >
+                  <X size={12} />
+                </button>
+                <div style={{
+                  position: 'absolute',
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  backgroundColor: 'rgba(15, 23, 42, 0.75)',
+                  color: '#ffffff',
+                  fontSize: '0.65rem',
+                  fontWeight: 600,
+                  textAlign: 'center',
+                  padding: '3px 0'
+                }}>
+                  {index === 0 ? 'Ảnh bìa' : `Ảnh ${index + 1}`}
+                </div>
+              </div>
+            ))}
+
+            {images.length === 0 && (
+              <div style={{ fontSize: '0.825rem', color: 'var(--mgr-text-muted)', fontStyle: 'italic', padding: '8px 0' }}>
+                Chưa có ảnh nào được thêm. Tối đa {MAX_PRODUCT_IMAGES} ảnh, ảnh đầu tiên sẽ làm ảnh bìa sản phẩm.
+              </div>
+            )}
+          </div>
+        </div>
+      </>
+    );
   };
 
   // Filtered and Paginated Products
@@ -1012,16 +1179,15 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
 
                   <div>
                     <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--mgr-text-main)', marginBottom: '6px' }}>
-                      Trạng thái kinh doanh <span style={{ color: 'var(--mgr-danger)' }}>*</span>
+                      Trạng thái phê duyệt <span style={{ color: 'var(--mgr-danger)' }}>*</span>
                     </label>
                     <select
                       required
+                      disabled
                       value={productForm.status}
-                      onChange={(e) => setProductForm({ ...productForm, status: e.target.value })}
-                      style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: '#ffffff', boxSizing: 'border-box' }}
+                      style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: '#f8fafc', color: 'var(--mgr-text-muted)', cursor: 'not-allowed', boxSizing: 'border-box' }}
                     >
-                      <option value="ACTIVE">Đang bán</option>
-                      <option value="INACTIVE">Tạm ẩn</option>
+                      <option value="PENDING">Chờ Admin duyệt</option>
                     </select>
                   </div>
 
@@ -1116,118 +1282,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
                   </div>
 
                   {/* Section 4: Hình ảnh */}
-                  <div className="manager-form-section-title">
-                    <ImageIcon size={16} />
-                    <span>4. Hình ảnh sản phẩm</span>
-                  </div>
-
-                  <div style={{ gridColumn: 'span 2' }}>
-                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--mgr-text-main)', marginBottom: '6px' }}>
-                      URL ảnh hoặc tải file từ thiết bị
-                    </label>
-                    <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                      <input
-                        type="text"
-                        placeholder="Nhập đường dẫn URL ảnh (hoặc dùng nút tải ảnh)..."
-                        value={productForm.imageUrl}
-                        onChange={(e) => setProductForm({ ...productForm, imageUrl: e.target.value })}
-                        style={{ flex: 1, minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', boxSizing: 'border-box' }}
-                      />
-                      <label 
-                        className="manager-btn-secondary"
-                        style={{ 
-                          height: '42px', 
-                          display: 'inline-flex', 
-                          alignItems: 'center', 
-                          gap: '6px', 
-                          cursor: 'pointer',
-                          whiteSpace: 'nowrap'
-                        }}
-                      >
-                        <Upload size={16} />
-                        <span>{uploadingImage ? 'Đang tải...' : 'Tải file'}</span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={handleImageUpload}
-                          disabled={uploadingImage}
-                          style={{ display: 'none' }}
-                        />
-                      </label>
-                    </div>
-
-                    {/* Preview Images List */}
-                    <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '12px' }}>
-                      {getImagesList(productForm.imageUrl).map((url, index) => (
-                        <div 
-                          key={index} 
-                          style={{ 
-                            position: 'relative', 
-                            width: '84px', 
-                            height: '116px', 
-                            borderRadius: 'var(--mgr-radius-sm)', 
-                            border: '1px solid var(--mgr-border)', 
-                            overflow: 'hidden', 
-                            backgroundColor: '#fafafa',
-                            boxShadow: 'var(--mgr-shadow-xs)'
-                          }}
-                        >
-                          <img 
-                            src={url} 
-                            alt={`Preview ${index + 1}`} 
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
-                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                          />
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveImage(index)}
-                            style={{
-                              position: 'absolute',
-                              top: '4px',
-                              right: '4px',
-                              width: '22px',
-                              height: '22px',
-                              borderRadius: '50%',
-                              backgroundColor: 'rgba(239, 68, 68, 0.95)',
-                              color: '#ffffff',
-                              border: 'none',
-                              cursor: 'pointer',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              fontSize: '11px',
-                              fontWeight: 'bold',
-                              padding: 0
-                            }}
-                            title="Xóa ảnh này"
-                            aria-label={`Xóa ảnh ${index + 1}`}
-                          >
-                            <X size={12} />
-                          </button>
-                          <div style={{
-                            position: 'absolute',
-                            bottom: 0,
-                            left: 0,
-                            right: 0,
-                            backgroundColor: 'rgba(15, 23, 42, 0.75)',
-                            color: '#ffffff',
-                            fontSize: '0.65rem',
-                            fontWeight: 600,
-                            textAlign: 'center',
-                            padding: '3px 0'
-                          }}>
-                            {index === 0 ? "Ảnh bìa" : `Ảnh ${index + 1}`}
-                          </div>
-                        </div>
-                      ))}
-
-                      {getImagesList(productForm.imageUrl).length === 0 && (
-                        <div style={{ fontSize: '0.825rem', color: 'var(--mgr-text-muted)', fontStyle: 'italic', padding: '8px 0' }}>
-                          Chưa có ảnh nào được thêm. Ảnh đầu tiên sẽ làm ảnh bìa sản phẩm.
-                        </div>
-                      )}
-                    </div>
-                  </div>
+                  {renderProductImagesSection()}
 
                   {/* Section 5: Mô tả */}
                   <div className="manager-form-section-title">
@@ -1431,12 +1486,22 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
                     </label>
                     <select
                       required
+                      disabled={editingOriginalStatus === 'PENDING' || editingOriginalStatus === 'REJECTED'}
                       value={productForm.status}
                       onChange={(e) => setProductForm({ ...productForm, status: e.target.value })}
-                      style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: '#ffffff', boxSizing: 'border-box' }}
+                      style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: (editingOriginalStatus === 'PENDING' || editingOriginalStatus === 'REJECTED') ? '#f8fafc' : '#ffffff', boxSizing: 'border-box' }}
                     >
-                      <option value="ACTIVE">Đang bán</option>
-                      <option value="INACTIVE">Tạm ẩn</option>
+                      {editingOriginalStatus === 'PENDING' || editingOriginalStatus === 'REJECTED' ? (
+                        <>
+                          <option value="PENDING">Chờ Admin duyệt</option>
+                          <option value="REJECTED">Bị từ chối</option>
+                        </>
+                      ) : (
+                        <>
+                          <option value="ACTIVE">Đang bán</option>
+                          <option value="INACTIVE">Tạm ẩn</option>
+                        </>
+                      )}
                     </select>
                   </div>
 
@@ -1525,118 +1590,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
                   </div>
 
                   {/* Section 4: Hình ảnh */}
-                  <div className="manager-form-section-title">
-                    <ImageIcon size={16} />
-                    <span>4. Hình ảnh sản phẩm</span>
-                  </div>
-
-                  <div style={{ gridColumn: 'span 2' }}>
-                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--mgr-text-main)', marginBottom: '6px' }}>
-                      URL ảnh hoặc tải file từ thiết bị
-                    </label>
-                    <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-                      <input
-                        type="text"
-                        placeholder="Nhập đường dẫn URL ảnh (hoặc dùng nút tải ảnh)..."
-                        value={productForm.imageUrl}
-                        onChange={(e) => setProductForm({ ...productForm, imageUrl: e.target.value })}
-                        style={{ flex: 1, minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', boxSizing: 'border-box' }}
-                      />
-                      <label 
-                        className="manager-btn-secondary"
-                        style={{ 
-                          height: '42px', 
-                          display: 'inline-flex', 
-                          alignItems: 'center', 
-                          gap: '6px', 
-                          cursor: 'pointer',
-                          whiteSpace: 'nowrap'
-                        }}
-                      >
-                        <Upload size={16} />
-                        <span>{uploadingImage ? 'Đang tải...' : 'Tải file'}</span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={handleImageUpload}
-                          disabled={uploadingImage}
-                          style={{ display: 'none' }}
-                        />
-                      </label>
-                    </div>
-
-                    {/* Preview Images List */}
-                    <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '12px' }}>
-                      {getImagesList(productForm.imageUrl).map((url, index) => (
-                        <div 
-                          key={index} 
-                          style={{ 
-                            position: 'relative', 
-                            width: '84px', 
-                            height: '116px', 
-                            borderRadius: 'var(--mgr-radius-sm)', 
-                            border: '1px solid var(--mgr-border)', 
-                            overflow: 'hidden', 
-                            backgroundColor: '#fafafa',
-                            boxShadow: 'var(--mgr-shadow-xs)'
-                          }}
-                        >
-                          <img 
-                            src={url} 
-                            alt={`Preview ${index + 1}`} 
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
-                            onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                          />
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveImage(index)}
-                            style={{
-                              position: 'absolute',
-                              top: '4px',
-                              right: '4px',
-                              width: '22px',
-                              height: '22px',
-                              borderRadius: '50%',
-                              backgroundColor: 'rgba(239, 68, 68, 0.95)',
-                              color: '#ffffff',
-                              border: 'none',
-                              cursor: 'pointer',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              fontSize: '11px',
-                              fontWeight: 'bold',
-                              padding: 0
-                            }}
-                            title="Xóa ảnh này"
-                            aria-label={`Xóa ảnh ${index + 1}`}
-                          >
-                            <X size={12} />
-                          </button>
-                          <div style={{
-                            position: 'absolute',
-                            bottom: 0,
-                            left: 0,
-                            right: 0,
-                            backgroundColor: 'rgba(15, 23, 42, 0.75)',
-                            color: '#ffffff',
-                            fontSize: '0.65rem',
-                            fontWeight: 600,
-                            textAlign: 'center',
-                            padding: '3px 0'
-                          }}>
-                            {index === 0 ? "Ảnh bìa" : `Ảnh ${index + 1}`}
-                          </div>
-                        </div>
-                      ))}
-
-                      {getImagesList(productForm.imageUrl).length === 0 && (
-                        <div style={{ fontSize: '0.825rem', color: 'var(--mgr-text-muted)', fontStyle: 'italic', padding: '8px 0' }}>
-                          Chưa có ảnh nào được thêm. Ảnh đầu tiên sẽ làm ảnh bìa sản phẩm.
-                        </div>
-                      )}
-                    </div>
-                  </div>
+                  {renderProductImagesSection()}
 
                   {/* Section 5: Mô tả */}
                   <div className="manager-form-section-title">

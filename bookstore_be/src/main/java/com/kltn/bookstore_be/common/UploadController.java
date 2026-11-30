@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -52,7 +53,10 @@ public class UploadController {
             String newFilename = UUID.randomUUID().toString() + extension;
             Files.copy(file.getInputStream(), this.root.resolve(newFilename));
 
-            String fileUrl = "http://localhost:8081/uploads/" + newFilename;
+            String fileUrl = ServletUriComponentsBuilder.fromCurrentContextPath()
+                    .path("/uploads/")
+                    .path(newFilename)
+                    .toUriString();
             return ResponseEntity.ok(Map.of("url", fileUrl));
         } catch (Exception e) {
             return ResponseEntity.status(500).body(Map.of("error", "Không thể tải lên tệp: " + e.getMessage()));

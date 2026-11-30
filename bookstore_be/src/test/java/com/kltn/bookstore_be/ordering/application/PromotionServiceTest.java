@@ -16,7 +16,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
+import java.util.TimeZone;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -47,7 +49,7 @@ class PromotionServiceTest {
     @Test
     @DisplayName("Lấy danh sách CTKM - tự động chuyển EXPIRED khi quá endDate và ACTIVE khi PENDING đến giờ")
     void getAllPromotions_syncsExpiredAndPendingStatuses() {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh"));
 
         Promotion overdueActive = Promotion.builder()
                 .id(1L)
@@ -90,7 +92,7 @@ class PromotionServiceTest {
     @Test
     @DisplayName("Tạo CTKM mới - bỏ qua CTKM cũ đã quá endDate dù status cũ vẫn là ACTIVE")
     void createPromotion_allowsProductFromOverduePromotion() {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh"));
         Product book = Product.builder()
                 .id(10L)
                 .name("Clean Code")
@@ -130,5 +132,65 @@ class PromotionServiceTest {
 
         assertNotNull(created);
         assertEquals(Promotion.PromotionStatus.EXPIRED, overduePromo.getStatus());
+    }
+
+    @Test
+    @DisplayName("Lấy CTKM đang hoạt động cho trang chủ - đồng bộ PENDING đã đến giờ sang ACTIVE")
+    void getActivePromotions_syncsPendingDuePromotions() {
+        LocalDateTime now = LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh"));
+        Promotion pendingDue = Promotion.builder()
+                .id(5L)
+                .title("Flash Sale vừa bắt đầu")
+                .discountType(Promotion.DiscountType.PERCENT)
+                .discountValue(BigDecimal.valueOf(15))
+                .minOrderValue(BigDecimal.ZERO)
+                .maxDiscountAmount(BigDecimal.ZERO)
+                .usageLimit(100)
+                .usedCount(0)
+                .startDate(now.minusMinutes(2))
+                .endDate(now.plusHours(4))
+                .status(Promotion.PromotionStatus.PENDING)
+                .build();
+
+        when(promotionRepository.findAll()).thenReturn(List.of(pendingDue));
+
+        List<Promotion> active = promotionService.getActivePromotions();
+
+        assertEquals(1, active.size());
+        assertEquals(Promotion.PromotionStatus.ACTIVE, active.get(0).getStatus());
+        verify(promotionRepository).saveAll(anyList());
+    }
+
+    @Test
+    @DisplayName("Server chạy UTC vẫn đồng bộ đúng CTKM theo giờ Việt Nam (Asia/Ho_Chi_Minh)")
+    void getActivePromotions_usesVietnamTimezoneEvenWhenJvmIsUtc() {
+        TimeZone original = TimeZone.getDefault();
+        try {
+            TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
+            LocalDateTime vnNow = LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh"));
+
+            Promotion vnActive = Promotion.builder()
+                    .id(6L)
+                    .title("Black Friday 11")
+                    .discountType(Promotion.DiscountType.FIXED)
+                    .discountValue(BigDecimal.valueOf(20000))
+                    .minOrderValue(BigDecimal.ZERO)
+                    .maxDiscountAmount(BigDecimal.ZERO)
+                    .usageLimit(100)
+                    .usedCount(0)
+                    .startDate(vnNow.minusMinutes(2))
+                    .endDate(vnNow.plusHours(6))
+                    .status(Promotion.PromotionStatus.PENDING)
+                    .build();
+
+            when(promotionRepository.findAll()).thenReturn(List.of(vnActive));
+
+            List<Promotion> active = promotionService.getActivePromotions();
+
+            assertEquals(1, active.size());
+            assertEquals(Promotion.PromotionStatus.ACTIVE, active.get(0).getStatus());
+        } finally {
+            TimeZone.setDefault(original);
+        }
     }
 }

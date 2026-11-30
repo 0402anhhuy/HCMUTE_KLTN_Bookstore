@@ -1,5 +1,8 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { couponService } from "@/services/couponService";
+import { paginateItems } from "@/utils/pagination";
+
+const COUPONS_PER_PAGE = 5;
 
 export const useAdminCoupons = ({ coupons = [], loadData, showToast }) => {
     const [activeSubTab, setActiveSubTab] = useState("coupons");
@@ -7,10 +10,24 @@ export const useAdminCoupons = ({ coupons = [], loadData, showToast }) => {
     const [editingCoupon, setEditingCoupon] = useState(null);
     const [deletingCoupon, setDeletingCoupon] = useState(null);
 
-    // Filter states
-    const [searchTerm, setSearchTerm] = useState("");
-    const [statusFilter, setStatusFilter] = useState("ALL");
-    const [typeFilter, setTypeFilter] = useState("ALL");
+    // Filter & pagination states
+    const [searchTerm, setSearchTermState] = useState("");
+    const [statusFilter, setStatusFilterState] = useState("ALL");
+    const [typeFilter, setTypeFilterState] = useState("ALL");
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const setSearchTerm = (val) => {
+        setSearchTermState(val);
+        setCurrentPage(1);
+    };
+    const setStatusFilter = (val) => {
+        setStatusFilterState(val);
+        setCurrentPage(1);
+    };
+    const setTypeFilter = (val) => {
+        setTypeFilterState(val);
+        setCurrentPage(1);
+    };
 
     // New Coupon Form state
     const [formData, setFormData] = useState(() => ({
@@ -119,12 +136,13 @@ export const useAdminCoupons = ({ coupons = [], loadData, showToast }) => {
     };
 
     const handleResetFilter = () => {
-        setSearchTerm("");
-        setStatusFilter("ALL");
-        setTypeFilter("ALL");
+        setSearchTermState("");
+        setStatusFilterState("ALL");
+        setTypeFilterState("ALL");
+        setCurrentPage(1);
     };
 
-    const filteredCoupons = coupons.filter((coupon) => {
+    const filteredCoupons = useMemo(() => coupons.filter((coupon) => {
         const keyword = searchTerm.toLowerCase();
         const matchSearch = (coupon.code || "").toLowerCase().includes(keyword);
 
@@ -137,7 +155,16 @@ export const useAdminCoupons = ({ coupons = [], loadData, showToast }) => {
         if (typeFilter === "AMOUNT") matchType = coupon.discountType === "FIXED";
 
         return matchSearch && matchStatus && matchType;
-    });
+    }), [coupons, searchTerm, statusFilter, typeFilter]);
+
+    const {
+        items: paginatedCoupons,
+        currentPage: safeCurrentPage,
+        totalPages,
+    } = useMemo(
+        () => paginateItems(filteredCoupons, currentPage, COUPONS_PER_PAGE),
+        [filteredCoupons, currentPage],
+    );
 
     const stats = {
         total: coupons.length,
@@ -164,6 +191,10 @@ export const useAdminCoupons = ({ coupons = [], loadData, showToast }) => {
         formData,
         setFormData,
         filteredCoupons,
+        paginatedCoupons,
+        currentPage: safeCurrentPage,
+        setCurrentPage,
+        totalPages,
         formatPrice,
         handleFormChange,
         handleCreateCoupon,

@@ -9,4 +9,5 @@ import java.util.Optional;
 public interface ReturnRequestRepository extends JpaRepository<ReturnRequest, Long> {
     Optional<ReturnRequest> findByOrderId(Long orderId);
     List<ReturnRequest> findByUserIdOrderByCreatedAtDesc(Long userId);
+    boolean existsByUserId(Long userId);
 }
