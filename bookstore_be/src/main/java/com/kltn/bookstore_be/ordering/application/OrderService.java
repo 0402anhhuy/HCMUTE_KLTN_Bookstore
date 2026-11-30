@@ -141,9 +141,10 @@ public class OrderService {
         }
 
         // Apply Promotion (Automatic active promotion matching min_order_value)
+        LocalDateTime nowVN = LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh"));
         BigDecimal promotionDiscount = BigDecimal.ZERO;
         Promotion activePromo = null;
-        List<Promotion> promotions = promotionRepository.findActivePromotions(LocalDateTime.now());
+        List<Promotion> promotions = promotionRepository.findActivePromotions(nowVN);
         for (Promotion p : promotions) {
             if (totalAmount.compareTo(p.getMinOrderValue()) >= 0) {
                 BigDecimal currentDisc = BigDecimal.ZERO;
@@ -175,8 +176,8 @@ public class OrderService {
             }
             
             if (coupon.getStatus() != Coupon.CouponStatus.ACTIVE 
-                    || coupon.getStartDate().isAfter(LocalDateTime.now()) 
-                    || coupon.getEndDate().isBefore(LocalDateTime.now())) {
+                    || coupon.getStartDate().isAfter(nowVN) 
+                    || coupon.getEndDate().isBefore(nowVN)) {
                 throw new RuntimeException("Mã giảm giá đã hết hạn hoặc chưa kích hoạt");
             }
             if (coupon.getUsedCount() >= coupon.getUsageLimit()) {

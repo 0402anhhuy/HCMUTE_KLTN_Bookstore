@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,16 +27,22 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PromotionService {
 
+    private static final ZoneId VN_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
+
     private final PromotionRepository promotionRepository;
     private final ProductRepository productRepository;
     private final OrderRepository orderRepository;
     private final AuditLogService auditLogService;
     private final UserService userService;
 
+    private LocalDateTime nowVN() {
+        return LocalDateTime.now(VN_ZONE);
+    }
+
     @Transactional
     public List<Promotion> getAllPromotions() {
         List<Promotion> promotions = promotionRepository.findAll();
-        syncPromotionStatuses(promotions, LocalDateTime.now());
+        syncPromotionStatuses(promotions, nowVN());
         for (Promotion p : promotions) {
             List<Order> orders = orderRepository.findByPromotionId(p.getId());
             BigDecimal rev = BigDecimal.ZERO;
@@ -85,7 +92,7 @@ public class PromotionService {
 
     @Transactional
     public List<Promotion> getActivePromotions() {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = nowVN();
         List<Promotion> promotions = promotionRepository.findAll();
         syncPromotionStatuses(promotions, now);
         return promotions.stream()
@@ -98,7 +105,8 @@ public class PromotionService {
     @Transactional
     @CacheEvict(value = "promotions", allEntries = true)
     public Promotion createPromotion(AdminCreatePromotionRequest request) {
-        if (request.getStartDate().isBefore(LocalDateTime.now().minusMinutes(1))) {
+        LocalDateTime now = nowVN();
+        if (request.getStartDate().isBefore(now.minusMinutes(1))) {
             throw new RuntimeException("Thời gian bắt đầu không hợp lệ");
         }
 
@@ -125,7 +133,7 @@ public class PromotionService {
 
         // Kiểm tra xem có sản phẩm nào đã thuộc chương trình khuyến mãi khác đang hoặc sắp diễn ra không
         List<Promotion> existingPromos = promotionRepository.findAll();
-        syncPromotionStatuses(existingPromos, LocalDateTime.now());
+        syncPromotionStatuses(existingPromos, now);
         for (Promotion existing : existingPromos) {
             if (existing.getStatus() == Promotion.PromotionStatus.EXPIRED || existing.getStatus() == Promotion.PromotionStatus.INACTIVE) {
                 continue;
@@ -140,10 +148,10 @@ public class PromotionService {
         }
 
         Promotion.PromotionStatus status = Promotion.PromotionStatus.PENDING;
-        if (request.getStartDate().isBefore(LocalDateTime.now()) || request.getStartDate().isEqual(LocalDateTime.now())) {
+        if (request.getStartDate().isBefore(now) || request.getStartDate().isEqual(now)) {
             status = Promotion.PromotionStatus.ACTIVE;
         }
-        if (request.getEndDate().isBefore(LocalDateTime.now())) {
+        if (request.getEndDate().isBefore(now)) {
             status = Promotion.PromotionStatus.EXPIRED;
         }
 
@@ -201,8 +209,9 @@ public class PromotionService {
         }
 
         // Kiểm tra xem có sản phẩm nào đã thuộc chương trình khuyến mãi khác (ngoại trừ chương trình đang sửa) không
+        LocalDateTime now = nowVN();
         List<Promotion> existingPromos = promotionRepository.findAll();
-        syncPromotionStatuses(existingPromos, LocalDateTime.now());
+        syncPromotionStatuses(existingPromos, now);
         for (Promotion existing : existingPromos) {
             if (existing.getId().equals(id) || existing.getStatus() == Promotion.PromotionStatus.EXPIRED || existing.getStatus() == Promotion.PromotionStatus.INACTIVE) {
                 continue;
@@ -217,10 +226,10 @@ public class PromotionService {
         }
 
         Promotion.PromotionStatus status = Promotion.PromotionStatus.PENDING;
-        if (!request.getStartDate().isAfter(LocalDateTime.now())) {
+        if (!request.getStartDate().isAfter(now)) {
             status = Promotion.PromotionStatus.ACTIVE;
         }
-        if (request.getEndDate().isBefore(LocalDateTime.now())) {
+        if (request.getEndDate().isBefore(now)) {
             status = Promotion.PromotionStatus.EXPIRED;
         }
 
