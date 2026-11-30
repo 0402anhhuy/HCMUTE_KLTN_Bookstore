@@ -1,14 +1,17 @@
 import { useState } from "react";
 import api from "@/services/api";
+import {
+    getEditUserInitialValues,
+    shouldSyncEditUserForm,
+} from "./adminEditUserForm";
 
 export const useAdminEditUser = ({ user, onSave, showToast }) => {
-    const [formData, setFormData] = useState({
-        fullName: "",
-        email: "",
-        phone: "",
-        role: "USER",
-        status: "ACTIVE",
-    });
+    const [formData, setFormData] = useState(() => getEditUserInitialValues(user));
+    const [prevUser, setPrevUser] = useState(user);
+    if (shouldSyncEditUserForm(prevUser, user)) {
+        setPrevUser(user);
+        setFormData(getEditUserInitialValues(user));
+    }
     const [isSaving, setIsSaving] = useState(false);
 
     const handleChange = (e) => {
