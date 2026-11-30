@@ -608,7 +608,7 @@ export const useHome = (options = {}) => {
                     id: pub.id ?? `pub-${index}`,
                     name,
                     shortName: cleanShort || name.toUpperCase(),
-                    highlight: index === 0,
+                    highlight: false,
                     logoUrl: pub.logoUrl || "",
                 };
             });
