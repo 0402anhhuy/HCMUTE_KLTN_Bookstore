@@ -414,7 +414,7 @@ const ProductDetail = () => {
                             </div>
                             <div className="trust-badge-item">
                                 <RotateCcw size={16} className="trust-badge-icon" />
-                                <span>Đổi trả 30 ngày</span>
+                                <span>Đổi trả 07 ngày</span>
                             </div>
                             <div className="trust-badge-item">
                                 <ShieldCheck size={16} className="trust-badge-icon" />

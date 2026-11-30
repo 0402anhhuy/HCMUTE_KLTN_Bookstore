@@ -335,6 +335,43 @@ class OrderServiceTest {
         }
 
         @Test
+        @DisplayName("Đơn đặt từ 10 ngày trước nhưng mới giao 2 ngày trước vẫn được đổi trả theo deliveredAt")
+        void requestReturn_createdOver7DaysAgoButDeliveredWithin7Days_success() {
+            sampleOrder.setStatus(Order.OrderStatus.delivered);
+            sampleOrder.setCreatedAt(LocalDateTime.now().minusDays(10));
+            sampleOrder.setDeliveredAt(LocalDateTime.now().minusDays(2));
+
+            when(orderRepository.findById(1L)).thenReturn(Optional.of(sampleOrder));
+            when(returnRequestRepository.findByOrderId(1L)).thenReturn(Optional.empty());
+            when(returnRequestRepository.save(any(ReturnRequest.class))).thenAnswer(invocation -> {
+                ReturnRequest req = invocation.getArgument(0);
+                req.setId(2L);
+                return req;
+            });
+            when(orderRepository.save(any(Order.class))).thenReturn(sampleOrder);
+
+            orderService.requestReturn(1L, "Sách bị rách", "RETURN_REFUND", "", sampleUser);
+
+            assertEquals(Order.OrderStatus.cancel_requested, sampleOrder.getStatus());
+            verify(returnRequestRepository).save(any(ReturnRequest.class));
+        }
+
+        @Test
+        @DisplayName("Đơn đã giao quá 7 ngày theo deliveredAt - từ chối đổi trả")
+        void requestReturn_deliveredOver7DaysAgo_throwsException() {
+            sampleOrder.setStatus(Order.OrderStatus.delivered);
+            sampleOrder.setCreatedAt(LocalDateTime.now().minusDays(12));
+            sampleOrder.setDeliveredAt(LocalDateTime.now().minusDays(8));
+
+            when(orderRepository.findById(1L)).thenReturn(Optional.of(sampleOrder));
+
+            RuntimeException ex = assertThrows(RuntimeException.class, () -> {
+                orderService.requestReturn(1L, "Sách bị rách", "RETURN_REFUND", "", sampleUser);
+            });
+            assertTrue(ex.getMessage().contains("07 ngày"));
+        }
+
+        @Test
         @DisplayName("Yêu cầu đổi trả đơn hàng chưa giao - ném exception")
         void requestReturn_notDelivered_throwsException() {
             sampleOrder.setStatus(Order.OrderStatus.shipping);
