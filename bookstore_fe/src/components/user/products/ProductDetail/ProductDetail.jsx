@@ -59,6 +59,7 @@ const ProductDetail = () => {
         formatPrice,
         discountPercent,
         originalPrice,
+        salePrice,
         timeLeft,
         isDescExpanded,
         setIsDescExpanded,
@@ -166,13 +167,11 @@ const ProductDetail = () => {
                                             setActiveImageIdx(idx);
                                         }
                                     }}
-                                    className={`product-detail-thumb-box ${
-                                        activeImageIdx === idx ? "active" : ""
-                                    } ${
-                                        isFourthItemWithMore
+                                    className={`product-detail-thumb-box ${activeImageIdx === idx ? "active" : ""
+                                        } ${isFourthItemWithMore
                                             ? "thumb-has-more"
                                             : ""
-                                    }`}
+                                        }`}
                                 >
                                     <img
                                         src={imgObj.url}
@@ -205,9 +204,8 @@ const ProductDetail = () => {
                                 <button
                                     type="button"
                                     onClick={handleToggleFavorite}
-                                    className={`product-detail-btn-fav-round ${
-                                        isFavorite ? "active" : ""
-                                    }`}
+                                    className={`product-detail-btn-fav-round ${isFavorite ? "active" : ""
+                                        }`}
                                     title={
                                         isFavorite ? "Bỏ thích" : "Yêu thích"
                                     }
@@ -325,7 +323,7 @@ const ProductDetail = () => {
                         {/* Giá tiền */}
                         <div className="product-detail-pricing-box tabular-nums">
                             <span className="product-detail-sale-price">
-                                {formatPrice(product.price)}
+                                {formatPrice(salePrice)}
                             </span>
                             {originalPrice && (
                                 <span className="product-detail-old-price">
@@ -513,9 +511,8 @@ const ProductDetail = () => {
                                 {product.name}
                             </h5>
                             <div
-                                className={`product-detail-desc-text ${
-                                    !isDescExpanded ? "collapsed" : ""
-                                }`}
+                                className={`product-detail-desc-text ${!isDescExpanded ? "collapsed" : ""
+                                    }`}
                             >
                                 {product.description ||
                                     "Chưa có mô tả cho tác phẩm này."}
@@ -601,9 +598,8 @@ const ProductDetail = () => {
                                         key={opt.label}
                                         type="button"
                                         onClick={() => setRatingFilter(opt.label)}
-                                        className={`product-detail-review-filter-chip ${
-                                            ratingFilter === opt.label ? "active" : ""
-                                        }`}
+                                        className={`product-detail-review-filter-chip ${ratingFilter === opt.label ? "active" : ""
+                                            }`}
                                     >
                                         {opt.label} ({opt.count})
                                     </button>
@@ -712,7 +708,7 @@ const ProductDetail = () => {
             <div className="product-detail-mobile-sticky-bar">
                 <div className="mobile-sticky-price-wrap tabular-nums">
                     <span className="mobile-sticky-price">
-                        {formatPrice(product.price)}
+                        {formatPrice(salePrice)}
                     </span>
                     {originalPrice && (
                         <span className="mobile-sticky-old-price">
@@ -776,9 +772,9 @@ const ProductDetail = () => {
                                     >
                                         <ZoomOut size={18} />
                                     </button>
-                                    
-                                    <span 
-                                        className="lightbox-zoom-label tabular-nums" 
+
+                                    <span
+                                        className="lightbox-zoom-label tabular-nums"
                                         onClick={resetZoom}
                                         title="Nhấp để đặt lại về 100%"
                                     >
@@ -824,9 +820,8 @@ const ProductDetail = () => {
                             )}
 
                             <div
-                                className={`lightbox-image-wrapper ${
-                                    zoomLevel > 1 ? "can-drag" : ""
-                                } ${isDragging ? "dragging" : ""}`}
+                                className={`lightbox-image-wrapper ${zoomLevel > 1 ? "can-drag" : ""
+                                    } ${isDragging ? "dragging" : ""}`}
                                 onClick={handleImageClick}
                                 onMouseDown={handleMouseDown}
                                 onMouseMove={handleMouseMove}
@@ -872,9 +867,8 @@ const ProductDetail = () => {
                                             setLightboxIdx(idx);
                                             resetZoom();
                                         }}
-                                        className={`lightbox-mini-thumb ${
-                                            lightboxIdx === idx ? "active" : ""
-                                        }`}
+                                        className={`lightbox-mini-thumb ${lightboxIdx === idx ? "active" : ""
+                                            }`}
                                     >
                                         <img
                                             src={imgObj.url}

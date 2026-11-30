@@ -39,6 +39,8 @@ const Cart = () => {
         toggleSelectAll,
         formatPrice,
         totalAmount,
+        promotionDiscount,
+        subtotalAfterPromo,
         coupons,
         bestCoupon,
         couponDiscount,
@@ -69,9 +71,9 @@ const Cart = () => {
     const isShippingCoupon = (c) =>
         Boolean(
             c &&
-                (c.discountType === "FREESHIP" ||
-                    c.discountType === "SHIPPING" ||
-                    String(c.code || "").toUpperCase().includes("SHIP")),
+            (c.discountType === "FREESHIP" ||
+                c.discountType === "SHIPPING" ||
+                String(c.code || "").toUpperCase().includes("SHIP")),
         );
     const shippingDiscounts = (coupons || []).filter(isShippingCoupon);
     const orderDiscounts = (coupons || []).filter(
@@ -83,32 +85,32 @@ const Cart = () => {
         shippingDiscounts.length > 0
             ? shippingDiscounts
             : [
-                  {
-                      id: "mock-ship-1",
-                      code: "FREESHIP25K",
-                      discountType: "FIXED",
-                      discountValue: 25000,
-                      minOrderValue: 250000,
-                      endDate: "2026-09-30",
-                      isShipping: true,
-                      isHot: false,
-                  },
-                  {
-                      id: "mock-ship-2",
-                      code: "FREESHIPMAX",
-                      discountType: "FIXED",
-                      discountValue: 25000,
-                      minOrderValue: 300000,
-                      endDate: "2026-12-31",
-                      isShipping: true,
-                      isHot: true,
-                  },
-              ];
+                {
+                    id: "mock-ship-1",
+                    code: "FREESHIP25K",
+                    discountType: "FIXED",
+                    discountValue: 25000,
+                    minOrderValue: 250000,
+                    endDate: "2026-09-30",
+                    isShipping: true,
+                    isHot: false,
+                },
+                {
+                    id: "mock-ship-2",
+                    code: "FREESHIPMAX",
+                    discountType: "FIXED",
+                    discountValue: 25000,
+                    minOrderValue: 300000,
+                    endDate: "2026-12-31",
+                    isShipping: true,
+                    isHot: true,
+                },
+            ];
 
     const eligibleCouponsCount = (coupons || []).filter(
         (c) =>
             calculateDiscount &&
-            calculateDiscount(c, totalAmount, rawShippingFee) > 0,
+            calculateDiscount(c, subtotalAfterPromo, rawShippingFee) > 0,
     ).length;
 
     if (validItems.length === 0) {
@@ -135,16 +137,16 @@ const Cart = () => {
 
     // Component render từng Item thẻ khuyến mãi
     const renderCouponCard = (c, isShippingType = false) => {
-        const discountVal = calculateDiscount(c, totalAmount, rawShippingFee);
-        const isEligible = totalAmount >= (c.minOrderValue || 0);
+        const discountVal = calculateDiscount(c, subtotalAfterPromo, rawShippingFee);
+        const isEligible = subtotalAfterPromo >= (c.minOrderValue || 0);
         const isSelected = couponCode === c.code;
         const isBest = Boolean(
             bestCoupon && bestCoupon.id === c.id && discountVal > 0,
         );
-        const missingAmount = Math.max(0, (c.minOrderValue || 0) - totalAmount);
+        const missingAmount = Math.max(0, (c.minOrderValue || 0) - subtotalAfterPromo);
         const progressPercent = Math.min(
             100,
-            Math.round((totalAmount / (c.minOrderValue || 1)) * 100),
+            Math.round((subtotalAfterPromo / (c.minOrderValue || 1)) * 100),
         );
 
         return (
@@ -176,8 +178,8 @@ const Cart = () => {
                             {isShippingType
                                 ? `Mã Freeship ${formatPrice(c.discountValue)} đơn từ ${formatPrice(c.minOrderValue)}`
                                 : c.discountType === "PERCENT"
-                                  ? `Giảm ${c.discountValue}% đơn từ ${formatPrice(c.minOrderValue)}`
-                                  : `Giảm ${formatPrice(c.discountValue)} Toàn Sàn`}
+                                    ? `Giảm ${c.discountValue}% đơn từ ${formatPrice(c.minOrderValue)}`
+                                    : `Giảm ${formatPrice(c.discountValue)} Toàn Sàn`}
                         </strong>
                         <Info size={16} className="coupon-info-icon" />
                     </div>
@@ -232,8 +234,8 @@ const Cart = () => {
                         {isSelected
                             ? "Đang chọn"
                             : isEligible
-                              ? "Áp dụng"
-                              : "Mua thêm"}
+                                ? "Áp dụng"
+                                : "Mua thêm"}
                     </button>
                 </div>
             </div>
@@ -271,9 +273,9 @@ const Cart = () => {
                             const prod = item.product || {};
                             const stockQty = prod.stockQuantity ?? 100;
                             const isOutOfStock = stockQty === 0;
-                            const price = Number(prod.price) || 0;
-                            const { discountPercent, originalPrice } =
+                            const { discountPercent, originalPrice, salePrice } =
                                 getCartItemPricing(prod);
+                            const displayPrice = salePrice ?? (Number(prod.price) || 0);
                             const imgUrl =
                                 prod.imageUrls?.[0] || prod.imageUrl;
                             const prodId = prod.id;
@@ -330,15 +332,20 @@ const Cart = () => {
                                         </h4>
                                         <div className="cart-product-price-sub">
                                             <span className="current-price">
-                                                {formatPrice(price)}
+                                                {formatPrice(displayPrice)}
                                             </span>
                                             {originalPrice &&
                                                 discountPercent > 0 && (
-                                                    <span className="old-price">
-                                                        {formatPrice(
-                                                            originalPrice,
-                                                        )}
-                                                    </span>
+                                                    <>
+                                                        <span className="old-price">
+                                                            {formatPrice(
+                                                                originalPrice,
+                                                            )}
+                                                        </span>
+                                                        <span className="cart-item-discount-tag">
+                                                            -{discountPercent}%
+                                                        </span>
+                                                    </>
                                                 )}
                                         </div>
                                         {isOutOfStock && (
@@ -398,7 +405,7 @@ const Cart = () => {
                                     </div>
 
                                     <div className="cart-product-subtotal-col">
-                                        {formatPrice(price * itemQty)}
+                                        {formatPrice(displayPrice * itemQty)}
                                     </div>
 
                                     <button
@@ -482,8 +489,8 @@ const Cart = () => {
                                 {eligibleCouponsCount > 0
                                     ? `${eligibleCouponsCount} khuyến mãi đủ điều kiện`
                                     : totalAmount === 0
-                                      ? "Chọn sản phẩm để mở khóa voucher"
-                                      : "Xem danh sách mã giảm giá"}
+                                        ? "Chọn sản phẩm để mở khóa voucher"
+                                        : "Xem danh sách mã giảm giá"}
                             </span>
                             <ChevronRight size={14} />
                         </div>
@@ -492,15 +499,15 @@ const Cart = () => {
                     {/* KHỐI TIẾN ĐỘ FREESHIP TRỰC QUAN */}
                     {(() => {
                         const freeShipThreshold = 500000;
-                        const isFreeShipEligible = totalAmount >= freeShipThreshold;
+                        const isFreeShipEligible = subtotalAfterPromo >= freeShipThreshold;
                         const freeShipRemaining = Math.max(
                             0,
-                            freeShipThreshold - totalAmount,
+                            freeShipThreshold - subtotalAfterPromo,
                         );
                         const freeShipPercent = Math.min(
                             100,
                             Math.round(
-                                (totalAmount / freeShipThreshold) * 100,
+                                (subtotalAfterPromo / freeShipThreshold) * 100,
                             ),
                         );
 
@@ -576,9 +583,18 @@ const Cart = () => {
                             </div>
                         )}
 
+                        {promotionDiscount > 0 && (
+                            <div className="cart-summary-line discount">
+                                <span>Ưu đãi Flash Sale</span>
+                                <span className="val-discount tabular-nums">
+                                    -{formatPrice(promotionDiscount)}
+                                </span>
+                            </div>
+                        )}
+
                         {couponDiscount > 0 && (
                             <div className="cart-summary-line discount">
-                                <span>Giảm giá khuyến mãi</span>
+                                <span>Giảm giá Voucher</span>
                                 <span className="val-discount tabular-nums">
                                     -{formatPrice(couponDiscount)}
                                 </span>

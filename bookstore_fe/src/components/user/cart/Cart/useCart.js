@@ -4,8 +4,8 @@ import { useApp } from "@/context/AppContext";
 import api from "@/services/api";
 import {
     buildActivePromoDiscountMap,
-    getProductDiscountPercent,
-    getProductOriginalPrice,
+    calculatePromotionCartDiscount,
+    resolveCartItemPromotionPricing,
 } from "@/utils/productPricing";
 import {
     calculateCouponDiscount,
@@ -95,13 +95,15 @@ export const useCart = () => {
         }
     };
 
-    const totalAmount = (cart?.items || [])
-        .filter((item) => item && item.product && activeSelectedItemIds.has(item.id))
-        .reduce(
-            (sum, item) =>
-                sum + (Number(item?.product?.price) || 0) * (Number(item?.quantity) || 0),
-            0,
-        );
+    const selectedCartItems = (cart?.items || []).filter(
+        (item) => item && item.product && activeSelectedItemIds.has(item.id),
+    );
+
+    const totalAmount = selectedCartItems.reduce(
+        (sum, item) =>
+            sum + (Number(item?.product?.price) || 0) * (Number(item?.quantity) || 0),
+        0,
+    );
 
     const [coupons, setCoupons] = useState([]);
     const [activePromotions, setActivePromotions] = useState([]);
@@ -118,22 +120,15 @@ export const useCart = () => {
         [activePromotions],
     );
 
-    const getCartItemPricing = (product) => {
-        if (!product) return { discountPercent: 0, originalPrice: null };
-        const promo = promoProductMap.get(String(product.id));
-        const enrichedProduct = promo
-            ? {
-                  ...product,
-                  promotionDiscountPercent: promo.promotionDiscountPercent,
-              }
-            : product;
-        const discountPercent = getProductDiscountPercent(enrichedProduct);
-        const originalPrice =
-            discountPercent > 0
-                ? getProductOriginalPrice(enrichedProduct, discountPercent)
-                : null;
-        return { discountPercent, originalPrice };
-    };
+    const promotionDiscount = useMemo(
+        () => calculatePromotionCartDiscount(selectedCartItems, activePromotions),
+        [selectedCartItems, activePromotions],
+    );
+
+    const subtotalAfterPromo = Math.max(0, totalAmount - promotionDiscount);
+
+    const getCartItemPricing = (product) =>
+        resolveCartItemPromotionPricing(product, promoProductMap);
 
     const fetchCoupons = useCallback(async (notifyChange = false) => {
         try {
@@ -308,32 +303,31 @@ export const useCart = () => {
         return 35000;
     };
 
-    const selectedItemsSignature = (cart?.items || [])
-        .filter((item) => item && item.product && activeSelectedItemIds.has(item.id))
+    const selectedItemsSignature = selectedCartItems
         .map((item) => `${item.id}:${item.quantity || 0}`)
         .join(",");
     const hasSelectedItems = activeSelectedItemIds && activeSelectedItemIds.size > 0;
-    const rawShippingFee = hasSelectedItems ? getShippingFee(defaultAddress, totalAmount) : 0;
-    const cartContextKey = `${hasSelectedItems ? totalAmount : 0}:${rawShippingFee}:${selectedItemsSignature}`;
+    const rawShippingFee = hasSelectedItems ? getShippingFee(defaultAddress, subtotalAfterPromo) : 0;
+    const cartContextKey = `${hasSelectedItems ? subtotalAfterPromo : 0}:${rawShippingFee}:${selectedItemsSignature}`;
 
     // Sắp xếp mã giảm giá: ưu tiên các mã áp dụng được và có mức giảm cao nhất lên đầu
     const sortedCoupons = useMemo(
-        () => sortCouponsByBestDiscount(coupons, totalAmount, rawShippingFee),
-        [coupons, totalAmount, rawShippingFee],
+        () => sortCouponsByBestDiscount(coupons, subtotalAfterPromo, rawShippingFee),
+        [coupons, subtotalAfterPromo, rawShippingFee],
     );
 
     const bestCoupon = useMemo(
         () =>
             hasSelectedItems
-                ? findBestCoupon(sortedCoupons, totalAmount, rawShippingFee)
+                ? findBestCoupon(sortedCoupons, subtotalAfterPromo, rawShippingFee)
                 : null,
-        [sortedCoupons, hasSelectedItems, totalAmount, rawShippingFee],
+        [sortedCoupons, hasSelectedItems, subtotalAfterPromo, rawShippingFee],
     );
 
     const couponCode = hasSelectedItems
         ? resolveEffectiveCouponCode({
               coupons: sortedCoupons,
-              subtotal: totalAmount,
+              subtotal: subtotalAfterPromo,
               rawShipping: rawShippingFee,
               manualSelection,
               contextKey: cartContextKey,
@@ -353,7 +347,7 @@ export const useCart = () => {
 
     const activeCouponObj = sortedCoupons.find((c) => c?.code === couponCode);
     const couponDiscount = hasSelectedItems
-        ? calculateDiscount(activeCouponObj, totalAmount, rawShippingFee)
+        ? calculateDiscount(activeCouponObj, subtotalAfterPromo, rawShippingFee)
         : 0;
     const isFreeshipCoupon = activeCouponObj?.discountType === "FREESHIP";
 
@@ -367,7 +361,7 @@ export const useCart = () => {
     const maxPointsValue = rewardPoints * 1000;
     const remainingAfterCoupon = Math.max(
         0,
-        totalAmount + shippingFee - finalCouponDiscount,
+        subtotalAfterPromo + shippingFee - finalCouponDiscount,
     );
     const pointsDiscount = (usePoints && hasSelectedItems)
         ? Math.min(maxPointsValue, remainingAfterCoupon)
@@ -377,7 +371,7 @@ export const useCart = () => {
     const total = hasSelectedItems
         ? Math.max(
             0,
-            totalAmount + shippingFee - finalCouponDiscount - pointsDiscount,
+            subtotalAfterPromo + shippingFee - finalCouponDiscount - pointsDiscount,
         )
         : 0;
 
@@ -438,7 +432,7 @@ export const useCart = () => {
             showToast?.(`Mã khuyến mãi "${normalized}" không tồn tại hoặc đã hết hạn`, "error");
             return;
         }
-        if (calculateDiscount(target, totalAmount, rawShippingFee) <= 0) {
+        if (calculateDiscount(target, subtotalAfterPromo, rawShippingFee) <= 0) {
             showToast?.(`Đơn hàng chưa đủ điều kiện áp dụng mã "${normalized}"`, "error");
             return;
         }
@@ -463,6 +457,8 @@ export const useCart = () => {
         toggleSelectAll,
         formatPrice,
         totalAmount,
+        promotionDiscount,
+        subtotalAfterPromo,
         coupons: sortedCoupons,
         bestCoupon,
         couponDiscount,
