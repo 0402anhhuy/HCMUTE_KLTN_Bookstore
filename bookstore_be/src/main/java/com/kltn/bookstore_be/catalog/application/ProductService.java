@@ -295,31 +295,39 @@ public class ProductService {
 
     @Transactional
     public Product updateProduct(Long id, Product updatedDetails, Long categoryId) {
+        return updateProduct(id, updatedDetails, categoryId, true);
+    }
+
+    @Transactional
+    public Product updateProduct(Long id, Product updatedDetails, Long categoryId, boolean isAdmin) {
         Product product = getProductById(id);
         Product.ProductStatus oldStatus = product.getStatus();
-        Category category = categoryRepository.findById(categoryId)
-                .orElseThrow(() -> new RuntimeException("Danh mục không tồn tại"));
-        if (category.getChildren() != null && !category.getChildren().isEmpty()) {
-            throw new RuntimeException("Sản phẩm chỉ nên gắn vào category cấp lá (segment 3)");
+        if (categoryId != null) {
+            Category category = categoryRepository.findById(categoryId)
+                    .orElseThrow(() -> new RuntimeException("Danh mục không tồn tại"));
+            if (category.getChildren() != null && !category.getChildren().isEmpty()) {
+                throw new RuntimeException("Sản phẩm chỉ nên gắn vào category cấp lá (segment 3)");
+            }
+            product.setCategory(category);
         }
-        product.setCategory(category);
-        product.setPublisherEntity(resolvePublisher(updatedDetails.getPublisherId(), updatedDetails.getPublisher()));
-        return getProduct(updatedDetails, product, oldStatus);
+        Publisher resolvedPublisher = resolvePublisher(updatedDetails.getPublisherId(), updatedDetails.getPublisher());
+        if (categoryId != null || resolvedPublisher != null) {
+            product.setPublisherEntity(resolvedPublisher);
+        }
+        return getProduct(updatedDetails, product, oldStatus, isAdmin);
     }
 
     @Transactional
     public Product updateProduct(Long id, Product updatedDetails) {
-        Product product = getProductById(id);
-        Product.ProductStatus oldStatus = product.getStatus();
-        Publisher resolvedPublisher = resolvePublisher(updatedDetails.getPublisherId(), updatedDetails.getPublisher());
-        if (resolvedPublisher != null) {
-            product.setPublisherEntity(resolvedPublisher);
-        }
-        return getProduct(updatedDetails, product, oldStatus);
+        return updateProduct(id, updatedDetails, null, true);
     }
 
     @NonNull
-    private Product getProduct(Product updatedDetails, Product product, Product.ProductStatus oldStatus) {
+    private Product getProduct(
+            Product updatedDetails,
+            Product product,
+            Product.ProductStatus oldStatus,
+            boolean isAdmin) {
         product.setName(updatedDetails.getName());
         product.setAuthor(updatedDetails.getAuthor());
         product.setTranslator(updatedDetails.getTranslator());
@@ -335,6 +343,11 @@ public class ProductService {
         product.setLanguage(updatedDetails.getLanguage());
         product.setImageUrls(normalizeImageUrls(updatedDetails));
         Product.ProductStatus targetStatus = updatedDetails.getStatus();
+        if (!isAdmin && (oldStatus == Product.ProductStatus.REJECTED
+                || oldStatus == Product.ProductStatus.PENDING
+                || targetStatus == Product.ProductStatus.REJECTED)) {
+            targetStatus = Product.ProductStatus.PENDING;
+        }
         String oldReason = product.getRejectionReason();
         if (targetStatus == Product.ProductStatus.REJECTED) {
             String reason = updatedDetails.getRejectionReason() != null
@@ -363,6 +376,15 @@ public class ProductService {
             notificationService.notifyManagersAndAdmins(
                     "Sản phẩm bị từ chối",
                     "Sách '" + saved.getName() + "' đã bị từ chối. Lý do: " + saved.getRejectionReason(),
+                    Notification.NotificationType.SYSTEM,
+                    "products",
+                    saved.getId()
+            );
+        } else if (saved.getStatus() == Product.ProductStatus.PENDING
+                && oldStatus == Product.ProductStatus.REJECTED) {
+            notificationService.notifyManagersAndAdmins(
+                    "Sản phẩm chờ duyệt lại",
+                    "Sách '" + saved.getName() + "' đã được chỉnh sửa và gửi lại để Admin phê duyệt.",
                     Notification.NotificationType.SYSTEM,
                     "products",
                     saved.getId()
