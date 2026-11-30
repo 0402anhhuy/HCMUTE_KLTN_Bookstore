@@ -771,8 +771,12 @@ public class OrderService {
             throw new RuntimeException("Chỉ có thể đổi trả cho đơn hàng đã giao thành công");
         }
 
-        // Check if within 7 days
-        if (order.getCreatedAt().plusDays(7).isBefore(LocalDateTime.now())) {
+        // Check if within 7 days from delivery (fallback to creation date if deliveredAt is missing)
+        LocalDateTime returnReferenceTime = order.getDeliveredAt() != null
+                ? order.getDeliveredAt()
+                : order.getCreatedAt();
+        if (returnReferenceTime != null
+                && returnReferenceTime.plusDays(7).isBefore(LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh")))) {
             throw new RuntimeException("Đã quá thời hạn 07 ngày đổi trả kể từ khi nhận hàng");
         }
 

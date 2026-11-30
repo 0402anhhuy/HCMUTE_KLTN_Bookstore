@@ -1,7 +1,11 @@
 import { useState, useEffect } from "react";
 import { useApp } from "@/context/AppContext";
 import api from "@/services/api";
-import { prepareEvidenceFileForUpload, validateEvidenceFile } from "./returnUpload";
+import {
+    isOrderReturnable,
+    prepareEvidenceFileForUpload,
+    validateEvidenceFile,
+} from "./returnUpload";
 
 export const useOrderHistory = () => {
     const { user, showToast, reloadUserProfile } = useApp();
@@ -393,14 +397,6 @@ export const useOrderHistory = () => {
         }
     };
 
-    const isReturnable = (order) => {
-        if (order.status !== "delivered") return false;
-        const createdDate = new Date(order.createdAt);
-        const diffTime = Math.abs(new Date() - createdDate);
-        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-        return diffDays <= 30;
-    };
-
     const tabs = [
         { id: "ALL", label: "Tất cả" },
         { id: "pending", label: "Chờ xác nhận" },
@@ -470,7 +466,7 @@ export const useOrderHistory = () => {
         formatDate,
         getStatusText,
         getStatusColor,
-        isReturnable,
+        isReturnable: isOrderReturnable,
         tabs,
         filteredOrders,
     };

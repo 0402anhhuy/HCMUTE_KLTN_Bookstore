@@ -46,14 +46,16 @@
 }
 
 .footer-social-link {
-    color: #ffffff;
+    color: #d2dfd8;
     font-size: 1.2rem;
     text-decoration: none;
-    transition: opacity 0.2s ease;
+    transition: color 0.2s ease, opacity 0.2s ease;
 }
 
-.footer-social-link:hover {
-    opacity: 0.8;
+.footer-social-link:hover,
+.footer-social-link:focus-visible {
+    color: #ffffff;
+    opacity: 1;
 }
 
 /* Columns General */
