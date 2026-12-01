@@ -149,8 +149,7 @@ class OrderServiceTest {
                             .quantity(3)
                             .unitPrice(BigDecimal.valueOf(25000))
                             .subtotal(BigDecimal.valueOf(75000))
-                            .build()
-            ));
+                            .build()));
             when(productService.updateProduct(anyLong(), any(Product.class))).thenReturn(sampleProduct);
             when(paymentRepository.findByOrderId(1L)).thenReturn(Optional.empty());
             when(orderRepository.save(any(Order.class))).thenReturn(sampleOrder);
@@ -161,7 +160,8 @@ class OrderServiceTest {
             assertEquals("Đổi ý", sampleOrder.getCancelledReason());
             assertEquals(103, sampleProduct.getStockQuantity()); // 100 + 3 restored
             verify(auditLogService).log(eq(sampleUser), eq("CANCEL_ORDER"), anyString());
-            verify(notificationService).createNotification(eq(sampleUser), anyString(), anyString(), any(), any(), any());
+            verify(notificationService).createNotification(eq(sampleUser), anyString(), anyString(), any(), any(),
+                    any());
         }
 
         @Test
@@ -335,6 +335,43 @@ class OrderServiceTest {
         }
 
         @Test
+        @DisplayName("Đơn đặt từ 10 ngày trước nhưng mới giao 2 ngày trước vẫn được đổi trả theo deliveredAt")
+        void requestReturn_createdOver7DaysAgoButDeliveredWithin7Days_success() {
+            sampleOrder.setStatus(Order.OrderStatus.delivered);
+            sampleOrder.setCreatedAt(LocalDateTime.now().minusDays(10));
+            sampleOrder.setDeliveredAt(LocalDateTime.now().minusDays(2));
+
+            when(orderRepository.findById(1L)).thenReturn(Optional.of(sampleOrder));
+            when(returnRequestRepository.findByOrderId(1L)).thenReturn(Optional.empty());
+            when(returnRequestRepository.save(any(ReturnRequest.class))).thenAnswer(invocation -> {
+                ReturnRequest req = invocation.getArgument(0);
+                req.setId(2L);
+                return req;
+            });
+            when(orderRepository.save(any(Order.class))).thenReturn(sampleOrder);
+
+            orderService.requestReturn(1L, "Sách bị rách", "RETURN_REFUND", "", sampleUser);
+
+            assertEquals(Order.OrderStatus.cancel_requested, sampleOrder.getStatus());
+            verify(returnRequestRepository).save(any(ReturnRequest.class));
+        }
+
+        @Test
+        @DisplayName("Đơn đã giao quá 7 ngày theo deliveredAt - từ chối đổi trả")
+        void requestReturn_deliveredOver7DaysAgo_throwsException() {
+            sampleOrder.setStatus(Order.OrderStatus.delivered);
+            sampleOrder.setCreatedAt(LocalDateTime.now().minusDays(12));
+            sampleOrder.setDeliveredAt(LocalDateTime.now().minusDays(8));
+
+            when(orderRepository.findById(1L)).thenReturn(Optional.of(sampleOrder));
+
+            RuntimeException ex = assertThrows(RuntimeException.class, () -> {
+                orderService.requestReturn(1L, "Sách bị rách", "RETURN_REFUND", "", sampleUser);
+            });
+            assertTrue(ex.getMessage().contains("07 ngày"));
+        }
+
+        @Test
         @DisplayName("Yêu cầu đổi trả đơn hàng chưa giao - ném exception")
         void requestReturn_notDelivered_throwsException() {
             sampleOrder.setStatus(Order.OrderStatus.shipping);
@@ -415,7 +452,8 @@ class OrderServiceTest {
             when(returnRequestRepository.save(any(ReturnRequest.class))).thenReturn(returnRequest);
             when(orderRepository.save(any(Order.class))).thenReturn(sampleOrder);
 
-            orderService.processReturnRequest(1L, ReturnRequest.ReturnStatus.REJECTED, "Không đủ điều kiện", managerUser);
+            orderService.processReturnRequest(1L, ReturnRequest.ReturnStatus.REJECTED, "Không đủ điều kiện",
+                    managerUser);
 
             assertEquals(ReturnRequest.ReturnStatus.REJECTED, returnRequest.getStatus());
             assertEquals("Không đủ điều kiện", returnRequest.getRejectedReason());
@@ -483,7 +521,8 @@ class OrderServiceTest {
             orderService.updateOrderStatus(1L, Order.OrderStatus.confirmed, managerUser);
 
             assertEquals(Order.OrderStatus.confirmed, sampleOrder.getStatus());
-            verify(notificationService).createNotification(eq(sampleUser), anyString(), anyString(), any(), any(), any());
+            verify(notificationService).createNotification(eq(sampleUser), anyString(), anyString(), any(), any(),
+                    any());
         }
 
         @Test
@@ -560,14 +599,17 @@ class OrderServiceTest {
 
                 ReflectionTestUtils.setField(orderService, "vnp_TmnCode", "TEST_TMN");
                 ReflectionTestUtils.setField(orderService, "vnp_HashSecret", "TEST_SECRET");
-                ReflectionTestUtils.setField(orderService, "vnp_ApiUrl", "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html");
-                ReflectionTestUtils.setField(orderService, "vnp_ReturnUrl", "http://localhost:5173/payment/vnpay-callback");
+                ReflectionTestUtils.setField(orderService, "vnp_ApiUrl",
+                        "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html");
+                ReflectionTestUtils.setField(orderService, "vnp_ReturnUrl",
+                        "http://localhost:5173/payment/vnpay-callback");
 
                 HttpServletRequest mockRequest = mock(HttpServletRequest.class);
                 when(mockRequest.getHeader("X-FORWARDED-FOR")).thenReturn(null);
                 when(mockRequest.getRemoteAddr()).thenReturn("127.0.0.1");
 
-                String url = ReflectionTestUtils.invokeMethod(orderService, "generateVNPayUrl", sampleOrder, mockRequest);
+                String url = ReflectionTestUtils.invokeMethod(orderService, "generateVNPayUrl", sampleOrder,
+                        mockRequest);
 
                 assertNotNull(url);
                 ZonedDateTime vnNow = ZonedDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh"));
@@ -585,8 +627,10 @@ class OrderServiceTest {
         void checkout_vnpayBehindProxy_normalizesIpAndSanitizesParams() {
             ReflectionTestUtils.setField(orderService, "vnp_TmnCode", " TEST_TMN ");
             ReflectionTestUtils.setField(orderService, "vnp_HashSecret", " TEST_SECRET ");
-            ReflectionTestUtils.setField(orderService, "vnp_ApiUrl", " https://sandbox.vnpayment.vn/paymentv2/vpcpay.html ");
-            ReflectionTestUtils.setField(orderService, "vnp_ReturnUrl", " https://bookstore-kltn-deploy.vercel.app/payment/vnpay-callback ");
+            ReflectionTestUtils.setField(orderService, "vnp_ApiUrl",
+                    " https://sandbox.vnpayment.vn/paymentv2/vpcpay.html ");
+            ReflectionTestUtils.setField(orderService, "vnp_ReturnUrl",
+                    " https://bookstore-kltn-deploy.vercel.app/payment/vnpay-callback ");
 
             CheckoutRequest request = new CheckoutRequest();
             request.setProductId(sampleProduct.getId());
@@ -624,9 +668,163 @@ class OrderServiceTest {
             }
             assertEquals("14.241.120.5", params.get("vnp_IpAddr"));
             assertEquals("TEST_TMN", params.get("vnp_TmnCode"));
-            assertEquals("https://bookstore-kltn-deploy.vercel.app/payment/vnpay-callback", params.get("vnp_ReturnUrl"));
+            assertEquals("https://bookstore-kltn-deploy.vercel.app/payment/vnpay-callback",
+                    params.get("vnp_ReturnUrl"));
             assertEquals("Thanh toan don hang Bookstore 42", params.get("vnp_OrderInfo"));
             assertTrue(params.get("vnp_SecureHash").matches("^[0-9a-f]{128}$"));
+        }
+    }
+
+    @Nested
+    @DisplayName("Checkout - Giảm giá Flash Sale theo sản phẩm áp dụng")
+    class FlashSaleCheckoutTests {
+
+        @Test
+        @DisplayName("Flash Sale PERCENT (maxDiscountAmount = 0) chỉ giảm đúng các sách nằm trong applicableProducts")
+        void checkout_percentPromotion_appliesOnlyToApplicableProducts() {
+            Product bookInSale = Product.builder()
+                    .id(1L)
+                    .name("Sách Flash Sale")
+                    .price(BigDecimal.valueOf(100000))
+                    .stockQuantity(50)
+                    .status(Product.ProductStatus.ACTIVE)
+                    .build();
+            Product regularBook = Product.builder()
+                    .id(2L)
+                    .name("Sách thường")
+                    .price(BigDecimal.valueOf(200000))
+                    .stockQuantity(50)
+                    .status(Product.ProductStatus.ACTIVE)
+                    .build();
+
+            Promotion flashSale = Promotion.builder()
+                    .id(10L)
+                    .title("Flash Sale 20%")
+                    .discountType(Promotion.DiscountType.PERCENT)
+                    .discountValue(BigDecimal.valueOf(20))
+                    .minOrderValue(BigDecimal.ZERO)
+                    .maxDiscountAmount(BigDecimal.ZERO)
+                    .status(Promotion.PromotionStatus.ACTIVE)
+                    .applicableProducts(List.of(bookInSale))
+                    .build();
+
+            Cart cart = Cart.builder().id(5L).user(sampleUser).build();
+            CartItem item1 = CartItem.builder().id(101L).cart(cart).product(bookInSale).quantity(2)
+                    .subtotal(BigDecimal.valueOf(200000)).build();
+            CartItem item2 = CartItem.builder().id(102L).cart(cart).product(regularBook).quantity(1)
+                    .subtotal(BigDecimal.valueOf(200000)).build();
+
+            CheckoutRequest request = new CheckoutRequest();
+            request.setPaymentMethod(Order.PaymentMethod.COD);
+            request.setShippingAddress("123 Đường ABC, Hồ Chí Minh");
+
+            when(userRepository.findById(sampleUser.getId())).thenReturn(Optional.of(sampleUser));
+            when(cartService.getCartForUser(sampleUser.getId())).thenReturn(cart);
+            when(cartService.getCartItems(cart.getId())).thenReturn(List.of(item1, item2));
+            when(promotionRepository.findActivePromotions(any(LocalDateTime.class))).thenReturn(List.of(flashSale));
+            when(orderRepository.save(any(Order.class))).thenAnswer(inv -> {
+                Order o = inv.getArgument(0);
+                o.setId(100L);
+                return o;
+            });
+
+            OrderResponse response = orderService.checkout(sampleUser, request, null);
+
+            // Gross: 200k + 200k = 400k; Promo only on bookInSale (20% of 200k = 40k); Ship
+            // HCM (<500k): 15k -> Final: 375k
+            assertEquals(0, BigDecimal.valueOf(400000).compareTo(response.getTotalAmount()));
+            assertEquals(0, BigDecimal.valueOf(40000).compareTo(response.getDiscountAmount()));
+            assertEquals(0, BigDecimal.valueOf(15000).compareTo(response.getShippingFee()));
+            assertEquals(0, BigDecimal.valueOf(375000).compareTo(response.getFinalAmount()));
+        }
+
+        @Test
+        @DisplayName("Không trừ giảm giá Flash Sale nếu sản phẩm trong đơn không thuộc applicableProducts")
+        void checkout_unrelatedProduct_doesNotApplyPromotionDiscount() {
+            Product otherBook = Product.builder()
+                    .id(99L)
+                    .name("Sách khác")
+                    .price(BigDecimal.valueOf(100000))
+                    .stockQuantity(50)
+                    .status(Product.ProductStatus.ACTIVE)
+                    .build();
+
+            Promotion flashSale = Promotion.builder()
+                    .id(11L)
+                    .title("Flash Sale 50%")
+                    .discountType(Promotion.DiscountType.PERCENT)
+                    .discountValue(BigDecimal.valueOf(50))
+                    .minOrderValue(BigDecimal.ZERO)
+                    .maxDiscountAmount(BigDecimal.valueOf(50000))
+                    .status(Promotion.PromotionStatus.ACTIVE)
+                    .applicableProducts(List.of(otherBook))
+                    .build();
+
+            CheckoutRequest request = new CheckoutRequest();
+            request.setProductId(sampleProduct.getId()); // price 25,000, qty 2 -> 50,000
+            request.setQuantity(2);
+            request.setPaymentMethod(Order.PaymentMethod.COD);
+            request.setShippingAddress("123 Đường ABC, Hồ Chí Minh");
+
+            when(userRepository.findById(sampleUser.getId())).thenReturn(Optional.of(sampleUser));
+            when(productService.getProductById(sampleProduct.getId())).thenReturn(sampleProduct);
+            when(promotionRepository.findActivePromotions(any(LocalDateTime.class))).thenReturn(List.of(flashSale));
+            when(orderRepository.save(any(Order.class))).thenAnswer(inv -> {
+                Order o = inv.getArgument(0);
+                o.setId(101L);
+                return o;
+            });
+
+            OrderResponse response = orderService.checkout(sampleUser, request, null);
+
+            assertEquals(0, BigDecimal.ZERO.compareTo(response.getDiscountAmount()));
+            assertEquals(0, BigDecimal.valueOf(65000).compareTo(response.getFinalAmount())); // 50k + 15k ship
+            verify(orderRepository).save(argThat(o -> o.getPromotion() == null));
+        }
+
+        @Test
+        @DisplayName("Flash Sale FIXED trừ theo đơn vị khớp và tính phí ship theo giá sau Flash Sale")
+        void checkout_fixedPromotion_appliesPerUnitAndUsesAfterPromoSubtotalForShipping() {
+            Product flashBook = Product.builder()
+                    .id(3L)
+                    .name("Sách giảm cố định")
+                    .price(BigDecimal.valueOf(260000))
+                    .stockQuantity(20)
+                    .status(Product.ProductStatus.ACTIVE)
+                    .build();
+
+            Promotion fixedPromo = Promotion.builder()
+                    .id(12L)
+                    .title("Giảm 20k/cuốn")
+                    .discountType(Promotion.DiscountType.FIXED)
+                    .discountValue(BigDecimal.valueOf(20000))
+                    .minOrderValue(BigDecimal.ZERO)
+                    .maxDiscountAmount(BigDecimal.ZERO)
+                    .status(Promotion.PromotionStatus.ACTIVE)
+                    .applicableProducts(List.of(flashBook))
+                    .build();
+
+            CheckoutRequest request = new CheckoutRequest();
+            request.setProductId(flashBook.getId());
+            request.setQuantity(2); // Gross: 520k, Promo: 2 * 20k = 40k -> After promo: 480k (< 500k => ship 15k)
+            request.setPaymentMethod(Order.PaymentMethod.COD);
+            request.setShippingAddress("123 Đường ABC, Hồ Chí Minh");
+
+            when(userRepository.findById(sampleUser.getId())).thenReturn(Optional.of(sampleUser));
+            when(productService.getProductById(flashBook.getId())).thenReturn(flashBook);
+            when(promotionRepository.findActivePromotions(any(LocalDateTime.class))).thenReturn(List.of(fixedPromo));
+            when(orderRepository.save(any(Order.class))).thenAnswer(inv -> {
+                Order o = inv.getArgument(0);
+                o.setId(102L);
+                return o;
+            });
+
+            OrderResponse response = orderService.checkout(sampleUser, request, null);
+
+            assertEquals(0, BigDecimal.valueOf(520000).compareTo(response.getTotalAmount()));
+            assertEquals(0, BigDecimal.valueOf(40000).compareTo(response.getDiscountAmount()));
+            assertEquals(0, BigDecimal.valueOf(15000).compareTo(response.getShippingFee()));
+            assertEquals(0, BigDecimal.valueOf(495000).compareTo(response.getFinalAmount()));
         }
     }
 }

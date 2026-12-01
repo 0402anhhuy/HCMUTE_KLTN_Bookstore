@@ -17,7 +17,7 @@ const BookCard = ({
     const imageUrl = getProductImage ? getProductImage(product) : product?.imageUrl;
     const isOutOfStock = product?.stockQuantity === 0;
 
-    const { discountPercent, computedOriginalPrice, hasDiscount } = resolveBookCardPricing({
+    const { discountPercent, computedOriginalPrice, salePrice, hasDiscount } = resolveBookCardPricing({
         product,
         originalPrice,
         showBadge,
@@ -88,8 +88,8 @@ const BookCard = ({
                     {Number(product.averageRating) > 0
                         ? `(${Number(product.averageRating).toFixed(1)})`
                         : Number(product.reviewCount) > 0
-                        ? `(${Number(product.reviewCount)})`
-                        : "(0)"}
+                            ? `(${Number(product.reviewCount)})`
+                            : "(0)"}
                 </span>
             </div>
 
@@ -108,7 +108,7 @@ const BookCard = ({
                         <div className="book-card-original-price-placeholder" />
                     )}
                     <span className={`book-card-price tabular-nums ${hasDiscount ? "is-discounted" : ""}`}>
-                        {formatPrice ? formatPrice(product.price) : `${Number(product.price || 0).toLocaleString("vi-VN")} đ`}
+                        {formatPrice ? formatPrice(salePrice) : `${Number(salePrice || 0).toLocaleString("vi-VN")} đ`}
                     </span>
                 </div>
 

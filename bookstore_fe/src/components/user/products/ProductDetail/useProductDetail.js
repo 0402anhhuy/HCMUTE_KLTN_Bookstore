@@ -2,7 +2,12 @@ import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useApp } from "@/context/AppContext";
 import api from "@/services/api";
-import { getProductDiscountPercent, getProductOriginalPrice } from "@/utils/productPricing";
+import {
+    buildActivePromoDiscountMap,
+    getProductDiscountPercent,
+    getProductOriginalPrice,
+    getProductSalePrice,
+} from "@/utils/productPricing";
 
 export const useProductDetail = () => {
     const { id } = useParams();
@@ -89,32 +94,17 @@ export const useProductDetail = () => {
         if (id) fetchProductDetail();
     }, [id]);
 
-    const [promoDiscount, setPromoDiscount] = useState(0);
+    const [activePromo, setActivePromo] = useState(null);
 
     useEffect(() => {
         const checkPromo = async () => {
             try {
                 const res = await api.get("/promotions/active");
-                const promos = res.data || [];
-                let maxDiscount = 0;
-                promos.forEach((promo) => {
-                    if (promo.applicableProducts && promo.applicableProducts.length > 0) {
-                        promo.applicableProducts.forEach((p) => {
-                            if (String(p.id) === String(id)) {
-                                let disc = 0;
-                                if (promo.discountType === "PERCENT") {
-                                    disc = Number(promo.discountValue) || 0;
-                                } else if (promo.discountType === "FIXED" && p.price) {
-                                    disc = Math.round(((Number(promo.discountValue) || 0) / p.price) * 100);
-                                }
-                                if (disc > maxDiscount) maxDiscount = disc;
-                            }
-                        });
-                    }
-                });
-                setPromoDiscount(maxDiscount);
+                const promoMap = buildActivePromoDiscountMap(res.data || []);
+                setActivePromo(promoMap.get(String(id)) || null);
             } catch (err) {
                 console.error("Failed to check active promotions for product:", err);
+                setActivePromo(null);
             }
         };
 
@@ -132,8 +122,19 @@ export const useProductDetail = () => {
             .replace("₫", "đ");
     };
 
-    const discountPercent = promoDiscount || getProductDiscountPercent(product);
-    const originalPrice = getProductOriginalPrice(product, discountPercent);
+    const pricedProduct = useMemo(() => {
+        if (!product) return null;
+        if (!activePromo) return product;
+        return {
+            ...product,
+            promotionDiscountPercent: activePromo.promotionDiscountPercent,
+            promotionUnitDiscount: activePromo.promotionUnitDiscount,
+        };
+    }, [product, activePromo]);
+
+    const discountPercent = getProductDiscountPercent(pricedProduct);
+    const originalPrice = getProductOriginalPrice(pricedProduct, discountPercent);
+    const salePrice = getProductSalePrice(pricedProduct);
 
     const averageRating = useMemo(() => {
         if (!reviews || reviews.length === 0) return 0;
@@ -383,6 +384,7 @@ export const useProductDetail = () => {
         formatPrice,
         discountPercent,
         originalPrice,
+        salePrice,
         timeLeft,
         isDescExpanded,
         setIsDescExpanded,

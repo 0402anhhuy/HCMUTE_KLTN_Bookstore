@@ -8,6 +8,7 @@ import {
     buildActivePromoDiscountMap,
     getProductDiscountPercent,
     getProductOriginalPrice,
+    getProductSalePrice,
 } from "@/utils/productPricing";
 import {
     buildCatalogSearchParams,
@@ -48,7 +49,7 @@ function getNextFlashSaleEndTime(date = new Date()) {
     const endsAt = new Date(date);
     const nextSlot =
         Math.floor(date.getHours() / FLASH_SALE_SLOT_HOURS) *
-            FLASH_SALE_SLOT_HOURS +
+        FLASH_SALE_SLOT_HOURS +
         FLASH_SALE_SLOT_HOURS;
 
     endsAt.setHours(nextSlot, 0, 0, 0);
@@ -145,14 +146,14 @@ export const useHome = (options = {}) => {
             const response = await api.get("/promotions/active");
             const promos = response.data || [];
             setActivePromotions(promos);
-            
+
             // Tìm mốc thời gian kết thúc sớm nhất trong số các chương trình đang diễn ra
             if (promos.length > 0) {
                 const now = Date.now();
                 const validEndTimes = promos
                     .filter((p) => p.endDate && new Date(p.endDate).getTime() > now)
                     .map((p) => new Date(p.endDate).getTime());
-                
+
                 if (validEndTimes.length > 0) {
                     const earliestEnd = Math.min(...validEndTimes);
                     setFlashSaleEndsAt(new Date(earliestEnd));
@@ -274,18 +275,25 @@ export const useHome = (options = {}) => {
         return buildActivePromoDiscountMap(activePromotions);
     }, [activePromotions]);
 
-    const enrichedProducts = useMemo(() => {
-        if (!products || products.length === 0) return [];
-        return products.map((p) => {
+    const enrichProductWithPromo = useCallback(
+        (p) => {
+            if (!p) return p;
             const promo = promoProductMap.get(String(p.id));
             const disc = promo ? promo.promotionDiscountPercent : getProductDiscountPercent(p);
             return {
                 ...p,
                 promotionDiscountPercent: disc,
+                promotionUnitDiscount: promo?.promotionUnitDiscount || 0,
                 promotionTitle: promo?.promotionTitle,
             };
-        });
-    }, [products, promoProductMap]);
+        },
+        [promoProductMap],
+    );
+
+    const enrichedProducts = useMemo(() => {
+        if (!products || products.length === 0) return [];
+        return products.map(enrichProductWithPromo);
+    }, [products, enrichProductWithPromo]);
 
     const flashSaleProducts = useMemo(() => {
         // Chỉ hiển thị các sản phẩm thuộc chương trình khuyến mãi đang diễn ra do Admin tạo
@@ -450,8 +458,12 @@ export const useHome = (options = {}) => {
 
     // Chi tiết sản phẩm đang được chọn bên phải
     const activeBestseller = useMemo(() => {
-        return bestsellerList.find((p) => String(p.id) === String(activeBestsellerId)) || bestsellerList[0] || null;
-    }, [bestsellerList, activeBestsellerId]);
+        const raw =
+            bestsellerList.find((p) => String(p.id) === String(activeBestsellerId)) ||
+            bestsellerList[0] ||
+            null;
+        return enrichProductWithPromo(raw);
+    }, [bestsellerList, activeBestsellerId, enrichProductWithPromo]);
 
     // Trạng thái đánh giá cho sản phẩm bestseller đang chọn
     const [bestsellerReviews, setBestsellerReviews] = useState([]);
@@ -513,11 +525,15 @@ export const useHome = (options = {}) => {
         return getProductOriginalPrice(product);
     };
 
+    const getSalePrice = (product) => {
+        return getProductSalePrice(product);
+    };
+
     // Dữ liệu cho phần Xu hướng mua sắm
     const trendingProducts = useMemo(() => {
-        if (!products || products.length === 0) return [];
-        return products.slice(0, 10);
-    }, [products]);
+        if (!enrichedProducts || enrichedProducts.length === 0) return [];
+        return enrichedProducts.slice(0, 10);
+    }, [enrichedProducts]);
 
     const handleClearFilters = () => {
         setSearchParams({});
@@ -582,19 +598,19 @@ export const useHome = (options = {}) => {
             typeof item === "string"
                 ? { id: null, name: item, logoUrl: "" }
                 : {
-                      id: item?.id ?? null,
-                      name: item?.name ?? item?.publisherName ?? "",
-                      // Đọc từ API; nếu backend chưa có thì để rỗng -> dùng placeholder
-                      logoUrl: item?.logoUrl ?? item?.logo ?? "",
-                  },
+                    id: item?.id ?? null,
+                    name: item?.name ?? item?.publisherName ?? "",
+                    // Đọc từ API; nếu backend chưa có thì để rỗng -> dùng placeholder
+                    logoUrl: item?.logoUrl ?? item?.logo ?? "",
+                },
         );
 
         // Fallback: suy ra danh sách NXB từ sản phẩm khi API chưa trả về gì
         const viewed = normalized.length > 0
             ? normalized
             : Array.from(
-                  new Set(products.map((p) => p.publisher).filter(Boolean)),
-              ).map((name) => ({ id: null, name, logoUrl: "" }));
+                new Set(products.map((p) => p.publisher).filter(Boolean)),
+            ).map((name) => ({ id: null, name, logoUrl: "" }));
 
         return viewed
             .filter((pub) => pub.name && pub.name.trim())
@@ -608,7 +624,7 @@ export const useHome = (options = {}) => {
                     id: pub.id ?? `pub-${index}`,
                     name,
                     shortName: cleanShort || name.toUpperCase(),
-                    highlight: index === 0,
+                    highlight: false,
                     logoUrl: pub.logoUrl || "",
                 };
             });
@@ -744,6 +760,7 @@ export const useHome = (options = {}) => {
         handleNextFlashSalePage,
         getDiscountPercent,
         getOriginalPrice,
+        getSalePrice,
         categories,
         bestsellerList,
         activeBestseller,

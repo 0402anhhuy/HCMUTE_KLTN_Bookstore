@@ -58,6 +58,9 @@ const Checkout = () => {
         formatPrice,
         checkoutItems,
         subtotal,
+        promotionDiscount,
+        subtotalAfterPromo,
+        getCheckoutItemPricing,
         shippingFee,
         rawShippingFee,
         calculateDiscount,
@@ -325,9 +328,8 @@ const Checkout = () => {
                                                     setSelectedAddressIdx(idx);
                                                     setUseCustomAddress(false);
                                                 }}
-                                                className={`checkout-address-item-card ${
-                                                    isSelected ? "selected" : ""
-                                                }`}
+                                                className={`checkout-address-item-card ${isSelected ? "selected" : ""
+                                                    }`}
                                             >
                                                 <input
                                                     type="radio"
@@ -372,9 +374,8 @@ const Checkout = () => {
                                         onClick={() =>
                                             setUseCustomAddress(true)
                                         }
-                                        className={`checkout-address-item-card ${
-                                            useCustomAddress ? "selected" : ""
-                                        }`}
+                                        className={`checkout-address-item-card ${useCustomAddress ? "selected" : ""
+                                            }`}
                                     >
                                         <input
                                             type="radio"
@@ -441,9 +442,8 @@ const Checkout = () => {
                                         onClick={() =>
                                             setPaymentMethod(opt.value)
                                         }
-                                        className={`checkout-payment-card ${
-                                            isSelected ? "selected" : ""
-                                        }`}
+                                        className={`checkout-payment-card ${isSelected ? "selected" : ""
+                                            }`}
                                     >
                                         <div className="checkout-payment-card-top">
                                             <div className="checkout-payment-icon-wrapper">
@@ -451,12 +451,11 @@ const Checkout = () => {
                                             </div>
                                             {opt.badge && (
                                                 <span
-                                                    className={`checkout-payment-badge ${
-                                                        opt.value === "WALLET" &&
+                                                    className={`checkout-payment-badge ${opt.value === "WALLET" &&
                                                         (user?.walletBalance || 0) < total
-                                                            ? "danger"
-                                                            : ""
-                                                    }`}
+                                                        ? "danger"
+                                                        : ""
+                                                        }`}
                                                 >
                                                     {opt.badge}
                                                 </span>
@@ -511,7 +510,10 @@ const Checkout = () => {
 
                         {/* Items List */}
                         <div className="checkout-items-scroll-list">
-                            {buyNowProduct ? (
+                            {buyNowProduct ? (() => {
+                                const buyNowPricing = getCheckoutItemPricing(buyNowProduct);
+                                const buyNowUnitSalePrice = buyNowPricing.salePrice ?? (Number(buyNowProduct.price) || 0);
+                                return (
                                 <div className="checkout-item-preview-row">
                                     <div className="checkout-item-thumb-box">
                                         {buyNowProduct.imageUrl || (Array.isArray(buyNowProduct.imageUrls) && buyNowProduct.imageUrls[0]) ? (
@@ -536,14 +538,27 @@ const Checkout = () => {
                                         </div>
                                         <div className="checkout-item-qty">
                                             Số lượng: {qty}
+                                            {buyNowPricing.discountPercent > 0 && ` (-${buyNowPricing.discountPercent}%)`}
                                         </div>
                                     </div>
                                     <div className="checkout-item-total-price">
-                                        {formatPrice((Number(buyNowProduct.price) || 0) * qty)}
+                                        <span>{formatPrice(buyNowUnitSalePrice * qty)}</span>
+                                        {buyNowPricing.originalPrice && buyNowPricing.discountPercent > 0 && (
+                                            <span style={{ display: "block", fontSize: "12px", color: "#94a3b8", textDecoration: "line-through", fontWeight: 400 }}>
+                                                {formatPrice(buyNowPricing.originalPrice * qty)}
+                                            </span>
+                                        )}
                                     </div>
                                 </div>
-                            ) : (
-                                checkoutItems.map((item, idx) => (
+                                );
+                            })() : (
+                                checkoutItems.map((item, idx) => {
+                                    const itemPricing = getCheckoutItemPricing(item.product);
+                                    const itemSalePrice =
+                                        itemPricing.salePrice ??
+                                        (Number(item.product?.price) || 0);
+                                    const itemQty = Number(item.quantity) || 1;
+                                    return (
                                     <div
                                         key={item.id || `checkout-item-${idx}`}
                                         className="checkout-item-preview-row"
@@ -570,16 +585,21 @@ const Checkout = () => {
                                                 {item.product?.name || "Sách"}
                                             </div>
                                             <div className="checkout-item-qty">
-                                                Số lượng: {item.quantity || 1}
+                                                Số lượng: {itemQty}
+                                                {itemPricing.discountPercent > 0 && ` (-${itemPricing.discountPercent}%)`}
                                             </div>
                                         </div>
                                         <div className="checkout-item-total-price">
-                                            {formatPrice(
-                                                (Number(item.product?.price) || 0) * (Number(item.quantity) || 1),
+                                            <span>{formatPrice(itemSalePrice * itemQty)}</span>
+                                            {itemPricing.originalPrice && itemPricing.discountPercent > 0 && (
+                                                <span style={{ display: "block", fontSize: "12px", color: "#94a3b8", textDecoration: "line-through", fontWeight: 400 }}>
+                                                    {formatPrice(itemPricing.originalPrice * itemQty)}
+                                                </span>
                                             )}
                                         </div>
                                     </div>
-                                ))
+                                    );
+                                })
                             )}
                         </div>
 
@@ -678,7 +698,7 @@ const Checkout = () => {
                                             const discountVal =
                                                 calculateDiscount(
                                                     c,
-                                                    subtotal,
+                                                    subtotalAfterPromo,
                                                     rawShippingFee,
                                                 );
                                             const isBest = Boolean(
@@ -697,11 +717,10 @@ const Checkout = () => {
                                                         isEligible &&
                                                         setCouponCode(c.code)
                                                     }
-                                                    className={`checkout-voucher-item-card ${
-                                                        isSelected
-                                                            ? "selected"
-                                                            : ""
-                                                    } ${!isEligible ? "ineligible" : ""}`}
+                                                    className={`checkout-voucher-item-card ${isSelected
+                                                        ? "selected"
+                                                        : ""
+                                                        } ${!isEligible ? "ineligible" : ""}`}
                                                 >
                                                     <div className="checkout-voucher-item-left">
                                                         <div className="checkout-voucher-code-row">
@@ -716,7 +735,7 @@ const Checkout = () => {
                                                         </div>
                                                         <div className="checkout-voucher-desc-text">
                                                             {c.discountType ===
-                                                            "PERCENT"
+                                                                "PERCENT"
                                                                 ? `Giảm ${c.discountValue}%`
                                                                 : `Giảm ${formatPrice(c.discountValue)}`}
                                                         </div>
@@ -761,12 +780,20 @@ const Checkout = () => {
                                 </span>
                             </div>
 
+                            {promotionDiscount > 0 && (
+                                <div className="checkout-totals-row discount">
+                                    <span>Ưu đãi Flash Sale</span>
+                                    <span className="checkout-totals-val">
+                                        -{formatPrice(promotionDiscount)}
+                                    </span>
+                                </div>
+                            )}
+
                             <div className="checkout-totals-row">
                                 <span>Phí vận chuyển</span>
                                 <span
-                                    className={`checkout-totals-val ${
-                                        shippingFee === 0 ? "free-ship" : ""
-                                    }`}
+                                    className={`checkout-totals-val ${shippingFee === 0 ? "free-ship" : ""
+                                        }`}
                                 >
                                     {shippingFee === 0
                                         ? "Miễn phí"

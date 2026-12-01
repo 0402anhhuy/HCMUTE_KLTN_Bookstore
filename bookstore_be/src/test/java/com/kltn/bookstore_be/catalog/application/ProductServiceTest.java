@@ -360,6 +360,64 @@ class ProductServiceTest {
         }
 
         @Test
+        @DisplayName("Gửi lại sản phẩm bị REJECTED về PENDING - xóa lý do từ chối và thông báo")
+        void updateProduct_resubmitRejectedToPending_clearsReasonAndNotifies() {
+            sampleProduct.setStatus(Product.ProductStatus.REJECTED);
+            sampleProduct.setRejectionReason("Ảnh bìa bị mờ");
+
+            Product updatedDetails = Product.builder()
+                    .name("Doraemon Tập 1 - Ảnh rõ")
+                    .author("Fujiko F. Fujio")
+                    .publisher("NXB Kim Đồng")
+                    .isbn("978-604-123-456-7")
+                    .description("Mô tả mới")
+                    .price(BigDecimal.valueOf(25000))
+                    .stockQuantity(100)
+                    .imageUrls(List.of("https://example.com/clear.jpg"))
+                    .status(Product.ProductStatus.PENDING)
+                    .build();
+
+            when(productRepository.findById(1L)).thenReturn(Optional.of(sampleProduct));
+            when(productRepository.save(any(Product.class))).thenReturn(sampleProduct);
+
+            productService.updateProduct(1L, updatedDetails);
+
+            assertEquals(Product.ProductStatus.PENDING, sampleProduct.getStatus());
+            assertNull(sampleProduct.getRejectionReason());
+            verify(notificationService).notifyManagersAndAdmins(
+                    eq("Sản phẩm chờ duyệt lại"),
+                    contains("Doraemon Tập 1 - Ảnh rõ"),
+                    any(),
+                    eq("products"),
+                    eq(1L));
+        }
+
+        @Test
+        @DisplayName("Manager (non-admin) sửa sản phẩm REJECTED - ép về PENDING dù payload gửi ACTIVE/REJECTED")
+        void updateProduct_nonAdminEditingRejected_forcesPending() {
+            sampleProduct.setStatus(Product.ProductStatus.REJECTED);
+            sampleProduct.setRejectionReason("Thiếu thông tin");
+
+            Product updatedDetails = Product.builder()
+                    .name("Doraemon Tập 1 - Đã bổ sung")
+                    .author("Fujiko F. Fujio")
+                    .publisher("NXB Kim Đồng")
+                    .price(BigDecimal.valueOf(25000))
+                    .stockQuantity(100)
+                    .imageUrls(List.of("https://example.com/ok.jpg"))
+                    .status(Product.ProductStatus.ACTIVE)
+                    .build();
+
+            when(productRepository.findById(1L)).thenReturn(Optional.of(sampleProduct));
+            when(productRepository.save(any(Product.class))).thenReturn(sampleProduct);
+
+            productService.updateProduct(1L, updatedDetails, null, false);
+
+            assertEquals(Product.ProductStatus.PENDING, sampleProduct.getStatus());
+            assertNull(sampleProduct.getRejectionReason());
+        }
+
+        @Test
         @DisplayName("Duyệt lại sản phẩm từng bị từ chối - xóa rejectionReason")
         void updateProduct_approveRejectedProduct_clearsRejectionReason() {
             sampleProduct.setStatus(Product.ProductStatus.REJECTED);
