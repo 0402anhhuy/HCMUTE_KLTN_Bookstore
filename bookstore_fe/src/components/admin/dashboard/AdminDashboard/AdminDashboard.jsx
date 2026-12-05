@@ -30,6 +30,7 @@ const AdminDashboard = () => {
         auditLogs,
         shippers,
         loadData,
+        loadAuditLogs,
         handleLogout,
         showToast,
         navTabs,
@@ -210,7 +211,7 @@ const AdminDashboard = () => {
                             {activeTab === "audit-logs" && (
                                 <AdminAuditLogs
                                     auditLogs={auditLogs}
-                                    loadData={loadData}
+                                    loadData={loadAuditLogs}
                                 />
                             )}
                         </>
