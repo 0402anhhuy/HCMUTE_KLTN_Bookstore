@@ -7,6 +7,7 @@ import {
     mergeProductImages,
     removeProductImageAt,
     sortProductsByReviewPriority,
+    mergeDashboardProducts,
 } from './productImages.js';
 
 test('parseProductImages parses string and array inputs cleanly', () => {
@@ -82,4 +83,24 @@ test('sortProductsByReviewPriority puts PENDING first, then REJECTED, ACTIVE, IN
         [10, 12, 15, 11, 14, 18],
     );
     assert.deepEqual(sortProductsByReviewPriority(null), []);
+});
+
+test('mergeDashboardProducts deduplicates status lists and prioritizes PENDING first', () => {
+    const merged = mergeDashboardProducts({
+        active: { content: [{ id: 10, status: 'ACTIVE' }, { id: 11, status: 'ACTIVE' }] },
+        pending: [{ id: 15, status: 'PENDING' }, { id: 10, status: 'PENDING' }],
+        inactive: [{ id: 12, status: 'INACTIVE' }],
+        rejected: [null, { id: 14, status: 'REJECTED' }, {}],
+    });
+
+    assert.deepEqual(
+        merged.map((p) => [p.id, p.status]),
+        [
+            [15, 'PENDING'],
+            [14, 'REJECTED'],
+            [11, 'ACTIVE'],
+            [10, 'ACTIVE'],
+            [12, 'INACTIVE'],
+        ],
+    );
 });

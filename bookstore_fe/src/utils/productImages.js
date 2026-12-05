@@ -59,3 +59,27 @@ export const sortProductsByReviewPriority = (products) => {
         return (Number(b?.id) || 0) - (Number(a?.id) || 0);
     });
 };
+
+const normalizeList = (value) =>
+    Array.isArray(value?.content) ? value.content : Array.isArray(value) ? value : [];
+
+/** Merges product status buckets, deduplicating by ID and sorting by review priority. */
+export const mergeDashboardProducts = ({
+    active = [],
+    pending = [],
+    inactive = [],
+    rejected = [],
+} = {}) => {
+    const productMap = new Map();
+    [
+        ...normalizeList(pending),
+        ...normalizeList(rejected),
+        ...normalizeList(active),
+        ...normalizeList(inactive),
+    ].forEach((product) => {
+        if (product?.id) {
+            productMap.set(product.id, product);
+        }
+    });
+    return sortProductsByReviewPriority(Array.from(productMap.values()));
+};
