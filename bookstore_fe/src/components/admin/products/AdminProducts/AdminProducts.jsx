@@ -234,7 +234,8 @@ const AdminProducts = ({ products = [], categories = [], loadData }) => {
                 <>
                     {/* Desktop Table */}
                     <div className="admin-desktop-table admin-products-table-wrapper">
-                        <table className="admin-products-table">
+                        <div className="admin-products-table-scroll">
+                            <table className="admin-products-table">
                             <thead>
                                 <tr className="admin-products-thead-row">
                                     <th className="admin-products-th">SẢN PHẨM</th>
@@ -311,7 +312,10 @@ const AdminProducts = ({ products = [], categories = [], loadData }) => {
                                                 </span>
                                             </td>
                                             <td className="admin-products-td-nowrap">
-                                                <span className="admin-products-author-text">
+                                                <span
+                                                    className="admin-products-author-text"
+                                                    title={p.author || "Chưa rõ"}
+                                                >
                                                     {p.author || "Chưa rõ"}
                                                 </span>
                                             </td>
@@ -397,6 +401,7 @@ const AdminProducts = ({ products = [], categories = [], loadData }) => {
                                 })}
                             </tbody>
                         </table>
+                        </div>
 
                         {/* Pagination Controls */}
                         <div className="admin-products-pagination">

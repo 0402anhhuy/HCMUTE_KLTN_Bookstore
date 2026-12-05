@@ -283,8 +283,15 @@
     box-shadow: var(--adm-shadow-sm);
 }
 
+.admin-products-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
 .admin-products-table {
     width: 100%;
+    min-width: 860px;
+    table-layout: fixed;
     border-collapse: collapse;
     text-align: left;
 }
@@ -295,23 +302,42 @@
 }
 
 .admin-products-th {
-    padding: 14px 20px;
+    padding: 14px 12px;
     font-size: 0.75rem;
     font-weight: 700;
     color: #64748b;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .admin-products-th-center {
-    padding: 14px 20px;
+    padding: 14px 12px;
     font-size: 0.75rem;
     font-weight: 700;
     color: #64748b;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     text-align: center;
+    white-space: nowrap;
 }
+
+.admin-products-th:first-child,
+.admin-products-td:first-child {
+    padding-left: 20px;
+}
+
+.admin-products-th-center:last-child,
+.admin-products-td-nowrap:last-child {
+    padding-right: 20px;
+}
+
+.admin-products-table th:nth-child(2) { width: 18%; }
+.admin-products-table th:nth-child(3) { width: 13%; }
+.admin-products-table th:nth-child(4) { width: 96px; }
+.admin-products-table th:nth-child(5) { width: 96px; }
+.admin-products-table th:nth-child(6) { width: 118px; }
+.admin-products-table th:nth-child(7) { width: 132px; }
 
 .admin-products-row {
     border-bottom: 1px solid #f1f5f9;
@@ -324,12 +350,12 @@
 }
 
 .admin-products-td {
-    padding: 14px 20px;
+    padding: 14px 12px;
     vertical-align: middle;
 }
 
 .admin-products-td-nowrap {
-    padding: 14px 20px;
+    padding: 14px 12px;
     white-space: nowrap;
     vertical-align: middle;
 }
@@ -377,7 +403,7 @@
     color: var(--adm-text-main);
     font-size: 0.925rem;
     line-height: 1.35;
-    max-width: 240px;
+    max-width: 100%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -392,7 +418,7 @@
 
 /* Category column */
 .admin-products-category-badge {
-    display: inline-flex;
+    display: inline-block;
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 0.775rem;
@@ -400,14 +426,21 @@
     background-color: #f1f5f9;
     color: #475569;
     border: 1px solid #e2e8f0;
-    max-width: 180px;
+    max-width: 100%;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    vertical-align: middle;
+    box-sizing: border-box;
 }
 
 /* Author column */
 .admin-products-author-text {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: 0.875rem;
     color: #334155;
     font-weight: 600;
@@ -528,10 +561,11 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 14px;
+    padding: 6px 12px;
     border-radius: var(--adm-radius-md);
     font-size: 0.8rem;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
     transition: all 0.2s ease;
 }
