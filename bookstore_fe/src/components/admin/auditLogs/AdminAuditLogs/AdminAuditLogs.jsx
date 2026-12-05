@@ -222,11 +222,11 @@ const AdminAuditLogs = ({ auditLogs = [], loadData }) => {
                             className="admin-audit-logs-filter-select"
                         >
                             <option value="ALL">Tất cả hành động</option>
-                            <option value="CREATE">Tạo mới (Create/Add)</option>
-                            <option value="UPDATE">Cập nhật (Update/Edit)</option>
-                            <option value="DELETE">Xóa (Delete/Remove)</option>
-                            <option value="SECURITY">Kiểm duyệt / Khóa (Block/Approve)</option>
-                            <option value="LOGIN">Đăng nhập (Login/Auth)</option>
+                            <option value="CREATE">Tạo mới</option>
+                            <option value="UPDATE">Cập nhật</option>
+                            <option value="DELETE">Xóa</option>
+                            <option value="SECURITY">Kiểm duyệt / Khóa</option>
+                            <option value="LOGIN">Đăng nhập</option>
                         </select>
                     </div>
 
@@ -239,13 +239,13 @@ const AdminAuditLogs = ({ auditLogs = [], loadData }) => {
                             className="admin-audit-logs-filter-select"
                         >
                             <option value="ALL">Tất cả thực thể</option>
-                            <option value="USER">Người dùng (User)</option>
-                            <option value="PRODUCT">Sản phẩm (Product)</option>
-                            <option value="COUPON">Mã giảm giá (Coupon)</option>
-                            <option value="PROMOTION">Khuyến mãi (Promotion)</option>
-                            <option value="ORDER">Đơn hàng (Order)</option>
-                            <option value="CATEGORY">Danh mục (Category)</option>
-                            <option value="SYSTEM">Hệ thống (System)</option>
+                            <option value="USER">Người dùng</option>
+                            <option value="PRODUCT">Sản phẩm</option>
+                            <option value="COUPON">Mã giảm giá</option>
+                            <option value="PROMOTION">Khuyến mãi</option>
+                            <option value="ORDER">Đơn hàng</option>
+                            <option value="CATEGORY">Danh mục</option>
+                            <option value="SYSTEM">Hệ thống</option>
                         </select>
                     </div>
 
