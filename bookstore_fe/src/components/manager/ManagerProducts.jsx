@@ -19,6 +19,7 @@ import {
   getInitialEditProductStatus,
   isReviewStatusLocked,
   resolveManagerProductSaveStatus,
+  validateManagerProductForm,
 } from './managerProductForm';
 import {
   buildCategoryTree,
@@ -141,6 +142,11 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
 
   const handleCreateProduct = async (e) => {
     e.preventDefault();
+    const validationError = validateManagerProductForm(productForm);
+    if (validationError) {
+      showToast(validationError, 'error');
+      return;
+    }
     try {
       const payload = buildProductPayload();
       await api.post(`/products?categoryId=${productForm.categoryId}`, payload);
@@ -181,6 +187,11 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
 
   const handleUpdateProduct = async (e) => {
     e.preventDefault();
+    const validationError = validateManagerProductForm(productForm);
+    if (validationError) {
+      showToast(validationError, 'error');
+      return;
+    }
     try {
       const payload = buildProductPayload();
       await api.put(`/products/${editingProductId}?categoryId=${productForm.categoryId}`, payload);
@@ -1060,7 +1071,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
               </button>
             </div>
 
-            <form onSubmit={handleCreateProduct}>
+            <form onSubmit={handleCreateProduct} noValidate>
               <div className="manager-modal-body">
                 <div className="manager-modal-form-grid">
 
@@ -1370,7 +1381,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
               </button>
             </div>
 
-            <form onSubmit={handleUpdateProduct}>
+            <form onSubmit={handleUpdateProduct} noValidate>
               <div className="manager-modal-body">
                 <div className="manager-modal-form-grid">
 
