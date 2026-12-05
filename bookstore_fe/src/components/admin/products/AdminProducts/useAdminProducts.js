@@ -1,6 +1,10 @@
 import { useState, useEffect, useMemo } from "react";
 import { productService } from "@/services/productService";
 import { buildCategoryTree, flattenCategoryTree } from "@/utils/categoryTree";
+import {
+    getProductImagesList,
+    sortProductsByReviewPriority,
+} from "@/utils/productImages";
 
 export const useAdminProducts = ({ products = [], categories = [] }) => {
     // Search & Filter state
@@ -45,17 +49,9 @@ export const useAdminProducts = ({ products = [], categories = [] }) => {
         fetchCounts();
     }, [products]);
 
-    const getImagesList = (urlStr) => {
-        if (!urlStr) return [];
-        return urlStr
-            .split(" || ")
-            .map((s) => s.trim())
-            .filter(Boolean);
-    };
-
-    // Filtered and Paginated Products
+    // Filtered and Paginated Products (luôn ưu tiên sản phẩm chờ duyệt lên đầu)
     const filteredProducts = useMemo(() => {
-        return products.filter((p) => {
+        const filtered = products.filter((p) => {
             const matchesSearch =
                 p.name.toLowerCase().includes(productSearch.toLowerCase()) ||
                 (p.author &&
@@ -81,6 +77,7 @@ export const useAdminProducts = ({ products = [], categories = [] }) => {
 
             return matchesSearch && matchesCategory && matchesStatus;
         });
+        return sortProductsByReviewPriority(filtered);
     }, [products, productSearch, categoryFilter, productStatusFilter]);
 
     const totalProductPages =
@@ -118,7 +115,7 @@ export const useAdminProducts = ({ products = [], categories = [] }) => {
         filteredProducts,
         totalProductPages,
         paginatedProducts,
-        getImagesList,
+        getProductImagesList,
         handleResetFilters,
     };
 };

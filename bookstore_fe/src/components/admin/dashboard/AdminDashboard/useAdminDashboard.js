@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { userService } from "@/services/userService";
 import { categoryService } from "@/services/categoryService";
@@ -28,6 +28,7 @@ export const useAdminDashboard = () => {
     );
 
     const [loading, setLoading] = useState(false);
+    const productsRequestIdRef = useRef(0);
     const [users, setUsers] = useState([]);
     const [totalUsers, setTotalUsers] = useState(0);
     const [products, setProducts] = useState([]);
@@ -38,31 +39,35 @@ export const useAdminDashboard = () => {
     const [auditLogs, setAuditLogs] = useState([]);
     const [shippers, setShippers] = useState([]);
 
+    const loadProducts = useCallback(async () => {
+        const requestId = ++productsRequestIdRef.current;
+        try {
+            const mergedProducts = await productService.fetchDashboardProducts();
+            if (requestId === productsRequestIdRef.current) {
+                setProducts(mergedProducts);
+            }
+        } catch (error) {
+            console.error("Error loading admin products", error);
+        }
+    }, []);
+
     const loadData = useCallback(async () => {
         setLoading(true);
         try {
             const [
+                ,
                 userRes,
                 usersRes,
                 catRes,
-                prodRes,
-                pendingRes,
-                inactiveRes,
-                rejectedRes,
                 orderRes,
                 couponRes,
                 logRes,
                 shipperRes,
             ] = await Promise.all([
+                loadProducts(),
                 userService.getTotalUsers().catch(() => ({ data: 0 })),
                 userService.getUsers().catch(() => ({ data: [] })),
                 categoryService.getCategories().catch(() => ({ data: [] })),
-                productService.getProducts({ size: 1000 }).catch(() => ({ data: [] })),
-                productService.getPendingProducts().catch(() => ({ data: [] })),
-                productService
-                    .getProductsByStatus("INACTIVE")
-                    .catch(() => ({ data: [] })),
-                productService.getRejectedProducts().catch(() => ({ data: [] })),
                 orderService.getOrders().catch(() => ({ data: [] })),
                 couponService.getCoupons().catch(() => ({ data: [] })),
                 auditLogService.getAuditLogs().catch(() => ({ data: [] })),
@@ -73,30 +78,6 @@ export const useAdminDashboard = () => {
             setTotalUsers(userRes.data || 0);
             setCategories(catRes.data || []);
 
-            const activeList =
-                prodRes.data?.content ||
-                (Array.isArray(prodRes.data) ? prodRes.data : []);
-            const pendingList = Array.isArray(pendingRes.data)
-                ? pendingRes.data
-                : [];
-            const inactiveList = Array.isArray(inactiveRes.data)
-                ? inactiveRes.data
-                : [];
-            const rejectedList = Array.isArray(rejectedRes.data)
-                ? rejectedRes.data
-                : [];
-
-            const productMap = new Map();
-            [
-                ...activeList,
-                ...pendingList,
-                ...inactiveList,
-                ...rejectedList,
-            ].forEach((p) => {
-                if (p && p.id) productMap.set(p.id, p);
-            });
-            setProducts(Array.from(productMap.values()));
-
             setOrders(orderRes.data || []);
             setCoupons(couponRes.data || []);
             setAuditLogs(logRes.data || []);
@@ -106,7 +87,7 @@ export const useAdminDashboard = () => {
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [loadProducts]);
 
     const loadAuditLogs = useCallback(async () => {
         const response = await auditLogService.getAuditLogs();
@@ -124,21 +105,29 @@ export const useAdminDashboard = () => {
 
     useEffect(() => {
         if (user?.role !== "ADMIN") return;
-        let timer;
-        const handleRealtimeRefresh = () => {
-            if (timer) window.clearTimeout(timer);
-            timer = window.setTimeout(() => {
+        let orderTimer;
+        let productTimer;
+        const handleOrderRefresh = () => {
+            if (orderTimer) window.clearTimeout(orderTimer);
+            orderTimer = window.setTimeout(() => {
                 loadData();
             }, 250);
         };
-        window.addEventListener("order-updated", handleRealtimeRefresh);
-        window.addEventListener("product-updated", handleRealtimeRefresh);
-        return () => {
-            if (timer) window.clearTimeout(timer);
-            window.removeEventListener("order-updated", handleRealtimeRefresh);
-            window.removeEventListener("product-updated", handleRealtimeRefresh);
+        const handleProductRefresh = () => {
+            if (productTimer) window.clearTimeout(productTimer);
+            productTimer = window.setTimeout(() => {
+                loadProducts();
+            }, 150);
         };
-    }, [user?.role, loadData]);
+        window.addEventListener("order-updated", handleOrderRefresh);
+        window.addEventListener("product-updated", handleProductRefresh);
+        return () => {
+            if (orderTimer) window.clearTimeout(orderTimer);
+            if (productTimer) window.clearTimeout(productTimer);
+            window.removeEventListener("order-updated", handleOrderRefresh);
+            window.removeEventListener("product-updated", handleProductRefresh);
+        };
+    }, [user?.role, loadData, loadProducts]);
 
     const handleLogout = () => {
         logoutUser();
@@ -178,6 +167,7 @@ export const useAdminDashboard = () => {
         auditLogs,
         shippers,
         loadData,
+        loadProducts,
         loadAuditLogs,
         handleLogout,
         showToast,
