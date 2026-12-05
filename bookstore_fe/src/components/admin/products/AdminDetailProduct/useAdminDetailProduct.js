@@ -27,24 +27,37 @@ export const useAdminDetailProduct = ({ productId, onBack, loadMainData }) => {
         if (productId) fetchProduct();
     }, [productId, showToast]);
 
-    const handleApprove = async () => {
+    const updateProductStatus = async (statusPatch, successMessage, fallbackError) => {
+        const categoryId = product?.category?.id;
+        const url = categoryId
+            ? `/products/${productId}?categoryId=${categoryId}`
+            : `/products/${productId}`;
         try {
-            await api.put(
-                `/products/${productId}?categoryId=${product?.category?.id}`,
-                {
-                    ...product,
-                    status: "ACTIVE",
-                    rejectionReason: null,
-                },
-            );
-            showToast?.("Đã duyệt sản phẩm thành công", "success");
+            await api.put(url, {
+                ...product,
+                ...statusPatch,
+            });
+            showToast?.(successMessage, "success");
             loadMainData?.();
             onBack?.();
+            return true;
         } catch (err) {
             console.error(err);
-            showToast?.("Lỗi khi duyệt sản phẩm", "error");
+            const message =
+                err?.response?.data?.error ||
+                err?.response?.data?.message ||
+                fallbackError;
+            showToast?.(message, "error");
+            return false;
         }
     };
+
+    const handleApprove = () =>
+        updateProductStatus(
+            { status: "ACTIVE", rejectionReason: null },
+            "Đã duyệt sản phẩm thành công",
+            "Lỗi khi duyệt sản phẩm",
+        );
 
     const openRejectModal = () => {
         setRejectReason("");
@@ -67,44 +80,25 @@ export const useAdminDetailProduct = ({ productId, onBack, loadMainData }) => {
         }
         setSubmittingReject(true);
         try {
-            await api.put(
-                `/products/${productId}?categoryId=${product?.category?.id}`,
-                {
-                    ...product,
-                    status: "REJECTED",
-                    rejectionReason: trimmedReason,
-                },
+            const ok = await updateProductStatus(
+                { status: "REJECTED", rejectionReason: trimmedReason },
+                "Đã từ chối sản phẩm",
+                "Lỗi khi từ chối sản phẩm",
             );
-            showToast?.("Đã từ chối sản phẩm", "success");
-            setIsRejectModalOpen(false);
-            loadMainData?.();
-            onBack?.();
-        } catch (err) {
-            console.error(err);
-            const message = err?.response?.data?.message || "Lỗi khi từ chối sản phẩm";
-            showToast?.(message, "error");
+            if (ok) {
+                setIsRejectModalOpen(false);
+            }
         } finally {
             setSubmittingReject(false);
         }
     };
 
-    const handleDeactivate = async () => {
-        try {
-            await api.put(
-                `/products/${productId}?categoryId=${product?.category?.id}`,
-                {
-                    ...product,
-                    status: "INACTIVE",
-                },
-            );
-            showToast?.("Đã tạm ẩn sản phẩm", "success");
-            loadMainData?.();
-            onBack?.();
-        } catch (err) {
-            console.error(err);
-            showToast?.("Lỗi khi cập nhật trạng thái sản phẩm", "error");
-        }
-    };
+    const handleDeactivate = () =>
+        updateProductStatus(
+            { status: "INACTIVE" },
+            "Đã tạm ẩn sản phẩm",
+            "Lỗi khi cập nhật trạng thái sản phẩm",
+        );
 
     const images = getProductImagesList(product);
 
