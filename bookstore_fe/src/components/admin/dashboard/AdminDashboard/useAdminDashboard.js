@@ -89,6 +89,11 @@ export const useAdminDashboard = () => {
         }
     }, [loadProducts]);
 
+    const loadAuditLogs = useCallback(async () => {
+        const response = await auditLogService.getAuditLogs();
+        setAuditLogs(response.data || []);
+    }, []);
+
     useEffect(() => {
         if (user?.role === "ADMIN") {
             const timer = window.setTimeout(() => {
@@ -163,6 +168,7 @@ export const useAdminDashboard = () => {
         shippers,
         loadData,
         loadProducts,
+        loadAuditLogs,
         handleLogout,
         showToast,
         navTabs,

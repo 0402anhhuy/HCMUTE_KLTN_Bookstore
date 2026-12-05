@@ -1,106 +1,221 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
+
+const normalizeAuditText = (value) =>
+    String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toUpperCase();
+
+const ACTION_FILTER_TERMS = {
+    CREATE: ["CREATE", "ADD", "INSERT", "REGISTER"],
+    UPDATE: [
+        "UPDATE",
+        "EDIT",
+        "MODIFY",
+        "TOGGLE",
+        "STATUS",
+        "REPLY",
+        "PROCESS",
+        "ASSIGN",
+        "DELIVER",
+        "STOCK_MOVEMENT",
+        "PAYMENT",
+        "WALLET",
+        "RETURN",
+        "CANCEL",
+    ],
+    DELETE: ["DELETE", "REMOVE"],
+    SECURITY: [
+        "REJECT",
+        "BLOCK",
+        "BAN",
+        "APPROVE",
+        "RESET_PASSWORD",
+        "CHANGE_PASSWORD",
+    ],
+    LOGIN: ["LOGIN", "AUTH"],
+};
+
+const ENTITY_FILTER_TERMS = {
+    USER: ["USER", "REGISTER", "PASSWORD", "PROFILE", "TAI KHOAN", "NGUOI DUNG", "DANG NHAP"],
+    PRODUCT: ["PRODUCT", "STOCK", "REVIEW", "SAN PHAM", "SACH", "DANH GIA"],
+    COUPON: ["COUPON", "MA GIAM GIA", "MA GIAM"],
+    PROMOTION: ["PROMOTION", "KHUYEN MAI", "UU DAI"],
+    ORDER: [
+        "ORDER",
+        "PAYMENT",
+        "WALLET",
+        "RETURN",
+        "SHIPPER",
+        "DON HANG",
+        "THANH TOAN",
+        "HOAN TIEN",
+        "DOI TRA",
+    ],
+    CATEGORY: ["CATEGORY", "DANH MUC"],
+    SYSTEM: ["SYSTEM", "HE THONG"],
+};
+
+const ENTITY_ACTIONS = {
+    USER: [
+        "LOGIN",
+        "AUTH",
+        "REGISTER",
+        "RESET_PASSWORD",
+        "CHANGE_PASSWORD",
+        "UPDATE_PROFILE",
+        "CREATE_USER_BY_ADMIN",
+        "UPDATE_USER_BY_ADMIN",
+        "UPDATE_STATUS_BY_ADMIN",
+    ],
+    PRODUCT: [
+        "STOCK_MOVEMENT",
+        "ADD_REVIEW",
+        "DELETE_REVIEW",
+        "REPLY_REVIEW",
+    ],
+    COUPON: ["COUPON"],
+    PROMOTION: ["PROMOTION"],
+    ORDER: [
+        "CREATE_ORDER",
+        "WALLET_REFUND",
+        "CANCEL_ORDER",
+        "UPDATE_ORDER",
+        "RETURN",
+        "PROCESS_RETURN",
+        "DELIVER_ORDER",
+        "ASSIGN_SHIPPER",
+        "PAYMENT",
+    ],
+    CATEGORY: ["CATEGORY"],
+    SYSTEM: ["SYSTEM"],
+};
+
+const containsAny = (value, terms) =>
+    terms.some((term) => value.includes(term));
+
+const matchesActionFilter = (action, actionFilter) => {
+    const actionTerms = ACTION_FILTER_TERMS[actionFilter];
+    return (
+        actionTerms !== undefined &&
+        containsAny(normalizeAuditText(action), actionTerms)
+    );
+};
+
+export const getAuditLogMetrics = (auditLogs = []) => {
+    const logs = auditLogs || [];
+    const countMatching = (filters) =>
+        logs.filter((log) =>
+            filters.some((filter) => matchesActionFilter(log.action, filter))
+        ).length;
+
+    return {
+        total: logs.length,
+        createCount: countMatching(["CREATE"]),
+        updateCount: countMatching(["UPDATE"]),
+        sensitiveCount: countMatching(["DELETE", "SECURITY"]),
+    };
+};
+
+export const getSafeCurrentPage = (currentPage, totalPages) =>
+    Math.min(Math.max(1, currentPage), Math.max(1, totalPages));
+
+const matchesEntityFilter = (log, entityFilter) => {
+    const action = normalizeAuditText(log.action);
+    const knownEntity = Object.entries(ENTITY_ACTIONS).find(([, actions]) =>
+        actions.some(
+            (term) => action === term || action.startsWith(`${term}_`)
+        )
+    );
+
+    if (knownEntity) {
+        return knownEntity[0] === entityFilter;
+    }
+
+    return containsAny(
+        normalizeAuditText(
+            [log.entityName, log.description].filter(Boolean).join(" ")
+        ),
+        ENTITY_FILTER_TERMS[entityFilter] || []
+    );
+};
 
 export const useAdminAuditLogs = ({ auditLogs = [], loadData }) => {
     const [searchTerm, setSearchTerm] = useState("");
     const [actionFilter, setActionFilter] = useState("ALL");
     const [entityFilter, setEntityFilter] = useState("ALL");
-    const [currentPage, setCurrentPage] = useState(1);
+    const [currentPageState, setCurrentPageState] = useState(1);
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [selectedLog, setSelectedLog] = useState(null);
     const pageSize = 10;
 
-    // 1. TỔNG HỢP KPI THỐNG KÊ LOGS
-    const kpiMetrics = useMemo(() => {
-        const total = (auditLogs || []).length;
-        let createCount = 0;
-        let updateCount = 0;
-        let sensitiveCount = 0;
+    useEffect(() => {
+        if (!loadData) return undefined;
 
-        (auditLogs || []).forEach((log) => {
-            const act = (log.action || "").toUpperCase();
-            if (act.includes("CREATE") || act.includes("ADD") || act.includes("INSERT")) {
-                createCount += 1;
-            } else if (
-                act.includes("UPDATE") ||
-                act.includes("EDIT") ||
-                act.includes("MODIFY") ||
-                act.includes("TOGGLE") ||
-                act.includes("STATUS")
+        let isLoading = false;
+        const refreshLogs = async () => {
+            if (
+                isLoading ||
+                document.visibilityState === "hidden"
             ) {
-                updateCount += 1;
-            } else if (
-                act.includes("DELETE") ||
-                act.includes("REMOVE") ||
-                act.includes("REJECT") ||
-                act.includes("BLOCK") ||
-                act.includes("BAN")
-            ) {
-                sensitiveCount += 1;
+                return;
             }
-        });
 
-        return {
-            total,
-            createCount,
-            updateCount,
-            sensitiveCount,
+            isLoading = true;
+            try {
+                await loadData();
+            } catch (error) {
+                console.error("Lỗi khi đồng bộ nhật ký:", error);
+            } finally {
+                isLoading = false;
+            }
         };
-    }, [auditLogs]);
+
+        refreshLogs();
+        const intervalId = window.setInterval(refreshLogs, 5000);
+        window.addEventListener("focus", refreshLogs);
+        document.addEventListener("visibilitychange", refreshLogs);
+
+        return () => {
+            window.clearInterval(intervalId);
+            window.removeEventListener("focus", refreshLogs);
+            document.removeEventListener("visibilitychange", refreshLogs);
+        };
+    }, [loadData]);
+
+    // 1. TỔNG HỢP KPI THỐNG KÊ LOGS
+    const kpiMetrics = useMemo(
+        () => getAuditLogMetrics(auditLogs),
+        [auditLogs]
+    );
 
     // 2. LỌC DANH SÁCH LOGS THEO TỪ KHÓA, HÀNH ĐỘNG VÀ THỰC THỂ
     const filteredLogs = useMemo(() => {
         return (auditLogs || []).filter((log) => {
             const term = searchTerm.trim().toLowerCase();
-            const actionStr = (log.action || "").toLowerCase();
-            const entityStr = (log.entityName || "").toLowerCase();
-            const usernameStr = (log.username || "").toLowerCase();
-            const descStr = (log.description || "").toLowerCase();
+            const actionStr = normalizeAuditText(log.action);
+            const entityStr = normalizeAuditText(log.entityName);
+            const usernameStr = normalizeAuditText(log.username);
+            const descStr = normalizeAuditText(log.description);
             const entityIdStr = String(log.entityId || "").toLowerCase();
-
             const matchesSearch =
                 !term ||
-                actionStr.includes(term) ||
-                entityStr.includes(term) ||
-                usernameStr.includes(term) ||
-                descStr.includes(term) ||
+                actionStr.includes(normalizeAuditText(term)) ||
+                entityStr.includes(normalizeAuditText(term)) ||
+                usernameStr.includes(normalizeAuditText(term)) ||
+                descStr.includes(normalizeAuditText(term)) ||
                 entityIdStr.includes(term);
 
             let matchesAction = true;
             if (actionFilter !== "ALL") {
-                const act = (log.action || "").toUpperCase();
-                if (actionFilter === "CREATE") {
-                    matchesAction =
-                        act.includes("CREATE") ||
-                        act.includes("ADD") ||
-                        act.includes("INSERT");
-                } else if (actionFilter === "UPDATE") {
-                    matchesAction =
-                        act.includes("UPDATE") ||
-                        act.includes("EDIT") ||
-                        act.includes("MODIFY") ||
-                        act.includes("TOGGLE") ||
-                        act.includes("STATUS");
-                } else if (actionFilter === "DELETE") {
-                    matchesAction =
-                        act.includes("DELETE") ||
-                        act.includes("REMOVE");
-                } else if (actionFilter === "SECURITY") {
-                    matchesAction =
-                        act.includes("REJECT") ||
-                        act.includes("BLOCK") ||
-                        act.includes("BAN") ||
-                        act.includes("APPROVE");
-                } else if (actionFilter === "LOGIN") {
-                    matchesAction =
-                        act.includes("LOGIN") ||
-                        act.includes("AUTH");
-                }
+                matchesAction = matchesActionFilter(log.action, actionFilter);
             }
 
             let matchesEntity = true;
             if (entityFilter !== "ALL") {
-                const ent = (log.entityName || "").toUpperCase();
-                matchesEntity = ent.includes(entityFilter.toUpperCase());
+                matchesEntity = matchesEntityFilter(log, entityFilter);
             }
 
             return matchesSearch && matchesAction && matchesEntity;
@@ -109,6 +224,7 @@ export const useAdminAuditLogs = ({ auditLogs = [], loadData }) => {
 
     // 3. PHÂN TRANG
     const totalPages = Math.max(1, Math.ceil(filteredLogs.length / pageSize));
+    const currentPage = getSafeCurrentPage(currentPageState, totalPages);
 
     const paginatedLogs = useMemo(() => {
         const start = (currentPage - 1) * pageSize;
@@ -135,7 +251,7 @@ export const useAdminAuditLogs = ({ auditLogs = [], loadData }) => {
         setSearchTerm("");
         setActionFilter("ALL");
         setEntityFilter("ALL");
-        setCurrentPage(1);
+        setCurrentPageState(1);
     }, []);
 
     // 6. XUẤT BÁO CÁO CSV (UTF-8 có BOM)
@@ -193,20 +309,28 @@ export const useAdminAuditLogs = ({ auditLogs = [], loadData }) => {
         searchTerm,
         setSearchTerm: (val) => {
             setSearchTerm(val);
-            setCurrentPage(1);
+            setCurrentPageState(1);
         },
         actionFilter,
         setActionFilter: (val) => {
             setActionFilter(val);
-            setCurrentPage(1);
+            setCurrentPageState(1);
         },
         entityFilter,
         setEntityFilter: (val) => {
             setEntityFilter(val);
-            setCurrentPage(1);
+            setCurrentPageState(1);
         },
         currentPage,
-        setCurrentPage,
+        setCurrentPage: (nextPage) => {
+            setCurrentPageState((previousPage) => {
+                const page =
+                    typeof nextPage === "function"
+                        ? nextPage(getSafeCurrentPage(previousPage, totalPages))
+                        : nextPage;
+                return getSafeCurrentPage(page, totalPages);
+            });
+        },
         totalPages,
         pageSize,
         filteredLogs,

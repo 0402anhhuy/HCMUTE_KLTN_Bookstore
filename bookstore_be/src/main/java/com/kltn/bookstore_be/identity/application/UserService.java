@@ -362,5 +362,6 @@ public class UserService {
     public void updateLastLogin(User user) {
         user.setLastLoginAt(LocalDateTime.now());
         userRepository.save(user);
+        auditLogService.log(user, "LOGIN_SUCCESS", "Đăng nhập thành công");
     }
 }

@@ -438,6 +438,8 @@ class UserServiceTest {
 
             assertNotNull(sampleUser.getLastLoginAt());
             verify(userRepository).save(sampleUser);
+            verify(auditLogService).log(
+                    sampleUser, "LOGIN_SUCCESS", "Đăng nhập thành công");
         }
     }
 
