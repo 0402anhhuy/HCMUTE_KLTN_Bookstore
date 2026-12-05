@@ -7,6 +7,7 @@ import { orderService } from "@/services/orderService";
 import { couponService } from "@/services/couponService";
 import { auditLogService } from "@/services/auditLogService";
 import { shipperService } from "@/services/shipperService";
+import { sortProductsByReviewPriority } from "@/utils/productImages";
 import { useApp } from "@/context/AppContext";
 import {
     LayoutDashboard,
@@ -88,14 +89,14 @@ export const useAdminDashboard = () => {
 
             const productMap = new Map();
             [
-                ...activeList,
                 ...pendingList,
-                ...inactiveList,
                 ...rejectedList,
+                ...activeList,
+                ...inactiveList,
             ].forEach((p) => {
                 if (p && p.id) productMap.set(p.id, p);
             });
-            setProducts(Array.from(productMap.values()));
+            setProducts(sortProductsByReviewPriority(Array.from(productMap.values())));
 
             setOrders(orderRes.data || []);
             setCoupons(couponRes.data || []);

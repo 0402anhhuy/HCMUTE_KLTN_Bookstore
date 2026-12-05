@@ -36,7 +36,7 @@ const AdminProducts = ({ products = [], categories = [], loadData }) => {
         filteredProducts,
         totalProductPages,
         paginatedProducts,
-        getImagesList,
+        getProductImagesList,
         handleResetFilters,
     } = useAdminProducts({ products, categories });
 
@@ -256,7 +256,7 @@ const AdminProducts = ({ products = [], categories = [], loadData }) => {
                                     const isProductActive =
                                         p.status === "ACTIVE" && p.stockQuantity > 0;
                                     const thumbUrl =
-                                        getImagesList(p.imageUrl)[0] || "";
+                                        getProductImagesList(p)[0] || "";
 
                                     return (
                                         <tr
@@ -453,7 +453,7 @@ const AdminProducts = ({ products = [], categories = [], loadData }) => {
                             const isOutOfStock = p.stockQuantity === 0;
                             const isProductActive =
                                 p.status === "ACTIVE" && p.stockQuantity > 0;
-                            const thumbUrl = getImagesList(p.imageUrl)[0] || "";
+                            const thumbUrl = getProductImagesList(p)[0] || "";
 
                             return (
                                 <div

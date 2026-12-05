@@ -34,3 +34,28 @@ export const removeProductImageAt = (urlStr, index) => {
         .filter((_, idx) => idx !== index)
         .join(" || ");
 };
+
+/** Extracts normalized image URLs from a product object (`imageUrls` array first, then `imageUrl`). */
+export const getProductImagesList = (product) => {
+    if (!product) return [];
+    const fromList = parseProductImages(product.imageUrls);
+    return fromList.length > 0 ? fromList : parseProductImages(product.imageUrl);
+};
+
+const STATUS_REVIEW_ORDER = {
+    PENDING: 0,
+    REJECTED: 1,
+    ACTIVE: 2,
+    INACTIVE: 3,
+};
+
+/** Sorts products so PENDING/REJECTED items appear first, with newest IDs first in each group. */
+export const sortProductsByReviewPriority = (products) => {
+    if (!Array.isArray(products)) return [];
+    return [...products].sort((a, b) => {
+        const rankA = STATUS_REVIEW_ORDER[a?.status] ?? 4;
+        const rankB = STATUS_REVIEW_ORDER[b?.status] ?? 4;
+        if (rankA !== rankB) return rankA - rankB;
+        return (Number(b?.id) || 0) - (Number(a?.id) || 0);
+    });
+};

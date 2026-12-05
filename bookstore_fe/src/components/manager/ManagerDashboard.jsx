@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import api from '../../services/api';
 import { useApp } from '../../context/AppContext';
+import { sortProductsByReviewPriority } from '../../utils/productImages';
 import {
   LayoutDashboard,
   ShoppingBag,
@@ -97,10 +98,10 @@ const ManagerDashboard = () => {
       const rejectedList = Array.isArray(rejectedRes.data) ? rejectedRes.data : [];
 
       const productMap = new Map();
-      [...activeList, ...pendingList, ...inactiveList, ...rejectedList].forEach((p) => {
+      [...pendingList, ...rejectedList, ...activeList, ...inactiveList].forEach((p) => {
         if (p && p.id) productMap.set(p.id, p);
       });
-      setProducts(Array.from(productMap.values()));
+      setProducts(sortProductsByReviewPriority(Array.from(productMap.values())));
 
       const sortedOrders = (orderRes.data || []).sort((a, b) => b.id - a.id);
       setOrders(sortedOrders);

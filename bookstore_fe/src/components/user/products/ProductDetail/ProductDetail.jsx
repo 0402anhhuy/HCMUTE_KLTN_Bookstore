@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import { createPortal } from "react-dom";
 import {
     ShoppingCart,
     Star,
@@ -9,12 +8,6 @@ import {
     ChevronDown,
     ChevronUp,
     Heart,
-    X,
-    ZoomIn,
-    ZoomOut,
-    ChevronLeft,
-    ChevronRight,
-    Maximize2,
     User,
     Building2,
     BookOpenText,
@@ -28,6 +21,7 @@ import {
     RecommendationSection,
     BookCard,
     EmptyState,
+    ProductImageGallery,
 } from "@/components/common";
 import { buildCategoryBreadcrumbs } from "@/utils/categoryTree";
 import { useProductDetail } from "./useProductDetail";
@@ -51,10 +45,7 @@ const ProductDetail = () => {
         averageRating,
         ratingFilter,
         setRatingFilter,
-        activeImageIdx,
-        setActiveImageIdx,
         productImages,
-        mainImageUrl,
         isFavorite,
         formatPrice,
         discountPercent,
@@ -63,30 +54,10 @@ const ProductDetail = () => {
         timeLeft,
         isDescExpanded,
         setIsDescExpanded,
-        isLightboxOpen,
-        lightboxIdx,
-        setLightboxIdx,
-        zoomLevel,
-        panPosition,
-        isDragging,
-        handleMouseDown,
-        handleMouseMove,
-        handleMouseUp,
-        handleTouchStart,
-        handleTouchMove,
-        handleTouchEnd,
-        handleImageClick,
-        openLightbox,
-        closeLightbox,
-        nextLightboxImage,
-        prevLightboxImage,
         handleAddToCart,
         handleToggleFavorite,
         handleBuyNow,
         getProductImagesList,
-        zoomIn,
-        zoomOut,
-        resetZoom,
     } = useProductDetail();
 
     if (loading) {
@@ -114,14 +85,6 @@ const ProductDetail = () => {
         ...buildCategoryBreadcrumbs(product.category, product.name),
     ];
 
-    const maxVisibleThumbs = 4;
-    const totalImagesCount = productImages.length;
-    const hasMoreThumbs = totalImagesCount > maxVisibleThumbs;
-    const visibleThumbs = hasMoreThumbs
-        ? productImages.slice(0, 4)
-        : productImages;
-    const remainingCount = totalImagesCount - 3;
-
     return (
         <div className="page-container animate-fade-in product-detail-container">
             {/* Breadcrumb */}
@@ -132,62 +95,12 @@ const ProductDetail = () => {
             {/* Top Layout */}
             <div className="product-detail-main-layout">
                 {/* CỘT TRÁI - KHUNG HÌNH VÀ THUMBNAILS (STICKY TRÊN DESKTOP) */}
-                <div className="product-detail-left-card">
-                    <div
-                        className="product-detail-main-cover-box group"
-                        onClick={() => openLightbox(activeImageIdx)}
-                        title="Nhấp để phóng to / Đọc thử nội dung sách"
-                    >
-                        <img
-                            src={
-                                productImages[activeImageIdx]?.url ||
-                                mainImageUrl
-                            }
-                            alt={product.name}
-                            className="product-detail-main-cover-img"
-                        />
-                        <div className="product-detail-cover-hover-hint">
-                            <Maximize2 size={16} /> Phóng to đọc thử
-                        </div>
-                    </div>
-
-                    {/* Thanh Thumbnails hiển thị 4 hình + badge +N */}
-                    <div className="product-detail-thumbs-strip">
-                        {visibleThumbs.map((imgObj, idx) => {
-                            const isFourthItemWithMore =
-                                hasMoreThumbs && idx === 3;
-
-                            return (
-                                <div
-                                    key={idx}
-                                    onClick={() => {
-                                        if (isFourthItemWithMore) {
-                                            openLightbox(3);
-                                        } else {
-                                            setActiveImageIdx(idx);
-                                        }
-                                    }}
-                                    className={`product-detail-thumb-box ${activeImageIdx === idx ? "active" : ""
-                                        } ${isFourthItemWithMore
-                                            ? "thumb-has-more"
-                                            : ""
-                                        }`}
-                                >
-                                    <img
-                                        src={imgObj.url}
-                                        alt={`thumb-${idx}`}
-                                        className="product-detail-thumb-img"
-                                    />
-                                    {isFourthItemWithMore && (
-                                        <div className="product-detail-thumb-overlay-more">
-                                            <span>+{remainingCount}</span>
-                                        </div>
-                                    )}
-                                </div>
-                            );
-                        })}
-                    </div>
-                </div>
+                <ProductImageGallery
+                    key={product.id}
+                    images={productImages}
+                    productName={product.name}
+                    zoomHintText="Phóng to đọc thử"
+                />
 
                 {/* CỘT PHẢI - THÔNG TIN, VẬN CHUYỂN, CHI TIẾT & MÔ TẢ SẢN PHẨM */}
                 <div className="product-detail-right-col">
@@ -737,151 +650,6 @@ const ProductDetail = () => {
                     </button>
                 </div>
             </div>
-
-            {/* LIGHTBOX PREVIEW FULLSCREEN MODAL */}
-            {isLightboxOpen && createPortal(
-                <div
-                    className="product-detail-lightbox-overlay"
-                    onClick={closeLightbox}
-                >
-                    <div
-                        className="product-detail-lightbox-card"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        {/* Header */}
-                        <div className="product-detail-lightbox-header">
-                            <div className="lightbox-title-box">
-                                <span className="lightbox-book-title">
-                                    {product.name}
-                                </span>
-                                <span className="lightbox-page-badge">
-                                    Trang {lightboxIdx + 1} / {totalImagesCount}
-                                </span>
-                            </div>
-                            {/* Lightbox Actions Group */}
-                            <div className="lightbox-actions-group">
-                                {/* Bộ điều khiển nấc zoom */}
-                                <div className="lightbox-zoom-controller">
-                                    <button
-                                        type="button"
-                                        onClick={zoomOut}
-                                        disabled={zoomLevel <= 1.0}
-                                        className="lightbox-zoom-btn"
-                                        title="Thu nhỏ về 100%"
-                                        aria-label="Thu nhỏ"
-                                    >
-                                        <ZoomOut size={18} />
-                                    </button>
-
-                                    <span
-                                        className="lightbox-zoom-label tabular-nums"
-                                        onClick={resetZoom}
-                                        title="Nhấp để đặt lại về 100%"
-                                    >
-                                        {Math.round(zoomLevel * 100)}%
-                                    </span>
-
-                                    <button
-                                        type="button"
-                                        onClick={zoomIn}
-                                        disabled={zoomLevel >= 3.0}
-                                        className="lightbox-zoom-btn"
-                                        title="Phóng to"
-                                        aria-label="Phóng to"
-                                    >
-                                        <ZoomIn size={18} />
-                                    </button>
-                                </div>
-
-                                <button
-                                    type="button"
-                                    onClick={closeLightbox}
-                                    className="lightbox-close-btn"
-                                    title="Đóng preview"
-                                    aria-label="Đóng preview"
-                                >
-                                    <X size={22} />
-                                </button>
-                            </div>
-                        </div>
-
-                        {/* Vùng xem ảnh tràn viền */}
-                        <div className="product-detail-lightbox-stage">
-                            {totalImagesCount > 1 && (
-                                <button
-                                    type="button"
-                                    onClick={prevLightboxImage}
-                                    className="lightbox-arrow-btn prev"
-                                    title="Trang trước"
-                                    aria-label="Trang trước"
-                                >
-                                    <ChevronLeft size={36} />
-                                </button>
-                            )}
-
-                            <div
-                                className={`lightbox-image-wrapper ${zoomLevel > 1 ? "can-drag" : ""
-                                    } ${isDragging ? "dragging" : ""}`}
-                                onClick={handleImageClick}
-                                onMouseDown={handleMouseDown}
-                                onMouseMove={handleMouseMove}
-                                onMouseUp={handleMouseUp}
-                                onMouseLeave={handleMouseUp}
-                                onTouchStart={handleTouchStart}
-                                onTouchMove={handleTouchMove}
-                                onTouchEnd={handleTouchEnd}
-                            >
-                                <img
-                                    src={productImages[lightboxIdx]?.url}
-                                    alt={`Trang ${lightboxIdx + 1}`}
-                                    className={`lightbox-main-img ${zoomLevel > 1.0 ? "zoomed" : ""}`}
-                                    style={{
-                                        transform: `translate(${panPosition.x}px, ${panPosition.y}px) scale(${zoomLevel})`,
-                                        transition: isDragging ? "none" : "transform 0.35s cubic-bezier(0.25, 1, 0.5, 1)",
-                                        cursor: zoomLevel > 1.0 ? (isDragging ? "grabbing" : "grab") : "zoom-in",
-                                    }}
-                                    draggable={false}
-                                />
-                            </div>
-
-                            {totalImagesCount > 1 && (
-                                <button
-                                    type="button"
-                                    onClick={nextLightboxImage}
-                                    className="lightbox-arrow-btn next"
-                                    title="Trang tiếp theo"
-                                    aria-label="Trang tiếp theo"
-                                >
-                                    <ChevronRight size={36} />
-                                </button>
-                            )}
-                        </div>
-
-                        {/* Thanh Thumbnails dưới đáy */}
-                        {totalImagesCount > 1 && (
-                            <div className="product-detail-lightbox-thumbs-bar">
-                                {productImages.map((imgObj, idx) => (
-                                    <div
-                                        key={idx}
-                                        onClick={() => {
-                                            setLightboxIdx(idx);
-                                            resetZoom();
-                                        }}
-                                        className={`lightbox-mini-thumb ${lightboxIdx === idx ? "active" : ""
-                                            }`}
-                                    >
-                                        <img
-                                            src={imgObj.url}
-                                            alt={`thumb-${idx}`}
-                                        />
-                                    </div>
-                                ))}
-                            </div>
-                        )}
-                    </div>
-                </div>,
-                document.body
-            )}
         </div>
     );
 };

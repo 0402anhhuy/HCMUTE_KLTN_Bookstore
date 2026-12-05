@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "@/services/api";
 import { useApp } from "@/context/AppContext";
+import { getProductImagesList } from "@/utils/productImages";
 
 export const useAdminDetailProduct = ({ productId, onBack, loadMainData }) => {
     const { showToast } = useApp();
@@ -105,25 +106,12 @@ export const useAdminDetailProduct = ({ productId, onBack, loadMainData }) => {
         }
     };
 
-    const images =
-        Array.isArray(product?.imageUrls) && product.imageUrls.length > 0
-            ? product.imageUrls
-            : typeof product?.imageUrl === "string"
-              ? product.imageUrl
-                    .split("||")
-                    .map((s) => s.trim())
-                    .filter(Boolean)
-              : [];
-
-    const displayImage =
-        images.length > 0
-            ? images[0]
-            : "https://via.placeholder.com/300x400?text=No+Image";
+    const images = getProductImagesList(product);
 
     return {
         product,
         loading,
-        displayImage,
+        images,
         isRejectModalOpen,
         rejectReason,
         rejectError,
