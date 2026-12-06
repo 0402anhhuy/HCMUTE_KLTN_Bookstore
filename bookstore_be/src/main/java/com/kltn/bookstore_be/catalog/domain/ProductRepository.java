@@ -11,9 +11,15 @@ import org.springframework.stereotype.Repository;
 import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
+    @Override
+    @EntityGraph(attributePaths = {"category", "category.parentCategory", "publisherEntity"})
+    Optional<Product> findById(Long id);
+
+    @EntityGraph(attributePaths = {"category", "category.parentCategory", "publisherEntity"})
     @Query("SELECT p FROM Product p WHERE p.status = 'ACTIVE' " +
             "AND (:keyword IS NULL OR LOWER(p.name) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
             "OR LOWER(p.author) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
@@ -41,6 +47,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @EntityGraph(attributePaths = {"category", "publisherEntity"})
     List<Product> findByStatusAndIdIn(Product.ProductStatus status, Collection<Long> ids);
 
+    @EntityGraph(attributePaths = {"category", "category.parentCategory", "publisherEntity"})
     List<Product> findByStatusOrderByIdDesc(Product.ProductStatus status);
 
     @EntityGraph(attributePaths = {"category", "publisherEntity"})

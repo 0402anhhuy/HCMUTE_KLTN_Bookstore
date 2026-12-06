@@ -155,6 +155,7 @@
 /* Main Content Area */
 .admin-dashboard-main-wrapper {
     flex: 1;
+    min-width: 0;
     margin-left: 250px;
     min-height: 100vh;
     display: flex;
