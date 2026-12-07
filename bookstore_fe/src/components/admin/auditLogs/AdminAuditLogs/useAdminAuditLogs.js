@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 
 const normalizeAuditText = (value) =>
     String(value || "")
@@ -150,6 +150,40 @@ export const useAdminAuditLogs = ({ auditLogs = [], loadData }) => {
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [selectedLog, setSelectedLog] = useState(null);
     const pageSize = 10;
+
+    useEffect(() => {
+        if (!loadData) return undefined;
+
+        let isLoading = false;
+        const refreshLogs = async () => {
+            if (
+                isLoading ||
+                document.visibilityState === "hidden"
+            ) {
+                return;
+            }
+
+            isLoading = true;
+            try {
+                await loadData();
+            } catch (error) {
+                console.error("Lỗi khi đồng bộ nhật ký:", error);
+            } finally {
+                isLoading = false;
+            }
+        };
+
+        refreshLogs();
+        const intervalId = window.setInterval(refreshLogs, 5000);
+        window.addEventListener("focus", refreshLogs);
+        document.addEventListener("visibilitychange", refreshLogs);
+
+        return () => {
+            window.clearInterval(intervalId);
+            window.removeEventListener("focus", refreshLogs);
+            document.removeEventListener("visibilitychange", refreshLogs);
+        };
+    }, [loadData]);
 
     // 1. TỔNG HỢP KPI THỐNG KÊ LOGS
     const kpiMetrics = useMemo(

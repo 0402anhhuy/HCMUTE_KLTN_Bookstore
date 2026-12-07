@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import api from '../../services/api';
+import { productService } from '../../services/productService';
 import { useApp } from '../../context/AppContext';
 import {
   LayoutDashboard,
@@ -55,6 +56,7 @@ const ManagerDashboard = () => {
   // Loading & Data State
   const [loading, setLoading] = useState(false);
   const hasLoadedOnceRef = useRef(false);
+  const productsRequestIdRef = useRef(0);
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [orders, setOrders] = useState([]);
@@ -62,27 +64,33 @@ const ManagerDashboard = () => {
   const [stockMovements, setStockMovements] = useState([]);
   const [shippers, setShippers] = useState([]);
 
+  const loadProducts = useCallback(async () => {
+    const requestId = ++productsRequestIdRef.current;
+    try {
+      const mergedProducts = await productService.fetchDashboardProducts();
+      if (requestId === productsRequestIdRef.current) {
+        setProducts(mergedProducts);
+      }
+    } catch (error) {
+      console.error('Error loading manager products', error);
+    }
+  }, []);
+
   const loadData = useCallback(async () => {
     if (!hasLoadedOnceRef.current) {
       setLoading(true);
     }
     try {
       const [
+        ,
         catRes,
-        activeRes,
-        pendingRes,
-        inactiveRes,
-        rejectedRes,
         orderRes,
         reviewRes,
         movementRes,
         shipperRes
       ] = await Promise.all([
+        loadProducts(),
         api.get('/categories').catch(() => ({ data: [] })),
-        api.get('/products', { params: { size: 1000 } }).catch(() => ({ data: [] })),
-        api.get('/products/status/PENDING').catch(() => ({ data: [] })),
-        api.get('/products/status/INACTIVE').catch(() => ({ data: [] })),
-        api.get('/products/status/REJECTED').catch(() => ({ data: [] })),
         api.get('/orders/all').catch(() => ({ data: [] })),
         api.get('/reviews').catch(() => ({ data: [] })),
         api.get('/products/stock-movements').catch(() => ({ data: [] })),
@@ -90,17 +98,6 @@ const ManagerDashboard = () => {
       ]);
 
       setCategories(catRes.data || []);
-
-      const activeList = activeRes.data?.content || (Array.isArray(activeRes.data) ? activeRes.data : []);
-      const pendingList = Array.isArray(pendingRes.data) ? pendingRes.data : [];
-      const inactiveList = Array.isArray(inactiveRes.data) ? inactiveRes.data : [];
-      const rejectedList = Array.isArray(rejectedRes.data) ? rejectedRes.data : [];
-
-      const productMap = new Map();
-      [...activeList, ...pendingList, ...inactiveList, ...rejectedList].forEach((p) => {
-        if (p && p.id) productMap.set(p.id, p);
-      });
-      setProducts(Array.from(productMap.values()));
 
       const sortedOrders = (orderRes.data || []).sort((a, b) => b.id - a.id);
       setOrders(sortedOrders);
@@ -123,7 +120,7 @@ const ManagerDashboard = () => {
       hasLoadedOnceRef.current = true;
       setLoading(false);
     }
-  }, []);
+  }, [loadProducts]);
 
   // Load all data on mount
   useEffect(() => {
@@ -139,7 +136,13 @@ const ManagerDashboard = () => {
 
   useEffect(() => {
     if (!user?.id || (user.role !== 'MANAGER' && user.role !== 'ADMIN')) return;
-    const handleProductUpdated = () => loadData();
+    let productRefreshTimer;
+    const handleProductUpdated = () => {
+      if (productRefreshTimer) window.clearTimeout(productRefreshTimer);
+      productRefreshTimer = window.setTimeout(() => {
+        loadProducts();
+      }, 150);
+    };
     const handleOrderUpdated = () => {
       if (activeTab !== 'orders') {
         loadData();
@@ -148,10 +151,11 @@ const ManagerDashboard = () => {
     window.addEventListener('product-updated', handleProductUpdated);
     window.addEventListener('order-updated', handleOrderUpdated);
     return () => {
+      if (productRefreshTimer) window.clearTimeout(productRefreshTimer);
       window.removeEventListener('product-updated', handleProductUpdated);
       window.removeEventListener('order-updated', handleOrderUpdated);
     };
-  }, [user?.id, user?.role, activeTab, loadData]);
+  }, [user?.id, user?.role, activeTab, loadData, loadProducts]);
 
   const handleNotificationClick = (n) => {
     if (!n.read) {
@@ -398,7 +402,7 @@ const ManagerDashboard = () => {
                 <DashboardHome user={user} products={products} orders={orders} />
               )}
               {activeTab === 'products' && (
-                <ManagerProducts products={products} categories={categories} loadData={loadData} />
+                <ManagerProducts products={products} categories={categories} loadData={loadProducts} />
               )}
               {activeTab === 'orders' && (
                 <ManagerOrders orders={orders} shippers={shippers} loadData={loadData} />

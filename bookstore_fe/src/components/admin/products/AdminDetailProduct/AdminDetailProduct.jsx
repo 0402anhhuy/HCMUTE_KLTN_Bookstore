@@ -1,4 +1,6 @@
-import { ArrowLeft, Check, X, BookOpen, Layers } from "lucide-react";
+import { ArrowLeft, Check, X, Layers } from "lucide-react";
+import { ProductImageGallery } from "@/components/common";
+import { getCategoryPath } from "@/utils/categoryTree";
 import { useAdminDetailProduct } from "./useAdminDetailProduct";
 import "./AdminDetailProduct.css";
 
@@ -6,7 +8,7 @@ const AdminDetailProduct = ({ productId, onBack, loadMainData }) => {
     const {
         product,
         loading,
-        displayImage,
+        images,
         isRejectModalOpen,
         rejectReason,
         rejectError,
@@ -93,34 +95,23 @@ const AdminDetailProduct = ({ productId, onBack, loadMainData }) => {
                                 : "Tạm ẩn"}
                         </span>
                         <span className="admin-detail-product-category-badge">
-                            {product.category?.name || "Chưa phân loại"}
+                            {getCategoryPath(product.category) ||
+                                product.category?.name ||
+                                "Chưa phân loại"}
                         </span>
                     </div>
                 </div>
 
                 {/* Body Content */}
                 <div className="admin-detail-product-body">
-                    {/* Left Cover Image */}
-                    <div className="admin-detail-product-cover-wrapper">
-                        {displayImage ? (
-                            <img
-                                src={displayImage}
-                                alt={product.name}
-                                className="admin-detail-product-cover-img"
-                                onError={(e) => {
-                                    e.target.style.display = "none";
-                                    e.target.nextElementSibling?.style.setProperty("display", "flex");
-                                }}
-                            />
-                        ) : null}
-                        <div
-                            className="admin-detail-cover-placeholder"
-                            style={{ display: displayImage ? "none" : "flex" }}
-                        >
-                            <BookOpen size={48} color="#94a3b8" />
-                            <span>Không có ảnh bìa</span>
-                        </div>
-                    </div>
+                    {/* Left Gallery (4 ảnh + Lightbox phóng to như trang chi tiết) */}
+                    <ProductImageGallery
+                        key={product.id}
+                        images={images}
+                        productName={product.name}
+                        className="admin-detail-gallery-col"
+                        zoomHintText="Phóng to kiểm duyệt ảnh"
+                    />
 
                     {/* Right Details */}
                     <div className="admin-detail-product-info-panel">
@@ -166,6 +157,14 @@ const AdminDetailProduct = ({ productId, onBack, loadMainData }) => {
                         {/* Specifications Grid */}
                         <div className="admin-detail-section-title">Thông số xuất bản</div>
                         <div className="admin-detail-product-specs-grid">
+                            <div className="admin-detail-product-spec-item">
+                                <span className="spec-label">Nhà xuất bản:</span>
+                                <span className="spec-value">{product.publisher || "Đang cập nhật"}</span>
+                            </div>
+                            <div className="admin-detail-product-spec-item">
+                                <span className="spec-label">Dịch giả:</span>
+                                <span className="spec-value">{product.translator || "Đang cập nhật"}</span>
+                            </div>
                             <div className="admin-detail-product-spec-item">
                                 <span className="spec-label">Nhà cung cấp:</span>
                                 <span className="spec-value">{product.supplierName || "Đang cập nhật"}</span>

@@ -152,6 +152,20 @@ class ProductServiceTest {
         }
 
         @Test
+        @DisplayName("Lấy danh sách sản phẩm theo trạng thái - ủy quyền truy vấn có sắp xếp mới nhất")
+        void getProductsByStatus_delegatesToRepository() {
+            sampleProduct.setStatus(Product.ProductStatus.PENDING);
+            when(productRepository.findByStatusOrderByIdDesc(Product.ProductStatus.PENDING))
+                    .thenReturn(List.of(sampleProduct));
+
+            List<Product> result = productService.getProductsByStatus(Product.ProductStatus.PENDING);
+
+            assertEquals(1, result.size());
+            assertEquals(Product.ProductStatus.PENDING, result.get(0).getStatus());
+            verify(productRepository).findByStatusOrderByIdDesc(Product.ProductStatus.PENDING);
+        }
+
+        @Test
         @DisplayName("Lấy tất cả danh mục sản phẩm")
         void getAllCategories_returnsCategoryList() {
             Category cat2 = Category.builder().id(2L).name("Khoa học").build();
@@ -415,6 +429,65 @@ class ProductServiceTest {
 
             assertEquals(Product.ProductStatus.PENDING, sampleProduct.getStatus());
             assertNull(sampleProduct.getRejectionReason());
+        }
+
+        @Test
+        @DisplayName("Manager (non-admin) sửa sản phẩm ACTIVE - ép về PENDING và gửi thông báo duyệt lại")
+        void updateProduct_nonAdminEditingActive_forcesPendingAndNotifies() {
+            sampleProduct.setStatus(Product.ProductStatus.ACTIVE);
+
+            Product updatedDetails = Product.builder()
+                    .name("Doraemon Tập 1 - Đã sửa giá")
+                    .author("Fujiko F. Fujio")
+                    .publisher("NXB Kim Đồng")
+                    .price(BigDecimal.valueOf(999000))
+                    .stockQuantity(100)
+                    .imageUrls(List.of("https://example.com/edited.jpg"))
+                    .status(Product.ProductStatus.ACTIVE)
+                    .build();
+
+            when(productRepository.findById(1L)).thenReturn(Optional.of(sampleProduct));
+            when(productRepository.save(any(Product.class))).thenReturn(sampleProduct);
+
+            productService.updateProduct(1L, updatedDetails, null, false);
+
+            assertEquals(Product.ProductStatus.PENDING, sampleProduct.getStatus());
+            assertNull(sampleProduct.getRejectionReason());
+            verify(notificationService).notifyManagersAndAdmins(
+                    eq("Sản phẩm chờ duyệt lại"),
+                    contains("Doraemon Tập 1 - Đã sửa giá"),
+                    any(),
+                    eq("products"),
+                    eq(1L));
+        }
+
+        @Test
+        @DisplayName("Manager (non-admin) sửa sản phẩm INACTIVE - ép về PENDING để Admin duyệt lại")
+        void updateProduct_nonAdminEditingInactive_forcesPending() {
+            sampleProduct.setStatus(Product.ProductStatus.INACTIVE);
+
+            Product updatedDetails = Product.builder()
+                    .name("Doraemon Tập 1 - Đã sửa")
+                    .author("Fujiko F. Fujio")
+                    .publisher("NXB Kim Đồng")
+                    .price(BigDecimal.valueOf(25000))
+                    .stockQuantity(100)
+                    .imageUrls(List.of("https://example.com/edited.jpg"))
+                    .status(Product.ProductStatus.INACTIVE)
+                    .build();
+
+            when(productRepository.findById(1L)).thenReturn(Optional.of(sampleProduct));
+            when(productRepository.save(any(Product.class))).thenReturn(sampleProduct);
+
+            productService.updateProduct(1L, updatedDetails, null, false);
+
+            assertEquals(Product.ProductStatus.PENDING, sampleProduct.getStatus());
+            verify(notificationService).notifyManagersAndAdmins(
+                    eq("Sản phẩm chờ duyệt lại"),
+                    contains("Doraemon Tập 1 - Đã sửa"),
+                    any(),
+                    eq("products"),
+                    eq(1L));
         }
 
         @Test
