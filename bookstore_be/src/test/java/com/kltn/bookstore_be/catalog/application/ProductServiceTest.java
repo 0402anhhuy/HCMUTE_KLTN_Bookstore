@@ -418,6 +418,65 @@ class ProductServiceTest {
         }
 
         @Test
+        @DisplayName("Manager (non-admin) sửa sản phẩm ACTIVE - ép về PENDING và gửi thông báo duyệt lại")
+        void updateProduct_nonAdminEditingActive_forcesPendingAndNotifies() {
+            sampleProduct.setStatus(Product.ProductStatus.ACTIVE);
+
+            Product updatedDetails = Product.builder()
+                    .name("Doraemon Tập 1 - Đã sửa giá")
+                    .author("Fujiko F. Fujio")
+                    .publisher("NXB Kim Đồng")
+                    .price(BigDecimal.valueOf(999000))
+                    .stockQuantity(100)
+                    .imageUrls(List.of("https://example.com/edited.jpg"))
+                    .status(Product.ProductStatus.ACTIVE)
+                    .build();
+
+            when(productRepository.findById(1L)).thenReturn(Optional.of(sampleProduct));
+            when(productRepository.save(any(Product.class))).thenReturn(sampleProduct);
+
+            productService.updateProduct(1L, updatedDetails, null, false);
+
+            assertEquals(Product.ProductStatus.PENDING, sampleProduct.getStatus());
+            assertNull(sampleProduct.getRejectionReason());
+            verify(notificationService).notifyManagersAndAdmins(
+                    eq("Sản phẩm chờ duyệt lại"),
+                    contains("Doraemon Tập 1 - Đã sửa giá"),
+                    any(),
+                    eq("products"),
+                    eq(1L));
+        }
+
+        @Test
+        @DisplayName("Manager (non-admin) sửa sản phẩm INACTIVE - ép về PENDING để Admin duyệt lại")
+        void updateProduct_nonAdminEditingInactive_forcesPending() {
+            sampleProduct.setStatus(Product.ProductStatus.INACTIVE);
+
+            Product updatedDetails = Product.builder()
+                    .name("Doraemon Tập 1 - Đã sửa")
+                    .author("Fujiko F. Fujio")
+                    .publisher("NXB Kim Đồng")
+                    .price(BigDecimal.valueOf(25000))
+                    .stockQuantity(100)
+                    .imageUrls(List.of("https://example.com/edited.jpg"))
+                    .status(Product.ProductStatus.INACTIVE)
+                    .build();
+
+            when(productRepository.findById(1L)).thenReturn(Optional.of(sampleProduct));
+            when(productRepository.save(any(Product.class))).thenReturn(sampleProduct);
+
+            productService.updateProduct(1L, updatedDetails, null, false);
+
+            assertEquals(Product.ProductStatus.PENDING, sampleProduct.getStatus());
+            verify(notificationService).notifyManagersAndAdmins(
+                    eq("Sản phẩm chờ duyệt lại"),
+                    contains("Doraemon Tập 1 - Đã sửa"),
+                    any(),
+                    eq("products"),
+                    eq(1L));
+        }
+
+        @Test
         @DisplayName("Duyệt lại sản phẩm từng bị từ chối - xóa rejectionReason")
         void updateProduct_approveRejectedProduct_clearsRejectionReason() {
             sampleProduct.setStatus(Product.ProductStatus.REJECTED);

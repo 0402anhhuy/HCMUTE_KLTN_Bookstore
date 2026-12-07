@@ -342,12 +342,9 @@ public class ProductService {
         product.setPage(updatedDetails.getPage());
         product.setLanguage(updatedDetails.getLanguage());
         product.setImageUrls(normalizeImageUrls(updatedDetails));
-        Product.ProductStatus targetStatus = updatedDetails.getStatus();
-        if (!isAdmin && (oldStatus == Product.ProductStatus.REJECTED
-                || oldStatus == Product.ProductStatus.PENDING
-                || targetStatus == Product.ProductStatus.REJECTED)) {
-            targetStatus = Product.ProductStatus.PENDING;
-        }
+        Product.ProductStatus targetStatus = !isAdmin
+                ? Product.ProductStatus.PENDING
+                : updatedDetails.getStatus();
         String oldReason = product.getRejectionReason();
         if (targetStatus == Product.ProductStatus.REJECTED) {
             String reason = updatedDetails.getRejectionReason() != null
@@ -381,7 +378,7 @@ public class ProductService {
                     saved.getId()
             );
         } else if (saved.getStatus() == Product.ProductStatus.PENDING
-                && oldStatus == Product.ProductStatus.REJECTED) {
+                && oldStatus != Product.ProductStatus.PENDING) {
             notificationService.notifyManagersAndAdmins(
                     "Sản phẩm chờ duyệt lại",
                     "Sách '" + saved.getName() + "' đã được chỉnh sửa và gửi lại để Admin phê duyệt.",
