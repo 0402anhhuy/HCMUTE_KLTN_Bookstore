@@ -70,6 +70,7 @@ export const useHome = (options = {}) => {
         // Cho phép dùng chung bộ lọc theo URL: khởi tạo từ query params (trang Catalog)
         // hoặc giữ trạng thái cục bộ (trang chủ)
         syncFiltersWithUrl = false,
+        sort,
     } = options;
 
     const { addToCart } = useApp();
@@ -172,6 +173,7 @@ export const useHome = (options = {}) => {
             minPrice,
             maxPrice,
             selectedPublishers,
+            sort,
         }),
         [
             page,
@@ -180,6 +182,7 @@ export const useHome = (options = {}) => {
             minPrice,
             maxPrice,
             selectedPublishers,
+            sort,
         ],
     );
 

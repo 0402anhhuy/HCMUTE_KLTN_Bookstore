@@ -47,6 +47,7 @@ export function buildProductsRequestUrl(filters) {
         size: String(size),
     });
     appendFilterSearchParams(params, filters);
+    if (filters?.sort) params.set("sort", filters.sort);
     return `/products?${params.toString()}`;
 }
 

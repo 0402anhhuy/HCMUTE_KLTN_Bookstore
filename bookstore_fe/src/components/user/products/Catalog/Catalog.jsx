@@ -59,8 +59,8 @@ const Catalog = () => {
         togglePublisher,
         selectedPriceRanges = [],
         togglePriceRange,
-        selectedCategoryName,
-        removeCategoryFilter,
+        sortOrder,
+        setSortOrder,
         removePriceFilter,
         removeKeywordFilter,
     } = useCatalog();
@@ -146,6 +146,13 @@ const Catalog = () => {
     const hasActiveFilters = Boolean(
         keyword ||
             selectedCategory ||
+            minPrice ||
+            maxPrice ||
+            selectedPriceRanges.length > 0 ||
+            selectedPublishers.length > 0,
+    );
+    const hasNonCategoryActiveFilters = Boolean(
+        keyword ||
             minPrice ||
             maxPrice ||
             selectedPriceRanges.length > 0 ||
@@ -269,7 +276,7 @@ const Catalog = () => {
             </div>
 
             {/* ACTIVE FILTER CHIPS BAR */}
-            {hasActiveFilters && (
+            {hasNonCategoryActiveFilters && (
                 <div className="catalog-active-filters-bar">
                     <span className="catalog-filters-title">
                         Đang lọc:
@@ -285,22 +292,6 @@ const Catalog = () => {
                                     className="chip-remove-btn"
                                     title="Xóa từ khóa"
                                     aria-label="Xóa từ khóa"
-                                >
-                                    <X size={13} />
-                                </button>
-                            </div>
-                        )}
-
-                        {/* Chip Category */}
-                        {selectedCategoryName && (
-                            <div className="catalog-filter-chip">
-                                <span>Danh mục: {selectedCategoryName}</span>
-                                <button
-                                    type="button"
-                                    onClick={removeCategoryFilter}
-                                    className="chip-remove-btn"
-                                    title="Xóa danh mục"
-                                    aria-label="Xóa danh mục"
                                 >
                                     <X size={13} />
                                 </button>
@@ -518,22 +509,45 @@ const Catalog = () => {
                             </p>
                         </div>
 
-                        {/* Nút bấm mở bộ lọc trên Mobile */}
-                        <button
-                            type="button"
-                            className={`catalog-mobile-filter-trigger ${
-                                activeFilterCount > 0 ? "has-active" : ""
-                            }`}
-                            onClick={() => setMobileFilterOpen((prev) => !prev)}
-                        >
-                            <SlidersHorizontal size={15} />
-                            <span>Bộ lọc</span>
-                            {activeFilterCount > 0 && (
-                                <span className="catalog-mobile-filter-badge">
-                                    {activeFilterCount}
-                                </span>
-                            )}
-                        </button>
+                        <div className="catalog-toolbar-actions">
+                            <label
+                                className="catalog-sort-label"
+                                htmlFor="catalog-sort"
+                            >
+                                Sắp xếp theo
+                            </label>
+                            <select
+                                id="catalog-sort"
+                                className="catalog-sort-select"
+                                value={sortOrder}
+                                onChange={(event) => {
+                                    setSortOrder(event.target.value);
+                                    setPage(0);
+                                }}
+                            >
+                                <option value="price,asc">Giá tăng dần</option>
+                                <option value="price,desc">Giá giảm dần</option>
+                            </select>
+
+                            {/* Nút bấm mở bộ lọc trên Mobile */}
+                            <button
+                                type="button"
+                                className={`catalog-mobile-filter-trigger ${
+                                    activeFilterCount > 0 ? "has-active" : ""
+                                }`}
+                                onClick={() =>
+                                    setMobileFilterOpen((prev) => !prev)
+                                }
+                            >
+                                <SlidersHorizontal size={15} />
+                                <span>Bộ lọc</span>
+                                {activeFilterCount > 0 && (
+                                    <span className="catalog-mobile-filter-badge">
+                                        {activeFilterCount}
+                                    </span>
+                                )}
+                            </button>
+                        </div>
                     </div>
 
                     {loading ? (

@@ -371,6 +371,30 @@
     align-items: center;
 }
 
+.catalog-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.catalog-sort-label {
+    color: #64748b;
+    font-size: 0.84rem;
+    white-space: nowrap;
+}
+
+.catalog-sort-select {
+    min-height: 36px;
+    padding: 6px 30px 6px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #334155;
+    font: inherit;
+    font-size: 0.84rem;
+    cursor: pointer;
+}
+
 .catalog-result-count-text {
     color: #64748b;
     font-size: 0.88rem;
@@ -490,6 +514,22 @@
     .catalog-toolbar-bar {
         margin-bottom: 12px;
         padding-bottom: 10px;
+        gap: 8px;
+    }
+
+    .catalog-toolbar-actions {
+        gap: 6px;
+    }
+
+    .catalog-sort-label {
+        display: none;
+    }
+
+    .catalog-sort-select {
+        min-height: 34px;
+        max-width: 145px;
+        padding: 5px 24px 5px 8px;
+        font-size: 0.78rem;
     }
 
     .catalog-mobile-filter-trigger {
