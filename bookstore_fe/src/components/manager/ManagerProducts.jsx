@@ -197,9 +197,9 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
       const payload = buildProductPayload();
       await api.put(`/products/${editingProductId}?categoryId=${productForm.categoryId}`, payload);
       showToast(
-        editingOriginalStatus === 'REJECTED'
-          ? 'Đã gửi lại sản phẩm chờ Admin phê duyệt!'
-          : 'Cập nhật thông tin sản phẩm thành công!',
+        editingOriginalStatus === 'PENDING'
+          ? 'Đã cập nhật sản phẩm đang chờ duyệt!'
+          : 'Đã gửi cập nhật sản phẩm chờ Admin phê duyệt!',
         'success'
       );
       setShowEditModal(false);
@@ -1517,18 +1517,11 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
                       onChange={(e) => setProductForm({ ...productForm, status: e.target.value })}
                       style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: isReviewStatusLocked(editingOriginalStatus) ? '#f8fafc' : '#ffffff', boxSizing: 'border-box' }}
                     >
-                      {isReviewStatusLocked(editingOriginalStatus) ? (
-                        <option value="PENDING">
-                          {editingOriginalStatus === 'REJECTED'
-                            ? 'Gửi lại chờ Admin duyệt'
-                            : 'Chờ Admin duyệt'}
-                        </option>
-                      ) : (
-                        <>
-                          <option value="ACTIVE">Đang bán</option>
-                          <option value="INACTIVE">Tạm ẩn</option>
-                        </>
-                      )}
+                      <option value="PENDING">
+                        {editingOriginalStatus === 'PENDING'
+                          ? 'Chờ Admin duyệt'
+                          : 'Chờ Admin duyệt lại'}
+                      </option>
                     </select>
                   </div>
 

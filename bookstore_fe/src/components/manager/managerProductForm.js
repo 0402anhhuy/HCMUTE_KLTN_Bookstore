@@ -1,13 +1,8 @@
-export const isReviewStatusLocked = (status) =>
-    status === "PENDING" || status === "REJECTED";
+export const isReviewStatusLocked = () => true;
 
-export const getInitialEditProductStatus = (status) =>
-    status === "REJECTED" ? "PENDING" : (status || "ACTIVE");
+export const getInitialEditProductStatus = () => "PENDING";
 
-export const resolveManagerProductSaveStatus = (originalStatus, formStatus) =>
-    originalStatus === "REJECTED"
-        ? getInitialEditProductStatus(originalStatus)
-        : (formStatus || "ACTIVE");
+export const resolveManagerProductSaveStatus = () => "PENDING";
 
 const isBlankValue = (value) =>
     value === "" || value === null || value === undefined || String(value).trim() === "";
