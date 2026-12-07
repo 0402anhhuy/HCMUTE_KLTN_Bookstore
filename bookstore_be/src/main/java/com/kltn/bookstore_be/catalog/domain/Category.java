@@ -2,6 +2,7 @@ package com.kltn.bookstore_be.catalog.domain;
 
 import jakarta.persistence.*;
 import lombok.*;
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import java.util.ArrayList;
@@ -11,10 +12,15 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "categories")
 @Data
-@NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class Category {
+
+    @JsonCreator
+    public Category() {
+        this.children = new ArrayList<>();
+        this.imageUrl = "";
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

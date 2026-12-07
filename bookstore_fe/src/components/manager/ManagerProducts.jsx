@@ -19,6 +19,7 @@ import {
   getInitialEditProductStatus,
   isReviewStatusLocked,
   resolveManagerProductSaveStatus,
+  validateManagerProductForm,
 } from './managerProductForm';
 import {
   buildCategoryTree,
@@ -35,6 +36,7 @@ import {
   parseProductImages,
   mergeProductImages,
   removeProductImageAt,
+  sortProductsByReviewPriority,
 } from '../../utils/productImages';
 
 const ManagerProducts = ({ products = [], categories = [], loadData }) => {
@@ -141,6 +143,11 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
 
   const handleCreateProduct = async (e) => {
     e.preventDefault();
+    const validationError = validateManagerProductForm(productForm);
+    if (validationError) {
+      showToast(validationError, 'error');
+      return;
+    }
     try {
       const payload = buildProductPayload();
       await api.post(`/products?categoryId=${productForm.categoryId}`, payload);
@@ -181,6 +188,11 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
 
   const handleUpdateProduct = async (e) => {
     e.preventDefault();
+    const validationError = validateManagerProductForm(productForm);
+    if (validationError) {
+      showToast(validationError, 'error');
+      return;
+    }
     try {
       const payload = buildProductPayload();
       await api.put(`/products/${editingProductId}?categoryId=${productForm.categoryId}`, payload);
@@ -414,8 +426,9 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
     );
   };
 
-  // Filtered and Paginated Products
-  const filteredProducts = products.filter(p => {
+  // Filtered and Paginated Products (ưu tiên sản phẩm mới thêm / chờ duyệt lên đầu)
+  const filteredProducts = sortProductsByReviewPriority(
+    products.filter(p => {
     const matchesSearch = (p.name || '').toLowerCase().includes(productSearch.toLowerCase()) ||
       (p.author && p.author.toLowerCase().includes(productSearch.toLowerCase())) ||
       (p.isbn && p.isbn.toLowerCase().includes(productSearch.toLowerCase()));
@@ -428,8 +441,9 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
     else if (productStatusFilter === 'INACTIVE') matchesStatus = p.status === 'INACTIVE';
     else if (productStatusFilter === 'OUT_OF_STOCK') matchesStatus = p.stockQuantity === 0;
 
-    return matchesSearch && matchesCategory && matchesStatus;
-  });
+      return matchesSearch && matchesCategory && matchesStatus;
+    })
+  );
 
   const totalProductPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE) || 1;
   const paginatedProducts = filteredProducts.slice(
@@ -1060,7 +1074,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
               </button>
             </div>
 
-            <form onSubmit={handleCreateProduct}>
+            <form onSubmit={handleCreateProduct} noValidate>
               <div className="manager-modal-body">
                 <div className="manager-modal-form-grid">
 
@@ -1370,7 +1384,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
               </button>
             </div>
 
-            <form onSubmit={handleUpdateProduct}>
+            <form onSubmit={handleUpdateProduct} noValidate>
               <div className="manager-modal-body">
                 <div className="manager-modal-form-grid">
 

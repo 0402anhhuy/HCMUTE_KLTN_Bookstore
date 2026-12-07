@@ -152,6 +152,20 @@ class ProductServiceTest {
         }
 
         @Test
+        @DisplayName("Lấy danh sách sản phẩm theo trạng thái - ủy quyền truy vấn có sắp xếp mới nhất")
+        void getProductsByStatus_delegatesToRepository() {
+            sampleProduct.setStatus(Product.ProductStatus.PENDING);
+            when(productRepository.findByStatusOrderByIdDesc(Product.ProductStatus.PENDING))
+                    .thenReturn(List.of(sampleProduct));
+
+            List<Product> result = productService.getProductsByStatus(Product.ProductStatus.PENDING);
+
+            assertEquals(1, result.size());
+            assertEquals(Product.ProductStatus.PENDING, result.get(0).getStatus());
+            verify(productRepository).findByStatusOrderByIdDesc(Product.ProductStatus.PENDING);
+        }
+
+        @Test
         @DisplayName("Lấy tất cả danh mục sản phẩm")
         void getAllCategories_returnsCategoryList() {
             Category cat2 = Category.builder().id(2L).name("Khoa học").build();
