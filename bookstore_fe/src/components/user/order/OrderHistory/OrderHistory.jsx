@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import {
@@ -467,7 +468,7 @@ const OrderHistory = () => {
                                     <label className="order-return-label">
                                         Nhóm lý do *
                                     </label>
-                                    <select
+                                    <CustomSelect
                                         value={returnReasonCategory}
                                         onChange={(e) =>
                                             setReturnReasonCategory(
@@ -495,7 +496,7 @@ const OrderHistory = () => {
                                         <option value="Lý do khác">
                                             Lý do khác
                                         </option>
-                                    </select>
+                                    </CustomSelect>
                                 </div>
 
                                 <div>

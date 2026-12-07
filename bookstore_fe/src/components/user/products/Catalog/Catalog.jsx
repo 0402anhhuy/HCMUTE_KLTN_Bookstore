@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import {
     X,
     ChevronDown,
@@ -516,7 +517,7 @@ const Catalog = () => {
                             >
                                 Sắp xếp theo
                             </label>
-                            <select
+                            <CustomSelect
                                 id="catalog-sort"
                                 className="catalog-sort-select"
                                 value={sortOrder}
@@ -527,7 +528,7 @@ const Catalog = () => {
                             >
                                 <option value="price,asc">Giá tăng dần</option>
                                 <option value="price,desc">Giá giảm dần</option>
-                            </select>
+                            </CustomSelect>
 
                             {/* Nút bấm mở bộ lọc trên Mobile */}
                             <button

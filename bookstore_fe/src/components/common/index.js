@@ -10,3 +10,4 @@ export { default as ErrorBoundary } from './ErrorBoundary/ErrorBoundary';
 export { default as ProtectedRoute } from './ProtectedRoute/ProtectedRoute';
 export { default as Unauthorized } from './Unauthorized/Unauthorized';
 export { default as ProductImageGallery } from './ProductImageGallery/ProductImageGallery';
+export { default as CustomSelect } from './CustomSelect/CustomSelect';

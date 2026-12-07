@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import { useMemo } from "react";
 import {
     Search,
@@ -168,7 +169,7 @@ const AdminUsers = ({ users = [], showToast }) => {
                         <span className="admin-users-filter-label">
                             Vai trò:
                         </span>
-                        <select
+                        <CustomSelect
                             value={roleFilter}
                             onChange={(e) => setRoleFilter(e.target.value)}
                             className="admin-users-filter-select"
@@ -177,14 +178,14 @@ const AdminUsers = ({ users = [], showToast }) => {
                             <option value="USER">Người dùng</option>
                             <option value="MANAGER">Người quản lý</option>
                             <option value="ADMIN">Quản trị viên</option>
-                        </select>
+                        </CustomSelect>
                     </div>
 
                     <div className="admin-users-filter-item">
                         <span className="admin-users-filter-label">
                             Trạng thái:
                         </span>
-                        <select
+                        <CustomSelect
                             value={statusFilter}
                             onChange={(e) => setStatusFilter(e.target.value)}
                             className="admin-users-filter-select"
@@ -192,14 +193,14 @@ const AdminUsers = ({ users = [], showToast }) => {
                             <option value="ALL">Tất cả trạng thái</option>
                             <option value="ACTIVE">Hoạt động</option>
                             <option value="LOCKED">Đã khóa</option>
-                        </select>
+                        </CustomSelect>
                     </div>
 
                     <div className="admin-users-filter-item">
                         <span className="admin-users-filter-label">
                             Điểm thưởng:
                         </span>
-                        <select
+                        <CustomSelect
                             value={pointsSort}
                             onChange={(e) => setPointsSort(e.target.value)}
                             className="admin-users-filter-select"
@@ -207,7 +208,7 @@ const AdminUsers = ({ users = [], showToast }) => {
                             <option value="DEFAULT">Mặc định</option>
                             <option value="DESC">Cao nhất xuống thấp</option>
                             <option value="ASC">Thấp nhất lên cao</option>
-                        </select>
+                        </CustomSelect>
                     </div>
                 </div>
 

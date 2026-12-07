@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import { useAdminAddUser } from "./useAdminAddUser";
 import {
     User,
@@ -124,7 +125,7 @@ const AdminAddUser = ({ onClose, onSave, showToast }) => {
                                     className="admin-add-user-input-icon"
                                 />
 
-                                <select
+                                <CustomSelect
                                     name="role"
                                     value={formData.role}
                                     onChange={handleChange}
@@ -136,7 +137,7 @@ const AdminAddUser = ({ onClose, onSave, showToast }) => {
                                     <option value="ADMIN">
                                         Quản trị viên
                                     </option>
-                                </select>
+                                </CustomSelect>
                             </div>
                         </div>
                     </div>

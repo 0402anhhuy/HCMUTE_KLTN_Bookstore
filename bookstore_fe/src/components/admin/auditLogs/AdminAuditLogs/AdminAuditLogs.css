@@ -327,7 +327,8 @@
 }
 
 .admin-audit-logs-filter-select {
-    padding: 8px 12px 8px 32px;
+    min-width: 180px;
+    padding: 8px 40px 8px 12px;
     font-size: 0.8125rem;
     font-weight: 500;
     color: #334155;
@@ -337,6 +338,8 @@
     outline: none;
     cursor: pointer;
     min-height: 40px;
+    justify-content: flex-start;
+    text-align: left;
     transition: all 0.2s ease;
 }
 

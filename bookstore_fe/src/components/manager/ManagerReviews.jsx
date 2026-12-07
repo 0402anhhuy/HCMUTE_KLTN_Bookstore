@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import { useState, useMemo } from 'react';
 import { 
   Star, 
@@ -259,7 +260,7 @@ const ManagerReviews = ({ reviews = [], loadData }) => {
 
           {/* Rating filter */}
           <div style={{ flex: '0 1 170px', minWidth: '150px' }}>
-            <select
+            <CustomSelect
               className="manager-filter-select"
               value={reviewRatingFilter}
               onChange={(e) => { setReviewRatingFilter(e.target.value); setReviewPage(1); }}
@@ -283,12 +284,12 @@ const ManagerReviews = ({ reviews = [], loadData }) => {
               <option value="3">3 sao (Bình thường)</option>
               <option value="2">2 sao (Chưa hài lòng)</option>
               <option value="1">1 sao (Kém)</option>
-            </select>
+            </CustomSelect>
           </div>
 
           {/* Reply Status filter */}
           <div style={{ flex: '0 1 180px', minWidth: '160px' }}>
-            <select
+            <CustomSelect
               className="manager-filter-select"
               value={replyFilter}
               onChange={(e) => { setReplyFilter(e.target.value); setReviewPage(1); }}
@@ -309,7 +310,7 @@ const ManagerReviews = ({ reviews = [], loadData }) => {
               <option value="ALL">Tất cả trạng thái</option>
               <option value="UNREPLIED">Chưa phản hồi</option>
               <option value="REPLIED">Đã phản hồi</option>
-            </select>
+            </CustomSelect>
           </div>
 
           {/* Reset filter button */}
