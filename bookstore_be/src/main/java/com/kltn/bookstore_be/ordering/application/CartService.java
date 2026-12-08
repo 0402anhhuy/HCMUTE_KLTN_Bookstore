@@ -114,6 +114,29 @@ public class CartService {
     }
 
     @Transactional
+    public void removeOrderedQuantity(Long userId, Long productId, Integer quantity) {
+        if (quantity == null || quantity <= 0) {
+            return;
+        }
+
+        Cart cart = getCartForUser(userId);
+        CartItem item = cartItemRepository.findByCartIdAndProductId(cart.getId(), productId).orElse(null);
+        if (item == null) {
+            return;
+        }
+
+        int remainingQuantity = item.getQuantity() - quantity;
+        if (remainingQuantity <= 0) {
+            cartItemRepository.deleteByCartIdAndProductId(cart.getId(), productId);
+            return;
+        }
+
+        item.setQuantity(remainingQuantity);
+        item.setSubtotal(item.getProduct().getPrice().multiply(BigDecimal.valueOf(remainingQuantity)));
+        cartItemRepository.save(item);
+    }
+
+    @Transactional
     public void clearCart(Long cartId) {
         cartItemRepository.deleteByCartId(cartId);
     }

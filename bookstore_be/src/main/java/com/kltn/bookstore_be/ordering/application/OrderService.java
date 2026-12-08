@@ -338,18 +338,20 @@ public class OrderService {
             paymentUrl = generateVNPayUrl(savedOrder, httpRequest);
         }
 
-        // Clear user cart items (both for cart checkout and buy-now product if present
-        // in cart)
-        if (singleProduct != null) {
-            cartService.removeItemFromCart(dbUser.getId(), singleProduct.getId());
-        } else {
-            if (request.getCartItemIds() != null && !request.getCartItemIds().isEmpty()) {
-                for (CartItem item : cartItems) {
-                    cartService.removeItemFromCart(dbUser.getId(), item.getProduct().getId());
-                }
+        // Keep VNPay items in the cart until payment succeeds.
+        if (request.getPaymentMethod() != Order.PaymentMethod.VNPAY) {
+            // Clear user cart items (including a buy-now product if it is in the cart).
+            if (singleProduct != null) {
+                cartService.removeItemFromCart(dbUser.getId(), singleProduct.getId());
             } else {
-                Cart cart = cartService.getCartForUser(dbUser.getId());
-                cartService.clearCart(cart.getId());
+                if (request.getCartItemIds() != null && !request.getCartItemIds().isEmpty()) {
+                    for (CartItem item : cartItems) {
+                        cartService.removeItemFromCart(dbUser.getId(), item.getProduct().getId());
+                    }
+                } else {
+                    Cart cart = cartService.getCartForUser(dbUser.getId());
+                    cartService.clearCart(cart.getId());
+                }
             }
         }
 

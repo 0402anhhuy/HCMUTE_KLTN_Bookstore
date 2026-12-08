@@ -672,6 +672,8 @@ class OrderServiceTest {
                     params.get("vnp_ReturnUrl"));
             assertEquals("Thanh toan don hang Bookstore 42", params.get("vnp_OrderInfo"));
             assertTrue(params.get("vnp_SecureHash").matches("^[0-9a-f]{128}$"));
+            verify(cartService, never()).removeItemFromCart(anyLong(), anyLong());
+            verify(cartService, never()).clearCart(anyLong());
         }
     }
 

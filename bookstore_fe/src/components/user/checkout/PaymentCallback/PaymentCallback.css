@@ -110,3 +110,8 @@
     background-image: none;
     text-decoration: none;
 }
+
+.btn-primary.payment-callback-btn-danger:hover {
+    background: #dc2626;
+    color: #ffffff;
+}
