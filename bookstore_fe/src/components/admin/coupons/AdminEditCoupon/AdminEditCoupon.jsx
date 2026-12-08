@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import { X } from "lucide-react";
 import { useAdminEditCoupon } from "./useAdminEditCoupon";
 import "./AdminEditCoupon.css";
@@ -47,7 +48,7 @@ const AdminEditCoupon = ({ coupon, onClose, onSave, showToast }) => {
                             <label className="admin-edit-coupon-label">
                                 Trạng thái Kích hoạt
                             </label>
-                            <select
+                            <CustomSelect
                                 name="active"
                                 value={formData.active}
                                 onChange={(e) =>
@@ -62,7 +63,7 @@ const AdminEditCoupon = ({ coupon, onClose, onSave, showToast }) => {
                                 <option value="false">
                                     Tạm ngưng / Vô hiệu hóa
                                 </option>
-                            </select>
+                            </CustomSelect>
                         </div>
 
                         <div>

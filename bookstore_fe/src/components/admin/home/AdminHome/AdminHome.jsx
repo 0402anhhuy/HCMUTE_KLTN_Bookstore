@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import { useState, useMemo, useEffect } from "react";
 import {
     Users,
@@ -356,32 +357,34 @@ export const AdminHome = ({
                     <div className="admin-home-filter-box">
                         <Calendar size={16} color="#64748b" />
                         <span className="admin-home-filter-label">Bộ lọc:</span>
-                        <select
+                        <span className="admin-home-period-label">Năm</span>
+                        <CustomSelect
                             value={selectedYear}
                             onChange={(e) =>
                                 setSelectedYear(Number(e.target.value))
                             }
-                            className="admin-home-select"
+                            className="admin-home-select admin-home-select-year"
                         >
                             {availableYears.map((yr) => (
                                 <option key={yr} value={yr}>
-                                    Năm {yr}
+                                    {yr}
                                 </option>
                             ))}
-                        </select>
-                        <select
+                        </CustomSelect>
+                        <span className="admin-home-period-label">Tháng</span>
+                        <CustomSelect
                             value={selectedMonth}
                             onChange={(e) =>
                                 setSelectedMonth(Number(e.target.value))
                             }
-                            className="admin-home-select"
+                            className="admin-home-select admin-home-select-month"
                         >
                             {Array.from({ length: 12 }, (_, i) => (
                                 <option key={i + 1} value={i + 1}>
-                                    Tháng {i + 1}
+                                    {i + 1}
                                 </option>
                             ))}
-                        </select>
+                        </CustomSelect>
                     </div>
                 </div>
             </div>

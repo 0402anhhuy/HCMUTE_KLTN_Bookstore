@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import React from "react";
 import {
     Sparkles,
@@ -176,7 +177,7 @@ const AdminPromotions = () => {
                 </div>
 
                 <div className="admin-promotions-filter-group">
-                    <select
+                    <CustomSelect
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
                         className="admin-promotions-filter-select"
@@ -186,11 +187,11 @@ const AdminPromotions = () => {
                         <option value="PENDING">Chờ kích hoạt</option>
                         <option value="INACTIVE">Vô hiệu hóa</option>
                         <option value="EXPIRED">Đã kết thúc</option>
-                    </select>
+                    </CustomSelect>
                 </div>
 
                 <div className="admin-promotions-filter-group">
-                    <select
+                    <CustomSelect
                         value={typeFilter}
                         onChange={(e) => setTypeFilter(e.target.value)}
                         className="admin-promotions-filter-select"
@@ -198,7 +199,7 @@ const AdminPromotions = () => {
                         <option value="ALL">Tất cả hình thức</option>
                         <option value="PERCENT">Giảm theo %</option>
                         <option value="FIXED">Giảm số tiền (₫)</option>
-                    </select>
+                    </CustomSelect>
                 </div>
 
                 {isFiltered && (

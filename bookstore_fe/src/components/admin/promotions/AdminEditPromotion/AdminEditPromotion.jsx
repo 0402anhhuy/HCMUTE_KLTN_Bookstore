@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import {
     X,
     Package,
@@ -110,7 +111,7 @@ const AdminEditPromotion = ({ promotion, onClose, onSave, showToast }) => {
                                             *
                                         </span>
                                     </label>
-                                    <select
+                                    <CustomSelect
                                         value={discountType}
                                         onChange={(e) =>
                                             setDiscountType(e.target.value)
@@ -123,7 +124,7 @@ const AdminEditPromotion = ({ promotion, onClose, onSave, showToast }) => {
                                         <option value="FIXED">
                                             Giá tiền cố định
                                         </option>
-                                    </select>
+                                    </CustomSelect>
                                 </div>
                                 <div className="admin-edit-promotion-col">
                                     <label className="admin-edit-promotion-label">
@@ -172,7 +173,7 @@ const AdminEditPromotion = ({ promotion, onClose, onSave, showToast }) => {
                                             *
                                         </span>
                                     </label>
-                                    <select
+                                    <CustomSelect
                                         value={durationHours}
                                         onChange={(e) =>
                                             setDurationHours(e.target.value)
@@ -187,7 +188,7 @@ const AdminEditPromotion = ({ promotion, onClose, onSave, showToast }) => {
                                         <option value="48">48 giờ (2 ngày)</option>
                                         <option value="72">72 giờ (3 ngày)</option>
                                         <option value="168">168 giờ (1 tuần)</option>
-                                    </select>
+                                    </CustomSelect>
                                 </div>
                             </div>
 

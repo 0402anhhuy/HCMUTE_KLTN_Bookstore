@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import { useAdminEditUser } from "./useAdminEditUser";
 import { User, Mail, Phone, Shield, Power, X, Save } from "lucide-react";
 import "./AdminEditUser.css";
@@ -107,7 +108,7 @@ const AdminEditUser = ({ user, onClose, onSave, showToast }) => {
                                     size={18}
                                     className="admin-edit-user-input-icon"
                                 />
-                                <select
+                                <CustomSelect
                                     name="role"
                                     value={formData.role}
                                     onChange={handleChange}
@@ -118,7 +119,7 @@ const AdminEditUser = ({ user, onClose, onSave, showToast }) => {
                                         Người quản lý
                                     </option>
                                     <option value="ADMIN">Quản trị viên</option>
-                                </select>
+                                </CustomSelect>
                             </div>
                         </div>
                     </div>
@@ -133,7 +134,7 @@ const AdminEditUser = ({ user, onClose, onSave, showToast }) => {
                                 size={18}
                                 className="admin-edit-user-input-icon"
                             />
-                            <select
+                            <CustomSelect
                                 name="status"
                                 value={formData.status}
                                 onChange={handleChange}
@@ -141,7 +142,7 @@ const AdminEditUser = ({ user, onClose, onSave, showToast }) => {
                             >
                                 <option value="ACTIVE">Mở khóa</option>
                                 <option value="LOCKED">Khóa tài khoản</option>
-                            </select>
+                            </CustomSelect>
                         </div>
                     </div>
                 </div>

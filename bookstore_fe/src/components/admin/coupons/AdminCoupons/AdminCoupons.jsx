@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import { useState } from "react";
 import {
     Ticket,
@@ -307,7 +308,7 @@ const AdminCoupons = ({
                 </div>
 
                 <div className="admin-coupons-filter-group">
-                    <select
+                    <CustomSelect
                         value={typeFilter}
                         onChange={(e) => setTypeFilter(e.target.value)}
                         className="admin-coupons-filter-select"
@@ -315,11 +316,11 @@ const AdminCoupons = ({
                         <option value="ALL">Tất cả loại giảm</option>
                         <option value="PERCENT">Theo phần trăm (%)</option>
                         <option value="AMOUNT">Theo số tiền cố định (₫)</option>
-                    </select>
+                    </CustomSelect>
                 </div>
 
                 <div className="admin-coupons-filter-group">
-                    <select
+                    <CustomSelect
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
                         className="admin-coupons-filter-select"
@@ -327,7 +328,7 @@ const AdminCoupons = ({
                         <option value="ALL">Tất cả trạng thái</option>
                         <option value="ACTIVE">Đang hoạt động</option>
                         <option value="INACTIVE">Tạm khóa</option>
-                    </select>
+                    </CustomSelect>
                 </div>
 
                 {isFiltered && (

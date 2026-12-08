@@ -13,6 +13,7 @@ import { useHome } from "@/components/user/home";
 export const useCatalog = () => {
     const { addToCart } = useApp();
     const [searchParams, setSearchParams] = useSearchParams();
+    const [sortOrder, setSortOrder] = useState("price,asc");
 
     const {
         keyword,
@@ -32,12 +33,11 @@ export const useCatalog = () => {
         categories,
         categoryTree,
         publishers,
-        handleClearFilters: clearAllFilters,
         openProductDetail,
         formatPrice,
         getProductImage,
         fetchProducts,
-    } = useHome({ syncFiltersWithUrl: true });
+    } = useHome({ syncFiltersWithUrl: true, sort: sortOrder });
 
     // ===== Ô tìm kiếm trên trang =====
     // Chỉ là bản nháp của người dùng; khi URL đổi (bấm tìm kiếm ở navbar) thì khoá lại theo URL
@@ -183,8 +183,16 @@ export const useCatalog = () => {
     const handleClearFilters = () => {
         setSelectedPriceRanges([]);
         setSearchDraft(null);
-        // clearAllFilters xoá toàn bộ query (kể cả publisher) và reset state NXB bên trong useHome
-        clearAllFilters();
+        setSelectedPublishers([]);
+        setMinPrice("");
+        setMaxPrice("");
+        setPage(0);
+
+        const next = new URLSearchParams();
+        if (selectedCategory) {
+            next.set("categoryId", String(selectedCategory));
+        }
+        setSearchParams(next, { replace: true });
     };
 
     const [showMoreCategory, setShowMoreCategory] = useState(false);
@@ -204,6 +212,8 @@ export const useCatalog = () => {
         setMaxPrice,
         selectedPriceRanges,
         togglePriceRange,
+        sortOrder,
+        setSortOrder,
         products,
         page,
         setPage,

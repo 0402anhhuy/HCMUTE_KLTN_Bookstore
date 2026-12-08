@@ -53,6 +53,19 @@ test("buildProductsRequestUrl uses size 30 without filters and size 12 when pric
     );
 });
 
+test("buildProductsRequestUrl includes the requested sort order", () => {
+    const url = buildProductsRequestUrl({
+        page: 0,
+        minPrice: "300000",
+        maxPrice: "500000",
+        sort: "price,desc",
+    });
+    assert.equal(
+        url,
+        "/products?page=0&size=12&minPrice=300000&maxPrice=500000&sort=price%2Cdesc",
+    );
+});
+
 test("buildCatalogSearchParams omits page=0 and trims keyword", () => {
     const params = buildCatalogSearchParams({
         page: 0,

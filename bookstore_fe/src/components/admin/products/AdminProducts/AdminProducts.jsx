@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import {
     Search,
     X,
@@ -185,7 +186,7 @@ const AdminProducts = ({ products = [], categories = [], loadData }) => {
                     />
                 </div>
 
-                <select
+                <CustomSelect
                     value={productStatusFilter}
                     onChange={(e) => {
                         setProductStatusFilter(e.target.value);
@@ -199,7 +200,7 @@ const AdminProducts = ({ products = [], categories = [], loadData }) => {
                     <option value="REJECTED">Bị từ chối</option>
                     <option value="INACTIVE">Tạm ẩn</option>
                     <option value="OUT_OF_STOCK">Hết hàng</option>
-                </select>
+                </CustomSelect>
 
                 {isFiltered && (
                     <button

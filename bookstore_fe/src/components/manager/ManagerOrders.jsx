@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import { useState, useEffect, useCallback } from 'react';
 import { 
   CheckCircle, 
@@ -288,7 +289,7 @@ const ManagerOrders = ({ orders = [], shippers = [], loadData }) => {
             </p>
           </div>
           
-          <select
+          <CustomSelect
             className="manager-select manager-filter-select"
             value={orderStatusFilter}
             onChange={(e) => { setOrderStatusFilter(e.target.value); setOrderPage(1); }}
@@ -303,7 +304,7 @@ const ManagerOrders = ({ orders = [], shippers = [], loadData }) => {
             <option value="cancel_requested">Yêu cầu đổi trả</option>
             <option value="refunded">Đã hoàn tiền / Đổi trả</option>
             <option value="cancelled">Đã hủy</option>
-          </select>
+          </CustomSelect>
         </div>
 
         {/* Orders Table (Desktop / Laptop 1366-1440px) */}
@@ -353,7 +354,7 @@ const ManagerOrders = ({ orders = [], shippers = [], loadData }) => {
                     {renderStatusBadge(order.status)}
                   </td>
                   <td>
-                    <select
+                    <CustomSelect
                       value={order.shipper?.id || ''}
                       onChange={(e) => handleAssignShipper(order.id, e.target.value)}
                       className="manager-select"
@@ -369,7 +370,7 @@ const ManagerOrders = ({ orders = [], shippers = [], loadData }) => {
                           {s.fullName} ({s.vehicle || 'Xe máy'})
                         </option>
                       ))}
-                    </select>
+                    </CustomSelect>
                   </td>
                   <td style={{ textAlign: 'center' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}>
@@ -620,7 +621,7 @@ const ManagerOrders = ({ orders = [], shippers = [], loadData }) => {
                   <span className="manager-card-label" style={{ display: 'block', marginBottom: '6px' }}>
                     Shipper phụ trách:
                   </span>
-                  <select
+                  <CustomSelect
                     value={order.shipper?.id || ''}
                     onChange={(e) => handleAssignShipper(order.id, e.target.value)}
                     className="manager-select"
@@ -632,7 +633,7 @@ const ManagerOrders = ({ orders = [], shippers = [], loadData }) => {
                         {s.fullName} ({s.vehicle || 'Xe máy'})
                       </option>
                     ))}
-                  </select>
+                  </CustomSelect>
                 </div>
               </div>
 

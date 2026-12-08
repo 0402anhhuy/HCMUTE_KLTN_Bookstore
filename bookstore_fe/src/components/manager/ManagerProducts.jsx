@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import { useState, useMemo } from 'react';
 import { 
   Search, 
@@ -620,7 +621,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
 
           {/* Status Filter */}
           <div style={{ flex: '0 1 180px', minWidth: '160px' }}>
-            <select
+            <CustomSelect
               className="manager-filter-select"
               value={productStatusFilter}
               onChange={(e) => { setProductStatusFilter(e.target.value); setProductPage(1); }}
@@ -644,7 +645,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
               <option value="REJECTED">Bị từ chối</option>
               <option value="INACTIVE">Tạm ẩn</option>
               <option value="OUT_OF_STOCK">Hết hàng</option>
-            </select>
+            </CustomSelect>
           </div>
 
           {/* Reset filter button */}
@@ -1160,7 +1161,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
                     <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--mgr-text-main)', marginBottom: '6px' }}>
                       Danh mục sách <span style={{ color: 'var(--mgr-danger)' }}>*</span>
                     </label>
-                    <select
+                    <CustomSelect
                       required
                       value={productForm.categoryId}
                       onChange={(e) => setProductForm({ ...productForm, categoryId: e.target.value })}
@@ -1170,7 +1171,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
                       {categoryOptions.map(c => (
                         <option key={c.id} value={c.id} disabled={c.hasChildren}>{formatCategoryLabel(c, c.depth)}</option>
                       ))}
-                    </select>
+                    </CustomSelect>
                   </div>
 
                   <div>
@@ -1207,14 +1208,14 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
                     <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--mgr-text-main)', marginBottom: '6px' }}>
                       Trạng thái phê duyệt <span style={{ color: 'var(--mgr-danger)' }}>*</span>
                     </label>
-                    <select
+                    <CustomSelect
                       required
                       disabled
                       value={productForm.status}
                       style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: '#f8fafc', color: 'var(--mgr-text-muted)', cursor: 'not-allowed', boxSizing: 'border-box' }}
                     >
                       <option value="PENDING">Chờ Admin duyệt</option>
-                    </select>
+                    </CustomSelect>
                   </div>
 
                   {/* Section 3: Quy cách & Xuất bản */}
@@ -1465,7 +1466,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
                     <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--mgr-text-main)', marginBottom: '6px' }}>
                       Danh mục sách <span style={{ color: 'var(--mgr-danger)' }}>*</span>
                     </label>
-                    <select
+                    <CustomSelect
                       required
                       value={productForm.categoryId}
                       onChange={(e) => setProductForm({ ...productForm, categoryId: e.target.value })}
@@ -1475,7 +1476,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
                       {categoryOptions.map(c => (
                         <option key={c.id} value={c.id} disabled={c.hasChildren}>{formatCategoryLabel(c, c.depth)}</option>
                       ))}
-                    </select>
+                    </CustomSelect>
                   </div>
 
                   <div>
@@ -1510,7 +1511,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
                     <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--mgr-text-main)', marginBottom: '6px' }}>
                       Trạng thái kinh doanh <span style={{ color: 'var(--mgr-danger)' }}>*</span>
                     </label>
-                    <select
+                    <CustomSelect
                       required
                       disabled={isReviewStatusLocked(editingOriginalStatus)}
                       value={productForm.status}
@@ -1522,7 +1523,7 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
                           ? 'Chờ Admin duyệt'
                           : 'Chờ Admin duyệt lại'}
                       </option>
-                    </select>
+                    </CustomSelect>
                   </div>
 
                   {/* Section 3: Quy cách & Xuất bản */}

@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import { useState, useMemo } from 'react';
 import { 
   Plus, 
@@ -346,7 +347,7 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
 
           {/* Status filter */}
           <div style={{ flex: '0 1 190px', minWidth: '160px' }}>
-            <select
+            <CustomSelect
               className="manager-filter-select"
               value={shipperStatusFilter}
               onChange={(e) => { setShipperStatusFilter(e.target.value); setShipperPage(1); }}
@@ -367,7 +368,7 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
               <option value="ALL">Tất cả trạng thái</option>
               <option value="ACTIVE">Đang hoạt động</option>
               <option value="INACTIVE">Tạm nghỉ</option>
-            </select>
+            </CustomSelect>
           </div>
 
           {/* Reset button */}
@@ -831,7 +832,7 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
                   <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--mgr-text-main)', marginBottom: '6px' }}>
                     Phương tiện di chuyển
                   </label>
-                  <select
+                  <CustomSelect
                     value={shipperForm.vehicle}
                     onChange={(e) => setShipperForm({ ...shipperForm, vehicle: e.target.value })}
                     style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: '#ffffff', boxSizing: 'border-box' }}
@@ -841,21 +842,21 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
                     <option value="Xe đạp / Xe điện">Xe đạp / Xe điện</option>
                     <option value="Ô tô">Ô tô</option>
                     <option value="Khác">Khác</option>
-                  </select>
+                  </CustomSelect>
                 </div>
 
                 <div>
                   <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--mgr-text-main)', marginBottom: '6px' }}>
                     Trạng thái làm việc
                   </label>
-                  <select
+                  <CustomSelect
                     value={shipperForm.status}
                     onChange={(e) => setShipperForm({ ...shipperForm, status: e.target.value })}
                     style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: '#ffffff', boxSizing: 'border-box' }}
                   >
                     <option value="ACTIVE">Đang hoạt động</option>
                     <option value="INACTIVE">Tạm nghỉ</option>
-                  </select>
+                  </CustomSelect>
                 </div>
               </div>
 
@@ -940,7 +941,7 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
                   <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--mgr-text-main)', marginBottom: '6px' }}>
                     Phương tiện di chuyển
                   </label>
-                  <select
+                  <CustomSelect
                     value={shipperForm.vehicle}
                     onChange={(e) => setShipperForm({ ...shipperForm, vehicle: e.target.value })}
                     style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: '#ffffff', boxSizing: 'border-box' }}
@@ -950,21 +951,21 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
                     <option value="Xe đạp / Xe điện">Xe đạp / Xe điện</option>
                     <option value="Ô tô">Ô tô</option>
                     <option value="Khác">Khác</option>
-                  </select>
+                  </CustomSelect>
                 </div>
 
                 <div>
                   <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--mgr-text-main)', marginBottom: '6px' }}>
                     Trạng thái làm việc
                   </label>
-                  <select
+                  <CustomSelect
                     value={shipperForm.status}
                     onChange={(e) => setShipperForm({ ...shipperForm, status: e.target.value })}
                     style={{ width: '100%', minHeight: '42px', padding: '10px 14px', borderRadius: 'var(--mgr-radius-sm)', border: '1px solid var(--mgr-border)', outline: 'none', backgroundColor: '#ffffff', boxSizing: 'border-box' }}
                   >
                     <option value="ACTIVE">Đang hoạt động</option>
                     <option value="INACTIVE">Tạm nghỉ</option>
-                  </select>
+                  </CustomSelect>
                 </div>
               </div>
 
