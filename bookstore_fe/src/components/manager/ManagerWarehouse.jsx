@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import { useState, useMemo } from "react";
 import { 
   Plus, 
@@ -311,7 +312,7 @@ const ManagerWarehouse = ({
 
           {/* Transaction Type Filter */}
           <div style={{ flex: "0 1 200px", minWidth: "170px" }}>
-            <select
+            <CustomSelect
               className="manager-filter-select"
               value={warehouseTypeFilter}
               onChange={(e) => {
@@ -335,7 +336,7 @@ const ManagerWarehouse = ({
               <option value="ALL">Tất cả giao dịch</option>
               <option value="IMPORT">Nhập kho (IMPORT)</option>
               <option value="EXPORT">Xuất kho (EXPORT)</option>
-            </select>
+            </CustomSelect>
           </div>
 
           {/* Reset button */}
@@ -745,7 +746,7 @@ const ManagerWarehouse = ({
                   >
                     Chọn sản phẩm sách <span style={{ color: "var(--mgr-danger)" }}>*</span>
                   </label>
-                  <select
+                  <CustomSelect
                     required
                     value={stockForm.productId}
                     onChange={(e) => {
@@ -775,7 +776,7 @@ const ManagerWarehouse = ({
                         {p.name} — (Tồn kho: {p.stockQuantity} cuốn)
                       </option>
                     ))}
-                  </select>
+                  </CustomSelect>
                 </div>
 
                 {/* Loại giao dịch (Card selector) */}

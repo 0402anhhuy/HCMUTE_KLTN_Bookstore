@@ -112,7 +112,7 @@
 }
 
 .admin-add-user-input-wrapper input,
-.admin-add-user-input-wrapper select {
+.admin-add-user-input-wrapper .custom-select-trigger {
     width: 100%;
     box-sizing: border-box;
     padding: 12px 14px 12px 42px;
@@ -124,12 +124,12 @@
 }
 
 .admin-add-user-input-wrapper input:focus,
-.admin-add-user-input-wrapper select:focus {
+.admin-add-user-input-wrapper .custom-select-trigger:focus {
     border-color: #ef4444;
     box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
 }
 
-.admin-add-user-input-wrapper select {
+.admin-add-user-input-wrapper .custom-select-trigger {
     background-color: #fff;
     cursor: pointer;
     appearance: none;

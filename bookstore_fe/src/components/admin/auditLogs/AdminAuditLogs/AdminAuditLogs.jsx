@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import {
     ShieldAlert,
     RefreshCw,
@@ -216,7 +217,7 @@ const AdminAuditLogs = ({ auditLogs = [], loadData }) => {
                     {/* Action Filter */}
                     <div className="admin-audit-logs-filter-item">
                         <Filter size={15} className="filter-icon" />
-                        <select
+                        <CustomSelect
                             value={actionFilter}
                             onChange={(e) => setActionFilter(e.target.value)}
                             className="admin-audit-logs-filter-select"
@@ -227,13 +228,13 @@ const AdminAuditLogs = ({ auditLogs = [], loadData }) => {
                             <option value="DELETE">Xóa</option>
                             <option value="SECURITY">Kiểm duyệt / Khóa</option>
                             <option value="LOGIN">Đăng nhập</option>
-                        </select>
+                        </CustomSelect>
                     </div>
 
                     {/* Entity Filter */}
                     <div className="admin-audit-logs-filter-item">
                         <Layers size={15} className="filter-icon" />
-                        <select
+                        <CustomSelect
                             value={entityFilter}
                             onChange={(e) => setEntityFilter(e.target.value)}
                             className="admin-audit-logs-filter-select"
@@ -246,7 +247,7 @@ const AdminAuditLogs = ({ auditLogs = [], loadData }) => {
                             <option value="ORDER">Đơn hàng</option>
                             <option value="CATEGORY">Danh mục</option>
                             <option value="SYSTEM">Hệ thống</option>
-                        </select>
+                        </CustomSelect>
                     </div>
 
                     {/* Reset Button */}

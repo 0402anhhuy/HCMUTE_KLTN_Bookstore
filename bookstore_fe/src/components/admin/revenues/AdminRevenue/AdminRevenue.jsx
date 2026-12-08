@@ -1,3 +1,4 @@
+import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import { useState } from "react";
 import {
     DollarSign,
@@ -392,7 +393,7 @@ const AdminRevenue = ({ orders = [] }) => {
                         {/* Payment Filter */}
                         <div className="admin-revenue-filter-select-wrapper">
                             <Filter size={15} className="filter-select-icon" />
-                            <select
+                            <CustomSelect
                                 value={paymentFilter}
                                 onChange={(e) => setPaymentFilter(e.target.value)}
                                 className="admin-revenue-filter-select"
@@ -402,7 +403,7 @@ const AdminRevenue = ({ orders = [] }) => {
                                 <option value="VNPAY">VNPAY</option>
                                 <option value="MOMO">Ví MoMo</option>
                                 <option value="OTHER">Phương thức khác</option>
-                            </select>
+                            </CustomSelect>
                         </div>
                     </div>
                 </div>
