@@ -359,7 +359,9 @@ const ManagerOrders = ({ orders = [], shippers = [], loadData }) => {
                       onChange={(e) => handleAssignShipper(order.id, e.target.value)}
                       className="manager-select"
                       style={{
-                        padding: '6px 10px',
+                        width: 'max-content',
+                        maxWidth: '240px',
+                        padding: '6px 40px 6px 10px',
                         fontSize: '0.825rem',
                         minWidth: '150px'
                       }}

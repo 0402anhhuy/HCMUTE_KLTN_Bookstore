@@ -254,7 +254,7 @@ const Checkout = () => {
                                 </div>
                             </div>
                             <Link
-                                to="/profile"
+                                to="/profile?tab=addresses"
                                 className="checkout-manage-addr-link"
                             >
                                 Sổ địa chỉ

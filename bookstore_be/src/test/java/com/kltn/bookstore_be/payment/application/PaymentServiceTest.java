@@ -3,7 +3,9 @@ package com.kltn.bookstore_be.payment.application;
 import com.kltn.bookstore_be.audit.application.AuditLogService;
 import com.kltn.bookstore_be.identity.domain.User;
 import com.kltn.bookstore_be.notification.application.NotificationService;
+import com.kltn.bookstore_be.ordering.application.CartService;
 import com.kltn.bookstore_be.ordering.domain.Order;
+import com.kltn.bookstore_be.ordering.domain.OrderItem;
 import com.kltn.bookstore_be.ordering.domain.OrderRepository;
 import com.kltn.bookstore_be.payment.domain.Payment;
 import com.kltn.bookstore_be.payment.domain.PaymentRepository;
@@ -47,6 +49,9 @@ class PaymentServiceTest {
 
     @Mock
     private com.kltn.bookstore_be.ordering.domain.OrderItemRepository orderItemRepository;
+
+    @Mock
+    private CartService cartService;
 
     @Mock
     private com.kltn.bookstore_be.catalog.application.ProductService productService;
@@ -126,6 +131,11 @@ class PaymentServiceTest {
             when(orderRepository.findById(1L)).thenReturn(Optional.of(sampleOrder));
             when(paymentRepository.findByOrderId(1L)).thenReturn(Optional.of(samplePayment));
             when(paymentRepository.save(any(Payment.class))).thenReturn(samplePayment);
+            when(orderItemRepository.findByOrderId(1L)).thenReturn(java.util.List.of(
+                    OrderItem.builder()
+                            .product(com.kltn.bookstore_be.catalog.domain.Product.builder().id(10L).build())
+                            .quantity(2)
+                            .build()));
 
             boolean result = paymentService.processVNPayCallback(params);
 
@@ -134,6 +144,7 @@ class PaymentServiceTest {
             assertNotNull(samplePayment.getPaidAt());
             assertEquals(Order.OrderStatus.pending, sampleOrder.getStatus());
             assertEquals("TXN123456", samplePayment.getTransactionCode());
+            verify(cartService).removeOrderedQuantity(1L, 10L, 2);
             verify(auditLogService).log(eq(sampleUser), eq("PAYMENT_SUCCESS"), anyString());
             verify(notificationService).createNotification(eq(sampleUser), anyString(), anyString(), any(), any(), any());
         }
@@ -160,6 +171,7 @@ class PaymentServiceTest {
             assertEquals(Payment.PaymentStatus.FAILED, samplePayment.getPaymentStatus());
             assertEquals(Order.OrderStatus.cancelled, sampleOrder.getStatus());
             verify(orderRepository).save(sampleOrder);
+            verify(cartService, never()).removeOrderedQuantity(anyLong(), anyLong(), anyInt());
             verify(auditLogService).log(eq(sampleUser), eq("PAYMENT_FAILED"), anyString());
         }
 

@@ -1,7 +1,8 @@
-import { useState, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useApp } from "@/context/AppContext";
 import { useHome } from "@/components/user/home";
+import api from "@/services/api";
 
 /**
  * Hook của trang Catalog.
@@ -14,6 +15,32 @@ export const useCatalog = () => {
     const { addToCart } = useApp();
     const [searchParams, setSearchParams] = useSearchParams();
     const [sortOrder, setSortOrder] = useState("price,asc");
+    const [availableFormats, setAvailableFormats] = useState([]);
+    const [availableLanguages, setAvailableLanguages] = useState([]);
+
+    useEffect(() => {
+        let active = true;
+        api.get("/products/filter-options")
+            .then((response) => {
+                if (!active) return;
+                setAvailableFormats(
+                    Array.isArray(response.data?.formats)
+                        ? response.data.formats
+                        : [],
+                );
+                setAvailableLanguages(
+                    Array.isArray(response.data?.languages)
+                        ? response.data.languages
+                        : [],
+                );
+            })
+            .catch((error) => {
+                console.error("Failed to load catalog filter options:", error);
+            });
+        return () => {
+            active = false;
+        };
+    }, []);
 
     const {
         keyword,
@@ -25,6 +52,10 @@ export const useCatalog = () => {
         setMaxPrice,
         selectedPublishers,
         setSelectedPublishers,
+        selectedFormats,
+        setSelectedFormats,
+        selectedLanguages,
+        setSelectedLanguages,
         products,
         page,
         setPage,
@@ -146,6 +177,25 @@ export const useCatalog = () => {
         [setSelectedPublishers, setPage, products],
     );
 
+    const toggleFilterValue = useCallback((value, setter) => {
+        setter((prev) =>
+            prev.includes(value)
+                ? prev.filter((item) => item !== value)
+                : [...prev, value],
+        );
+        setPage(0);
+    }, [setPage]);
+
+    const toggleFormat = useCallback(
+        (format) => toggleFilterValue(format, setSelectedFormats),
+        [setSelectedFormats, toggleFilterValue],
+    );
+
+    const toggleLanguage = useCallback(
+        (language) => toggleFilterValue(language, setSelectedLanguages),
+        [setSelectedLanguages, toggleFilterValue],
+    );
+
     // ===== Chip xoá từng bộ lọc =====
     const removeCategoryFilter = () => {
         setSelectedCategory("");
@@ -156,6 +206,21 @@ export const useCatalog = () => {
         setMinPrice("");
         setMaxPrice("");
         setSelectedPriceRanges([]);
+        setPage(0);
+    };
+
+    const removePublisherFilters = () => {
+        setSelectedPublishers([]);
+        setPage(0);
+    };
+
+    const removeFormatFilters = () => {
+        setSelectedFormats([]);
+        setPage(0);
+    };
+
+    const removeLanguageFilters = () => {
+        setSelectedLanguages([]);
         setPage(0);
     };
 
@@ -184,6 +249,8 @@ export const useCatalog = () => {
         setSelectedPriceRanges([]);
         setSearchDraft(null);
         setSelectedPublishers([]);
+        setSelectedFormats([]);
+        setSelectedLanguages([]);
         setMinPrice("");
         setMaxPrice("");
         setPage(0);
@@ -233,6 +300,15 @@ export const useCatalog = () => {
         availablePublishers,
         selectedPublishers,
         togglePublisher,
+        removePublisherFilters,
+        availableFormats,
+        selectedFormats,
+        toggleFormat,
+        removeFormatFilters,
+        availableLanguages,
+        selectedLanguages,
+        toggleLanguage,
+        removeLanguageFilters,
 
         // Chip bộ lọc
         removeCategoryFilter,

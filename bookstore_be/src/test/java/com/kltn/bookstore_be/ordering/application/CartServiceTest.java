@@ -261,6 +261,46 @@ class CartServiceTest {
 
             verify(cartItemRepository).deleteByCartIdAndProductId(1L, 1L);
         }
+
+        @Test
+        @DisplayName("Trừ số lượng đã thanh toán và giữ lại số lượng còn trong giỏ")
+        void removeOrderedQuantity_keepsRemainingQuantity() {
+            CartItem item = CartItem.builder()
+                    .id(1L)
+                    .cart(sampleCart)
+                    .product(sampleProduct)
+                    .quantity(5)
+                    .subtotal(BigDecimal.valueOf(125000))
+                    .build();
+            when(cartRepository.findByUserId(1L)).thenReturn(Optional.of(sampleCart));
+            when(cartItemRepository.findByCartIdAndProductId(1L, 1L)).thenReturn(Optional.of(item));
+
+            cartService.removeOrderedQuantity(1L, 1L, 2);
+
+            assertEquals(3, item.getQuantity());
+            assertEquals(BigDecimal.valueOf(75000), item.getSubtotal());
+            verify(cartItemRepository).save(item);
+            verify(cartItemRepository, never()).deleteByCartIdAndProductId(1L, 1L);
+        }
+
+        @Test
+        @DisplayName("Xóa sản phẩm khỏi giỏ khi số lượng đã thanh toán bằng hoặc lớn hơn số lượng trong giỏ")
+        void removeOrderedQuantity_whenNoQuantityRemains_deletesItem() {
+            CartItem item = CartItem.builder()
+                    .id(1L)
+                    .cart(sampleCart)
+                    .product(sampleProduct)
+                    .quantity(2)
+                    .subtotal(BigDecimal.valueOf(50000))
+                    .build();
+            when(cartRepository.findByUserId(1L)).thenReturn(Optional.of(sampleCart));
+            when(cartItemRepository.findByCartIdAndProductId(1L, 1L)).thenReturn(Optional.of(item));
+
+            cartService.removeOrderedQuantity(1L, 1L, 2);
+
+            verify(cartItemRepository).deleteByCartIdAndProductId(1L, 1L);
+            verify(cartItemRepository, never()).save(any(CartItem.class));
+        }
     }
 
     @Nested

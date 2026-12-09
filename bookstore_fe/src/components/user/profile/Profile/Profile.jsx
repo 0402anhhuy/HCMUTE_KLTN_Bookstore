@@ -44,6 +44,11 @@ const Profile = () => {
         setActiveTab,
     } = useProfile();
 
+    const handleTabChange = (tab) => {
+        setActiveTab(tab);
+        navigate(`/profile?tab=${tab}`);
+    };
+
     if (!user) {
         return (
             <div className="page-container animate-fade-in profile-page-container">
@@ -124,7 +129,7 @@ const Profile = () => {
                         <button
                             type="button"
                             className={`profile-nav-item ${activeTab === "info" ? "active" : ""}`}
-                            onClick={() => setActiveTab("info")}
+                            onClick={() => handleTabChange("info")}
                         >
                             <User size={18} />
                             <span>Thông tin cá nhân</span>
@@ -132,7 +137,7 @@ const Profile = () => {
                         <button
                             type="button"
                             className={`profile-nav-item ${activeTab === "addresses" ? "active" : ""}`}
-                            onClick={() => setActiveTab("addresses")}
+                            onClick={() => handleTabChange("addresses")}
                         >
                             <MapPin size={18} />
                             <span>Danh sách địa chỉ</span>
@@ -140,7 +145,7 @@ const Profile = () => {
                         <button
                             type="button"
                             className={`profile-nav-item ${activeTab === "favorites" ? "active" : ""}`}
-                            onClick={() => setActiveTab("favorites")}
+                            onClick={() => handleTabChange("favorites")}
                         >
                             <Heart size={18} />
                             <span>Sản phẩm yêu thích</span>
@@ -148,7 +153,7 @@ const Profile = () => {
                         <button
                             type="button"
                             className={`profile-nav-item ${activeTab === "coupons" ? "active" : ""}`}
-                            onClick={() => setActiveTab("coupons")}
+                            onClick={() => handleTabChange("coupons")}
                         >
                             <Gift size={18} />
                             <span>Kho Xu & Ví Voucher</span>
@@ -156,7 +161,7 @@ const Profile = () => {
                         <button
                             type="button"
                             className={`profile-nav-item ${activeTab === "security" ? "active" : ""}`}
-                            onClick={() => setActiveTab("security")}
+                            onClick={() => handleTabChange("security")}
                         >
                             <Lock size={18} />
                             <span>Đổi mật khẩu</span>

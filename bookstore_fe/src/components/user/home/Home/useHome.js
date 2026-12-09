@@ -98,6 +98,12 @@ export const useHome = (options = {}) => {
     const [maxPrice, setMaxPrice] = useState(
         () => (syncFiltersWithUrl ? searchParams.get("maxPrice") || "" : ""),
     );
+    const [selectedFormats, setSelectedFormats] = useState(
+        () => (syncFiltersWithUrl ? searchParams.getAll("format") : []),
+    );
+    const [selectedLanguages, setSelectedLanguages] = useState(
+        () => (syncFiltersWithUrl ? searchParams.getAll("language") : []),
+    );
 
     // Pagination & Loading states
     const [products, setProducts] = useState([]);
@@ -173,6 +179,8 @@ export const useHome = (options = {}) => {
             minPrice,
             maxPrice,
             selectedPublishers,
+            selectedFormats,
+            selectedLanguages,
             sort,
         }),
         [
@@ -182,6 +190,8 @@ export const useHome = (options = {}) => {
             minPrice,
             maxPrice,
             selectedPublishers,
+            selectedFormats,
+            selectedLanguages,
             sort,
         ],
     );
@@ -545,6 +555,8 @@ export const useHome = (options = {}) => {
         setSelectedPublishers([]);
         setMinPrice("");
         setMaxPrice("");
+        setSelectedFormats([]);
+        setSelectedLanguages([]);
         setPage(0);
         // Không cần gọi fetchProducts thủ công: các state vừa reset sẽ kích hoạt effect tải lại.
         // Gọi thủ công bằng closure cũ dễ đem kết quả đang lọc NXB về đè lên kết quả mới.
@@ -739,6 +751,10 @@ export const useHome = (options = {}) => {
         totalPages,
         selectedPublishers,
         setSelectedPublishers,
+        selectedFormats,
+        setSelectedFormats,
+        selectedLanguages,
+        setSelectedLanguages,
         togglePublisher,
         applyExternalFilters,
         loading,
