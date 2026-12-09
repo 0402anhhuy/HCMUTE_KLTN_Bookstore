@@ -9,8 +9,10 @@ import {
     Layers,
     Building2,
     DollarSign,
+    BookOpen,
+    Languages,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useCatalog } from "./useCatalog";
 import {
     RecommendationSection,
@@ -58,11 +60,20 @@ const Catalog = () => {
         availablePublishers,
         selectedPublishers,
         togglePublisher,
+        availableFormats,
+        selectedFormats,
+        toggleFormat,
+        removeFormatFilters,
+        availableLanguages,
+        selectedLanguages,
+        toggleLanguage,
+        removeLanguageFilters,
         selectedPriceRanges = [],
         togglePriceRange,
         sortOrder,
         setSortOrder,
         removePriceFilter,
+        removePublisherFilters,
         removeKeywordFilter,
     } = useCatalog();
 
@@ -70,6 +81,45 @@ const Catalog = () => {
     const [expandedNodeIds, setExpandedNodeIds] = useState({});
     // State đóng mở bộ lọc trên mobile
     const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+    const previousFilterSignatureRef = useRef("");
+
+    const filterSignature = useMemo(
+        () =>
+            JSON.stringify({
+                keyword,
+                selectedCategory,
+                minPrice,
+                maxPrice,
+                selectedPriceRanges,
+                selectedPublishers,
+                selectedFormats,
+                selectedLanguages,
+            }),
+        [
+            keyword,
+            selectedCategory,
+            minPrice,
+            maxPrice,
+            selectedPriceRanges,
+            selectedPublishers,
+            selectedFormats,
+            selectedLanguages,
+        ],
+    );
+
+    useEffect(() => {
+        if (!previousFilterSignatureRef.current) {
+            previousFilterSignatureRef.current = filterSignature;
+            return;
+        }
+
+        if (previousFilterSignatureRef.current === filterSignature) return;
+
+        previousFilterSignatureRef.current = filterSignature;
+        window.requestAnimationFrame(() => {
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        });
+    }, [filterSignature]);
 
     const autoExpandedIds = useMemo(() => {
         if (!selectedCategory || !categories.length) return {};
@@ -150,14 +200,18 @@ const Catalog = () => {
             minPrice ||
             maxPrice ||
             selectedPriceRanges.length > 0 ||
-            selectedPublishers.length > 0,
+            selectedPublishers.length > 0 ||
+            selectedFormats.length > 0 ||
+            selectedLanguages.length > 0,
     );
     const hasNonCategoryActiveFilters = Boolean(
         keyword ||
             minPrice ||
             maxPrice ||
             selectedPriceRanges.length > 0 ||
-            selectedPublishers.length > 0,
+            selectedPublishers.length > 0 ||
+            selectedFormats.length > 0 ||
+            selectedLanguages.length > 0,
     );
 
     // Đếm tổng số tiêu chí filter đang kích hoạt
@@ -168,6 +222,7 @@ const Catalog = () => {
         if (selectedPriceRanges.length > 0) count += selectedPriceRanges.length;
         else if (minPrice || maxPrice) count++;
         if (selectedPublishers.length > 0) count += selectedPublishers.length;
+        count += selectedFormats.length + selectedLanguages.length;
         return count;
     }, [
         keyword,
@@ -176,6 +231,8 @@ const Catalog = () => {
         minPrice,
         maxPrice,
         selectedPublishers,
+        selectedFormats,
+        selectedLanguages,
     ]);
 
     // Tính toán dãy số trang rút gọn (tối đa 4 số trang theo block ví dụ: 1 2 3 4 -> 4 5 6 7)
@@ -345,6 +402,36 @@ const Catalog = () => {
                             );
                         })}
 
+                        {selectedFormats.map((format) => (
+                            <div key={format} className="catalog-filter-chip">
+                                <span>Hình thức: {format}</span>
+                                <button
+                                    type="button"
+                                    onClick={() => toggleFormat(format)}
+                                    className="chip-remove-btn"
+                                    title={`Xóa lọc hình thức ${format}`}
+                                    aria-label={`Xóa lọc hình thức ${format}`}
+                                >
+                                    <X size={13} />
+                                </button>
+                            </div>
+                        ))}
+
+                        {selectedLanguages.map((language) => (
+                            <div key={language} className="catalog-filter-chip">
+                                <span>Ngôn ngữ: {language}</span>
+                                <button
+                                    type="button"
+                                    onClick={() => toggleLanguage(language)}
+                                    className="chip-remove-btn"
+                                    title={`Xóa lọc ngôn ngữ ${language}`}
+                                    aria-label={`Xóa lọc ngôn ngữ ${language}`}
+                                >
+                                    <X size={13} />
+                                </button>
+                            </div>
+                        ))}
+
                         {/* Nút Xóa Tất Cả */}
                         <button
                             type="button"
@@ -408,6 +495,20 @@ const Catalog = () => {
                             <div className="catalog-block-title">
                                 <DollarSign size={14} className="catalog-block-icon" />
                                 <span>Khoảng giá</span>
+                                {(selectedPriceRanges.length > 0 ||
+                                    minPrice ||
+                                    maxPrice) && (
+                                    <button
+                                        type="button"
+                                        className="catalog-filter-clear-btn"
+                                        onClick={removePriceFilter}
+                                        title="Xóa tất cả lọc khoảng giá"
+                                        aria-label="Xóa tất cả lọc khoảng giá"
+                                    >
+                                        <X size={14} />
+                                        <span>Xóa bộ lọc</span>
+                                    </button>
+                                )}
                             </div>
                             <div className="catalog-checkbox-list">
                                 {[
@@ -466,6 +567,18 @@ const Catalog = () => {
                                 <div className="catalog-block-title">
                                     <Building2 size={14} className="catalog-block-icon" />
                                     <span>Nhà xuất bản</span>
+                                    {selectedPublishers.length > 0 && (
+                                        <button
+                                            type="button"
+                                            className="catalog-filter-clear-btn"
+                                            onClick={removePublisherFilters}
+                                            title="Xóa tất cả lọc nhà xuất bản"
+                                            aria-label="Xóa tất cả lọc nhà xuất bản"
+                                        >
+                                            <X size={14} />
+                                            <span>Xóa bộ lọc</span>
+                                        </button>
+                                    )}
                                 </div>
                                 <div className="catalog-checkbox-list">
                                     {availablePublishers.map((pub, idx) => (
@@ -484,6 +597,80 @@ const Catalog = () => {
                                                 className="catalog-filter-input-checkbox"
                                             />
                                             <span>{pub.name}</span>
+                                        </label>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {availableFormats.length > 0 && (
+                            <div className="catalog-filter-block">
+                                <div className="catalog-block-title">
+                                    <BookOpen size={14} className="catalog-block-icon" />
+                                    <span>Hình thức bìa</span>
+                                    {selectedFormats.length > 0 && (
+                                        <button
+                                            type="button"
+                                            className="catalog-filter-clear-btn"
+                                            onClick={removeFormatFilters}
+                                            title="Xóa tất cả lọc hình thức bìa"
+                                            aria-label="Xóa tất cả lọc hình thức bìa"
+                                        >
+                                            <X size={14} />
+                                            <span>Xóa bộ lọc</span>
+                                        </button>
+                                    )}
+                                </div>
+                                <div className="catalog-checkbox-list">
+                                    {availableFormats.map((format) => (
+                                        <label
+                                            key={format}
+                                            className="catalog-checkbox-label"
+                                        >
+                                            <input
+                                                type="checkbox"
+                                                checked={selectedFormats.includes(format)}
+                                                onChange={() => toggleFormat(format)}
+                                                className="catalog-filter-input-checkbox"
+                                            />
+                                            <span>{format}</span>
+                                        </label>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {availableLanguages.length > 0 && (
+                            <div className="catalog-filter-block">
+                                <div className="catalog-block-title">
+                                    <Languages size={14} className="catalog-block-icon" />
+                                    <span>Ngôn ngữ</span>
+                                    {selectedLanguages.length > 0 && (
+                                        <button
+                                            type="button"
+                                            className="catalog-filter-clear-btn"
+                                            onClick={removeLanguageFilters}
+                                            title="Xóa tất cả lọc ngôn ngữ"
+                                            aria-label="Xóa tất cả lọc ngôn ngữ"
+                                        >
+                                            <X size={14} />
+                                            <span>Xóa bộ lọc</span>
+                                        </button>
+                                    )}
+                                </div>
+                                <div className="catalog-checkbox-list">
+                                    {availableLanguages.map((language) => (
+                                        <label
+                                            key={language}
+                                            className="catalog-checkbox-label"
+                                        >
+                                            <input
+                                                type="checkbox"
+                                                checked={selectedLanguages.includes(language)}
+                                                onChange={() => toggleLanguage(language)}
+                                                className="catalog-filter-input-checkbox"
+                                            />
+                                            <span>{language}</span>
                                         </label>
                                     ))}
                                 </div>

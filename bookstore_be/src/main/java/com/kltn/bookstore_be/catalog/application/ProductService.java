@@ -40,6 +40,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -67,10 +68,26 @@ public class ProductService {
     private final NotificationService notificationService;
 
     public Page<Product> searchProducts(String keyword, Long categoryId, List<String> publishers, String language, BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable) {
-        return searchProducts(keyword, categoryId, toPublisherIds(publishers), language, minPrice, maxPrice, pageable);
+        return searchProductsWithFilters(
+                keyword,
+                categoryId,
+                publishers,
+                normalizeFilterValues(language == null ? null : List.of(language)),
+                null,
+                minPrice,
+                maxPrice,
+                pageable);
     }
 
-    public Page<Product> searchProducts(String keyword, Long categoryId, Collection<Long> publisherIds, String language, BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable) {
+    public Page<Product> searchProductsWithFilters(
+            String keyword,
+            Long categoryId,
+            List<String> publishers,
+            List<String> languages,
+            List<String> formats,
+            BigDecimal minPrice,
+            BigDecimal maxPrice,
+            Pageable pageable) {
         List<Long> categoryIds = null;
         if (categoryId != null) {
             categoryIds = getAllCategoryAndDescendantIds(categoryId);
@@ -78,10 +95,30 @@ public class ProductService {
                 categoryIds = null;
             }
         }
-        List<Long> filterIds = (publisherIds == null || publisherIds.isEmpty())
-                ? null
-                : new ArrayList<>(new LinkedHashSet<>(publisherIds));
-        return productRepository.searchProducts(keyword, categoryIds, filterIds, language, minPrice, maxPrice, pageable);
+        List<Long> filterIds = toPublisherIds(publishers);
+        return productRepository.searchProducts(
+                keyword,
+                categoryIds,
+                filterIds,
+                normalizeFilterValues(languages),
+                normalizeFilterValues(formats),
+                minPrice,
+                maxPrice,
+                pageable);
+    }
+
+    private List<String> normalizeFilterValues(List<String> values) {
+        if (values == null || values.isEmpty()) {
+            return null;
+        }
+        List<String> normalized = values.stream()
+                .filter(Objects::nonNull)
+                .map(String::trim)
+                .filter(value -> !value.isEmpty())
+                .map(value -> value.toLowerCase(Locale.ROOT))
+                .distinct()
+                .toList();
+        return normalized.isEmpty() ? null : normalized;
     }
 
     private List<Long> toPublisherIds(List<String> publishers) {
@@ -106,11 +143,27 @@ public class ProductService {
     }
 
     public Page<Product> searchProducts(String keyword, Long categoryId, String language, BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable) {
-        return searchProducts(keyword, categoryId, (List<Long>) null, language, minPrice, maxPrice, pageable);
+        return searchProductsWithFilters(
+                keyword,
+                categoryId,
+                null,
+                normalizeFilterValues(language == null ? null : List.of(language)),
+                null,
+                minPrice,
+                maxPrice,
+                pageable);
     }
 
     public List<String> getDistinctPublishers() {
         return productRepository.findDistinctPublishers();
+    }
+
+    public List<String> getDistinctFormats() {
+        return productRepository.findDistinctFormats();
+    }
+
+    public List<String> getDistinctLanguages() {
+        return productRepository.findDistinctLanguages();
     }
 
     public List<Product> getBestsellers(Long categoryId, int limit) {

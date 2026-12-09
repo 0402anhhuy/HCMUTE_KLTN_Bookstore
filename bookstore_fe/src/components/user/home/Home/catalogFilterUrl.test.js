@@ -66,6 +66,18 @@ test("buildProductsRequestUrl includes the requested sort order", () => {
     );
 });
 
+test("buildProductsRequestUrl includes selected formats and languages", () => {
+    const url = buildProductsRequestUrl({
+        selectedFormats: ["Bìa mềm", "Bìa cứng"],
+        selectedLanguages: ["Tiếng Việt"],
+    });
+
+    assert.equal(
+        url,
+        "/products?page=0&size=12&format=B%C3%ACa+m%E1%BB%81m&format=B%C3%ACa+c%E1%BB%A9ng&language=Ti%E1%BA%BFng+Vi%E1%BB%87t",
+    );
+});
+
 test("buildCatalogSearchParams omits page=0 and trims keyword", () => {
     const params = buildCatalogSearchParams({
         page: 0,
@@ -89,6 +101,11 @@ test("buildCatalogSearchParams omits page=0 and trims keyword", () => {
         selectedPublishers: [],
     });
     assert.equal(pagedParams.toString(), "minPrice=150000&page=2");
+});
+
+test("hasActiveCatalogFilters recognizes format and language selections", () => {
+    assert.equal(hasActiveCatalogFilters({ selectedFormats: ["Bìa mềm"] }), true);
+    assert.equal(hasActiveCatalogFilters({ selectedLanguages: ["Tiếng Việt"] }), true);
 });
 
 test("shouldSyncCatalogUrl only returns true when syncFiltersWithUrl is enabled and serialized params differ", () => {
