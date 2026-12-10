@@ -134,6 +134,12 @@ const ManagerDashboard = () => {
     };
   }, [user?.id, user?.role, loadData]);
 
+  const handleShipperAssigned = useCallback((orderId, shipper) => {
+    setOrders(prevOrders => prevOrders.map(order =>
+      order.id === orderId ? { ...order, shipper } : order
+    ));
+  }, []);
+
   useEffect(() => {
     if (!user?.id || (user.role !== 'MANAGER' && user.role !== 'ADMIN')) return;
     let productRefreshTimer;
@@ -405,7 +411,12 @@ const ManagerDashboard = () => {
                 <ManagerProducts products={products} categories={categories} loadData={loadProducts} />
               )}
               {activeTab === 'orders' && (
-                <ManagerOrders orders={orders} shippers={shippers} loadData={loadData} />
+                <ManagerOrders
+                  orders={orders}
+                  shippers={shippers}
+                  loadData={loadData}
+                  onShipperAssigned={handleShipperAssigned}
+                />
               )}
               {activeTab === 'revenue' && (
                 <ManagerRevenue user={user} orders={orders} />
