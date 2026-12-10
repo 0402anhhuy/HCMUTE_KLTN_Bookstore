@@ -154,8 +154,8 @@ const CustomSelect = ({
             if (!option || option.disabled) return;
             if (!isControlled) setInternalValue(option.value);
             onChange?.({
-                target: { value: option.value },
-                currentTarget: { value: option.value },
+                target: { name, value: option.value },
+                currentTarget: { name, value: option.value },
             });
             closeMenu();
             buttonRef.current?.focus();

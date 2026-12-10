@@ -26,7 +26,7 @@
 }
 
 .admin-add-user-header {
-    padding: 24px 32px;
+    padding: 24px;
     border-bottom: 1px solid #e2e8f0;
     display: flex;
     justify-content: space-between;
@@ -63,7 +63,7 @@
 }
 
 .admin-add-user-body {
-    padding: 32px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -115,7 +115,7 @@
 .admin-add-user-input-wrapper .custom-select-trigger {
     width: 100%;
     box-sizing: border-box;
-    padding: 12px 14px 12px 42px;
+    padding: 10px 12px 10px 38px;
     border-radius: 8px;
     border: 1px solid #cbd5e1;
     font-size: 0.95rem;
@@ -133,6 +133,8 @@
     background-color: #fff;
     cursor: pointer;
     appearance: none;
+    padding-left: 12px;
+    padding-right: 38px;
 }
 
 .admin-add-user-divider {
@@ -148,7 +150,7 @@
 }
 
 .admin-add-user-footer {
-    padding: 24px 32px;
+    padding: 24px;
     border-top: 1px solid #e2e8f0;
     display: flex;
     justify-content: flex-end;

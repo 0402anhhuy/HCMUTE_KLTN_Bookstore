@@ -1,6 +1,6 @@
 import CustomSelect from "@/components/common/CustomSelect/CustomSelect";
 import { useAdminEditUser } from "./useAdminEditUser";
-import { User, Mail, Phone, Shield, Power, X, Save } from "lucide-react";
+import { User, Mail, Phone, X, Save } from "lucide-react";
 import "./AdminEditUser.css";
 
 const AdminEditUser = ({ user, onClose, onSave, showToast }) => {
@@ -104,10 +104,6 @@ const AdminEditUser = ({ user, onClose, onSave, showToast }) => {
                                 Vai trò
                             </label>
                             <div className="admin-edit-user-input-wrapper">
-                                <Shield
-                                    size={18}
-                                    className="admin-edit-user-input-icon"
-                                />
                                 <CustomSelect
                                     name="role"
                                     value={formData.role}
@@ -130,10 +126,6 @@ const AdminEditUser = ({ user, onClose, onSave, showToast }) => {
                             Trạng thái tài khoản
                         </label>
                         <div className="admin-edit-user-input-wrapper">
-                            <Power
-                                size={18}
-                                className="admin-edit-user-input-icon"
-                            />
                             <CustomSelect
                                 name="status"
                                 value={formData.status}
