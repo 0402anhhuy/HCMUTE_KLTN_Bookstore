@@ -105,7 +105,7 @@ const AdminViewPromotion = ({ promotionId, onClose, showToast }) => {
                                     </div>
                                     <div>
                                         <p className="admin-view-promotion-card-label-amber">
-                                            Doanh thu mang lại
+                                            Doanh thu
                                         </p>
                                         <p className="admin-view-promotion-revenue-value">
                                             {report.totalRevenue?.toLocaleString()}đ

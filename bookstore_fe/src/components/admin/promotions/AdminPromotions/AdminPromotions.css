@@ -530,6 +530,8 @@
     gap: 4px;
     font-size: 0.775rem;
     font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .admin-promotions-action-btn.expand.active {
