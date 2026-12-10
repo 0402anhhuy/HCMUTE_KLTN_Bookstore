@@ -117,7 +117,15 @@ class ProductServiceTest {
             org.springframework.data.domain.Page<Product> page = new org.springframework.data.domain.PageImpl<>(
                     List.of(sampleProduct));
             when(categoryRepository.findByParentCategoryId(1L)).thenReturn(List.of());
-            when(productRepository.searchProducts(eq("Doraemon"), any(), isNull(), eq("Tiếng Việt"), any(), any(), eq(pageable)))
+            when(productRepository.searchProducts(
+                    eq("Doraemon"),
+                    any(),
+                    isNull(),
+                    eq(List.of("tiếng việt")),
+                    isNull(),
+                    any(),
+                    any(),
+                    eq(pageable)))
                     .thenReturn(page);
 
             org.springframework.data.domain.Page<Product> result = productService.searchProducts("Doraemon", 1L,
@@ -125,7 +133,14 @@ class ProductServiceTest {
 
             assertNotNull(result);
             assertEquals(1, result.getTotalElements());
-            verify(productRepository).searchProducts(eq("Doraemon"), any(), isNull(), eq("Tiếng Việt"), any(), any(),
+            verify(productRepository).searchProducts(
+                    eq("Doraemon"),
+                    any(),
+                    isNull(),
+                    eq(List.of("tiếng việt")),
+                    isNull(),
+                    any(),
+                    any(),
                     eq(pageable));
         }
 
@@ -138,7 +153,15 @@ class ProductServiceTest {
             Publisher kimDong = Publisher.builder().id(7L).name("NXB Kim Đồng").build();
             when(categoryRepository.findByParentCategoryId(1L)).thenReturn(List.of());
             when(publisherRepository.findByNameIgnoreCase("Kim Đồng")).thenReturn(java.util.Optional.of(kimDong));
-            when(productRepository.searchProducts(eq("Doraemon"), any(), eq(List.of(7L)), isNull(), any(), any(), eq(pageable)))
+            when(productRepository.searchProducts(
+                    eq("Doraemon"),
+                    any(),
+                    eq(List.of(7L)),
+                    isNull(),
+                    isNull(),
+                    any(),
+                    any(),
+                    eq(pageable)))
                     .thenReturn(page);
 
             // Client cũ gửi tên NXB -> service đổi sang publisher_id
@@ -147,7 +170,52 @@ class ProductServiceTest {
 
             assertNotNull(result);
             assertEquals(1, result.getTotalElements());
-            verify(productRepository).searchProducts(eq("Doraemon"), any(), eq(List.of(7L)), isNull(), any(), any(),
+            verify(productRepository).searchProducts(
+                    eq("Doraemon"),
+                    any(),
+                    eq(List.of(7L)),
+                    isNull(),
+                    isNull(),
+                    any(),
+                    any(),
+                    eq(pageable));
+        }
+
+        @Test
+        @DisplayName("Tìm kiếm theo nhiều hình thức bìa và ngôn ngữ")
+        void searchProducts_withFormatAndLanguageFilters_normalizesValues() {
+            org.springframework.data.domain.Pageable pageable = org.springframework.data.domain.PageRequest.of(0, 10);
+            org.springframework.data.domain.Page<Product> page = new org.springframework.data.domain.PageImpl<>(
+                    List.of(sampleProduct));
+            when(productRepository.searchProducts(
+                    eq("Doraemon"),
+                    any(),
+                    isNull(),
+                    eq(List.of("tiếng việt", "english")),
+                    eq(List.of("bìa mềm")),
+                    any(),
+                    any(),
+                    eq(pageable))).thenReturn(page);
+
+            var result = productService.searchProductsWithFilters(
+                    "Doraemon",
+                    null,
+                    List.of(),
+                    List.of(" Tiếng Việt ", "ENGLISH"),
+                    List.of("Bìa mềm"),
+                    null,
+                    null,
+                    pageable);
+
+            assertEquals(1, result.getTotalElements());
+            verify(productRepository).searchProducts(
+                    eq("Doraemon"),
+                    any(),
+                    isNull(),
+                    eq(List.of("tiếng việt", "english")),
+                    eq(List.of("bìa mềm")),
+                    any(),
+                    any(),
                     eq(pageable));
         }
 

@@ -26,18 +26,28 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             "OR LOWER(p.publisherEntity.name) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
             "AND (:categoryIds IS NULL OR p.category.id IN :categoryIds) " +
             "AND (:publishers IS NULL OR p.publisherEntity.id IN :publishers) " +
-            "AND (:language IS NULL OR LOWER(p.language) = LOWER(:language)) " +
+            "AND (:languages IS NULL OR LOWER(p.language) IN :languages) " +
+            "AND (:formats IS NULL OR LOWER(p.format) IN :formats) " +
             "AND (:minPrice IS NULL OR p.price >= :minPrice) " +
             "AND (:maxPrice IS NULL OR p.price <= :maxPrice)")
     Page<Product> searchProducts(
             @Param("keyword") String keyword,
             @Param("categoryIds") List<Long> categoryIds,
             @Param("publishers") List<Long> publisherIds,
-            @Param("language") String language,
+            @Param("languages") List<String> languages,
+            @Param("formats") List<String> formats,
             @Param("minPrice") BigDecimal minPrice,
             @Param("maxPrice") BigDecimal maxPrice,
             Pageable pageable
     );
+
+    @Query("SELECT DISTINCT p.format FROM Product p WHERE p.status = 'ACTIVE' " +
+            "AND p.format IS NOT NULL AND TRIM(p.format) <> '' ORDER BY p.format")
+    List<String> findDistinctFormats();
+
+    @Query("SELECT DISTINCT p.language FROM Product p WHERE p.status = 'ACTIVE' " +
+            "AND p.language IS NOT NULL AND TRIM(p.language) <> '' ORDER BY p.language")
+    List<String> findDistinctLanguages();
 
     @Query("SELECT DISTINCT p.publisherEntity.name FROM Product p WHERE p.status = 'ACTIVE' AND p.publisherEntity IS NOT NULL ORDER BY p.publisherEntity.name ASC")
     List<String> findDistinctPublishers();
