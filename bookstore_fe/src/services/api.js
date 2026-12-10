@@ -31,6 +31,16 @@ api.interceptors.response.use(
     (response) => response,
     (error) => {
         if (error.response && error.response.status === 401) {
+            const requestUrl = error.config?.url || "";
+            const isPublicPaymentCallback =
+                requestUrl.includes("/payment/vnpay-callback");
+
+            // Callback thanh toán là endpoint công khai. Một phản hồi 401 ở callback
+            // không được coi là phiên đăng nhập hết hạn.
+            if (isPublicPaymentCallback) {
+                return Promise.reject(error);
+            }
+
             localStorage.removeItem("token");
             localStorage.removeItem("user");
             localStorage.removeItem("rememberMe");

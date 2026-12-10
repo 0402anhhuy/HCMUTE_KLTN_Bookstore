@@ -44,9 +44,16 @@ export const usePaymentCallback = () => {
                 if (!active) return;
                 setPaymentStatus("failed");
                 setOrderId(params["vnp_TxnRef"] || null);
+                const callbackMessage =
+                    error.response?.data?.status === "failed"
+                        ? error.response.data.message
+                        : null;
                 setMessage(
-                    error.response?.data?.message ||
-                        "Có lỗi xảy ra khi xác thực giao dịch.",
+                    callbackMessage ||
+                        (error.response?.status === 401
+                            ? "Không thể xác thực phiên thanh toán. Phiên đăng nhập vẫn được giữ nguyên."
+                            : error.response?.data?.message ||
+                              "Thanh toán không thành công. Đơn hàng đã được hủy."),
                 );
             } finally {
                 if (active) setVerifying(false);
