@@ -21,6 +21,7 @@ import com.kltn.bookstore_be.ordering.domain.Order;
 import com.kltn.bookstore_be.payment.domain.Payment;
 import com.kltn.bookstore_be.ordering.domain.OrderRepository;
 import com.kltn.bookstore_be.payment.domain.PaymentRepository;
+import com.kltn.bookstore_be.ordering.application.CartService;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -41,6 +42,7 @@ public class PaymentService {
     private final PaymentRepository paymentRepository;
     private final OrderRepository orderRepository;
     private final OrderItemRepository orderItemRepository;
+    private final CartService cartService;
     private final ProductService productService;
     private final UserRepository userRepository;
     private final CouponRepository couponRepository;
@@ -88,6 +90,14 @@ public class PaymentService {
             payment.setPaidAt(LocalDateTime.now());
 
             paymentRepository.save(payment);
+
+            for (OrderItem item : orderItemRepository.findByOrderId(orderId)) {
+                cartService.removeOrderedQuantity(
+                        order.getUser().getId(),
+                        item.getProduct().getId(),
+                        item.getQuantity()
+                );
+            }
 
             // Audit & Notify
             auditLogService.log(order.getUser(), "PAYMENT_SUCCESS", "Thanh toán thành công qua VNPay cho đơn hàng #" + orderId + ", GD: " + transactionCode);

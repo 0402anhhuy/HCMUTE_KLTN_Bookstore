@@ -9,6 +9,8 @@ function appendFilterSearchParams(params, {
     minPrice = "",
     maxPrice = "",
     selectedPublishers = [],
+    selectedFormats = [],
+    selectedLanguages = [],
 }) {
     const trimmedKeyword = keyword ? keyword.trim() : "";
     if (trimmedKeyword) params.set("keyword", trimmedKeyword);
@@ -20,6 +22,16 @@ function appendFilterSearchParams(params, {
             if (pubId) params.append("publisher", pubId);
         });
     }
+    if (Array.isArray(selectedFormats)) {
+        selectedFormats.forEach((format) => {
+            if (format) params.append("format", format);
+        });
+    }
+    if (Array.isArray(selectedLanguages)) {
+        selectedLanguages.forEach((language) => {
+            if (language) params.append("language", language);
+        });
+    }
     return params;
 }
 
@@ -29,13 +41,17 @@ export function hasActiveCatalogFilters({
     minPrice = "",
     maxPrice = "",
     selectedPublishers = [],
+    selectedFormats = [],
+    selectedLanguages = [],
 }) {
     return (
         Boolean(keyword && keyword.trim()) ||
         Boolean(selectedCategory) ||
         Boolean(minPrice) ||
         Boolean(maxPrice) ||
-        (Array.isArray(selectedPublishers) && selectedPublishers.length > 0)
+        (Array.isArray(selectedPublishers) && selectedPublishers.length > 0) ||
+        (Array.isArray(selectedFormats) && selectedFormats.length > 0) ||
+        (Array.isArray(selectedLanguages) && selectedLanguages.length > 0)
     );
 }
 

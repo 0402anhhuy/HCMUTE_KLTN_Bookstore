@@ -57,7 +57,8 @@ public class ProductController {
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) Long categoryId,
             @RequestParam(required = false) List<String> publisher,
-            @RequestParam(required = false) String language,
+            @RequestParam(required = false) List<String> language,
+            @RequestParam(required = false) List<String> format,
             @RequestParam(required = false) BigDecimal minPrice,
             @RequestParam(required = false) BigDecimal maxPrice,
             @RequestParam(defaultValue = "0") int page,
@@ -73,12 +74,19 @@ public class ProductController {
             }
 
             Pageable pageable = PageRequest.of(page, size, sorting);
-            Page<Product> productPage = productService.searchProducts(keyword, categoryId, publisher, language, minPrice, maxPrice,
+            Page<Product> productPage = productService.searchProductsWithFilters(keyword, categoryId, publisher, language, format, minPrice, maxPrice,
                     pageable);
             return ResponseEntity.ok(productPage);
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         }
+    }
+
+    @GetMapping("/filter-options")
+    public ResponseEntity<Map<String, List<String>>> getFilterOptions() {
+        return ResponseEntity.ok(Map.of(
+                "formats", productService.getDistinctFormats(),
+                "languages", productService.getDistinctLanguages()));
     }
 
     @GetMapping("/publishers")
