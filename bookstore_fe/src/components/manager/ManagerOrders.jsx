@@ -21,13 +21,14 @@ import api from '../../services/api';
 import { useApp } from '../../context/AppContext';
 import { EmptyState } from '../common';
 
-const ManagerOrders = ({ orders = [], shippers = [], loadData }) => {
+const ManagerOrders = ({ orders = [], shippers = [], loadData, onShipperAssigned }) => {
   const { showToast } = useApp();
 
   // Filters and pagination state
   const [orderStatusFilter, setOrderStatusFilter] = useState('ALL');
   const [orderPage, setOrderPage] = useState(1);
   const ITEMS_PER_PAGE = 5;
+  const [pendingShipperAssignments, setPendingShipperAssignments] = useState({});
 
   // Order Details Modal state
   const [selectedOrder, setSelectedOrder] = useState(null);
@@ -110,7 +111,7 @@ const ManagerOrders = ({ orders = [], shippers = [], loadData }) => {
   };
 
   const handleAssignShipper = async (orderId, shipperId) => {
-    if (!shipperId) return;
+    if (!shipperId || pendingShipperAssignments[orderId]) return;
 
     const order = orders?.find(o => o.id === orderId) || (orderDetails?.order?.id === orderId ? orderDetails.order : null);
     if (order && order.status === 'shipping') {
@@ -134,13 +135,27 @@ const ManagerOrders = ({ orders = [], shippers = [], loadData }) => {
       return;
     }
 
+    const shipper = shippers.find(s => String(s.id) === String(shipperId));
+    setPendingShipperAssignments(prev => ({ ...prev, [orderId]: String(shipperId) }));
     try {
       await api.post(`/orders/${orderId}/assign-shipper?shipperId=${shipperId}`);
       showToast('Phân công shipper thành công!', 'success');
-      loadData();
+      if (shipper) {
+        onShipperAssigned?.(orderId, shipper);
+        setOrderDetails(prev => {
+          if (!prev?.order || prev.order.id !== orderId) return prev;
+          return { ...prev, order: { ...prev.order, shipper } };
+        });
+      }
     } catch (error) {
       console.error(error);
       showToast(error.response?.data?.error || 'Lỗi khi phân công shipper!', 'error');
+    } finally {
+      setPendingShipperAssignments(prev => {
+        const next = { ...prev };
+        delete next[orderId];
+        return next;
+      });
     }
   };
 
@@ -355,8 +370,9 @@ const ManagerOrders = ({ orders = [], shippers = [], loadData }) => {
                   </td>
                   <td>
                     <CustomSelect
-                      value={order.shipper?.id || ''}
+                      value={pendingShipperAssignments[order.id] || order.shipper?.id || ''}
                       onChange={(e) => handleAssignShipper(order.id, e.target.value)}
+                      disabled={Boolean(pendingShipperAssignments[order.id])}
                       className="manager-select"
                       style={{
                         width: 'max-content',
@@ -624,8 +640,9 @@ const ManagerOrders = ({ orders = [], shippers = [], loadData }) => {
                     Shipper phụ trách:
                   </span>
                   <CustomSelect
-                    value={order.shipper?.id || ''}
+                    value={pendingShipperAssignments[order.id] || order.shipper?.id || ''}
                     onChange={(e) => handleAssignShipper(order.id, e.target.value)}
+                    disabled={Boolean(pendingShipperAssignments[order.id])}
                     className="manager-select"
                     style={{ width: '100%', minHeight: '44px' }}
                   >
