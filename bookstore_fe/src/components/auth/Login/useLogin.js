@@ -68,6 +68,10 @@ export const useLogin = () => {
             }
         } catch (err) {
             let errorMsg = err.response?.data?.error;
+            if (errorMsg?.includes("Tài khoản đã bị khóa")) {
+                showToast("Tài khoản đã bị khóa", "error");
+                return;
+            }
             if (!errorMsg || errorMsg === "Bad Request") {
                 errorMsg = "Email hoặc mật khẩu không chính xác.";
             } else if (errorMsg.includes("Bad credentials")) {
