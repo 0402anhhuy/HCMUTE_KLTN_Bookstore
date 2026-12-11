@@ -8,7 +8,6 @@ import {
     Calendar,
     Download,
     Search,
-    Filter,
     ReceiptText,
     ChevronLeft,
     ChevronRight,
@@ -392,7 +391,6 @@ const AdminRevenue = ({ orders = [] }) => {
 
                         {/* Payment Filter */}
                         <div className="admin-revenue-filter-select-wrapper">
-                            <Filter size={15} className="filter-select-icon" />
                             <CustomSelect
                                 value={paymentFilter}
                                 onChange={(e) => setPaymentFilter(e.target.value)}

@@ -138,7 +138,7 @@ const AdminPromotions = () => {
                 <div className="admin-promotions-stat-card">
                     <div className="admin-promotions-stat-top">
                         <span className="admin-promotions-stat-label">
-                            DOANH THU MANG LẠI
+                            DOANH THU
                         </span>
                         <div className="admin-promotions-stat-icon-wrap revenue">
                             <TrendingUp size={20} />
@@ -255,8 +255,8 @@ const AdminPromotions = () => {
                                     <th className="admin-promotions-th-center">
                                         LƯỢT ÁP DỤNG
                                     </th>
-                                    <th className="admin-promotions-th-right">
-                                        DOANH THU MANG LẠI
+                                    <th className="admin-promotions-th-center">
+                                        DOANH THU
                                     </th>
                                     <th className="admin-promotions-th-right">
                                         THAO TÁC
@@ -323,7 +323,7 @@ const AdminPromotions = () => {
                                                     </span>
                                                 </td>
 
-                                                <td className="admin-promotions-td-right">
+                                                <td className="admin-promotions-td-center">
                                                     <span className="admin-promotions-revenue-badge">
                                                         {(promo.totalRevenue || 0).toLocaleString("vi-VN")}₫
                                                     </span>

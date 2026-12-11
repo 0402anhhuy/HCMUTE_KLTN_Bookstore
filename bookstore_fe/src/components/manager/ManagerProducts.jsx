@@ -1054,7 +1054,12 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
           ADD PRODUCT MODAL
           ========================================================================= */}
       {showAddModal && (
-        <div className="manager-modal-overlay">
+        <div
+          className="manager-modal-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setShowAddModal(false);
+          }}
+        >
           <div className="manager-modal-box" style={{ maxWidth: '720px' }}>
             <div className="manager-modal-header">
               <div>
@@ -1364,7 +1369,12 @@ const ManagerProducts = ({ products = [], categories = [], loadData }) => {
           EDIT PRODUCT MODAL
           ========================================================================= */}
       {showEditModal && (
-        <div className="manager-modal-overlay">
+        <div
+          className="manager-modal-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setShowEditModal(false);
+          }}
+        >
           <div className="manager-modal-box" style={{ maxWidth: '720px' }}>
             <div className="manager-modal-header">
               <div>

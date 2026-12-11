@@ -388,7 +388,7 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
       </div>
 
       {/* Shippers Desktop Table (Laptop 1366-1440px) */}
-      <div className="manager-table-responsive manager-desktop-table">
+      <div className="manager-table-responsive manager-desktop-table manager-shipper-orders-table">
         <table className="manager-table">
           <thead>
             <tr>
@@ -997,8 +997,13 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
           SHIPPER ORDERS MODAL
           ========================================================================= */}
       {selectedShipperForOrders && (
-        <div className="manager-modal-overlay">
-          <div className="manager-modal-box" style={{ maxWidth: '820px' }}>
+        <div
+          className="manager-modal-overlay"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSelectedShipperForOrders(null);
+          }}
+        >
+          <div className="manager-modal-box" style={{ maxWidth: '1180px' }}>
             <div className="manager-modal-header">
               <div>
                 <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--mgr-text-dark)', margin: 0 }}>
@@ -1020,7 +1025,7 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
 
             <div className="manager-modal-body" style={{ padding: '20px' }}>
               {/* Desktop view */}
-              <div className="manager-table-responsive manager-desktop-table" style={{ maxHeight: '60vh', overflowY: 'auto' }}>
+              <div className="manager-table-responsive manager-desktop-table">
                 <table className="manager-table">
                   <thead>
                     <tr>
@@ -1029,7 +1034,7 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
                       <th style={{ width: '26%' }}>ĐỊA CHỈ GIAO HÀNG</th>
                       <th style={{ width: '14%' }}>TỔNG TIỀN</th>
                       <th style={{ width: '14%', textAlign: 'center' }}>TRẠNG THÁI</th>
-                      <th style={{ width: '12%', textAlign: 'right' }}>CHI TIẾT</th>
+                      <th style={{ width: '12%', textAlign: 'center' }}>CHI TIẾT</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1059,13 +1064,31 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
                         <td style={{ textAlign: 'center' }}>
                           {renderOrderStatusBadge(order.status)}
                         </td>
-                        <td style={{ textAlign: 'right' }}>
+                        <td style={{ textAlign: 'center' }}>
                           <button
                             type="button"
                             onClick={() => handleViewOrderDetails(order.id)}
                             className="manager-btn-action view"
                             title="Xem chi tiết sản phẩm trong đơn"
-                            style={{ width: 'auto', padding: '6px 10px', gap: '4px', fontSize: '0.78rem', fontWeight: 600 }}
+                            style={{
+                              width: 'auto',
+                              minHeight: '34px',
+                              padding: '7px 12px',
+                              gap: '6px',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              lineHeight: 1,
+                              fontSize: '0.78rem',
+                              fontWeight: 600,
+                              whiteSpace: 'nowrap',
+                              background: 'transparent',
+                              border: 'none',
+                              borderRadius: '6px',
+                              color: 'var(--mgr-primary)',
+                              cursor: 'pointer',
+                              margin: '0 auto'
+                            }}
                           >
                             <Eye size={14} />
                             <span>Chi tiết</span>
@@ -1162,7 +1185,16 @@ const ManagerShippers = ({ shippers = [], orders = [], loadData }) => {
           SHIPPER ORDER DETAILS MODAL (PRODUCTS IN ORDER)
           ========================================================================= */}
       {selectedOrderDetailId && (
-        <div className="manager-modal-overlay" style={{ zIndex: 1100 }}>
+        <div
+          className="manager-modal-overlay"
+          style={{ zIndex: 1100 }}
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              setSelectedOrderDetailId(null);
+              setSelectedOrderDetail(null);
+            }
+          }}
+        >
           <div className="manager-modal-box" style={{ maxWidth: '760px' }}>
             <div className="manager-modal-header">
               <h2>Chi tiết đơn hàng #{selectedOrderDetailId}</h2>

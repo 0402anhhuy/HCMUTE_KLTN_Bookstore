@@ -4,7 +4,6 @@ import {
     User,
     Mail,
     Phone,
-    Shield,
     X,
     Save,
     MapPin,
@@ -62,6 +61,7 @@ const AdminAddUser = ({ onClose, onSave, showToast }) => {
                                 <input
                                     type="text"
                                     name="fullName"
+                                    autoComplete="off"
                                     value={formData.fullName}
                                     onChange={handleChange}
                                     placeholder="Nhập họ và tên..."
@@ -84,6 +84,7 @@ const AdminAddUser = ({ onClose, onSave, showToast }) => {
                                 <input
                                     type="email"
                                     name="email"
+                                    autoComplete="off"
                                     value={formData.email}
                                     onChange={handleChange}
                                     placeholder="Nhập địa chỉ email..."
@@ -107,6 +108,7 @@ const AdminAddUser = ({ onClose, onSave, showToast }) => {
                                 <input
                                     type="text"
                                     name="phone"
+                                    autoComplete="off"
                                     value={formData.phone}
                                     onChange={handleChange}
                                     placeholder="Số điện thoại liên hệ..."
@@ -120,11 +122,6 @@ const AdminAddUser = ({ onClose, onSave, showToast }) => {
                             </label>
 
                             <div className="admin-add-user-input-wrapper">
-                                <Shield
-                                    size={18}
-                                    className="admin-add-user-input-icon"
-                                />
-
                                 <CustomSelect
                                     name="role"
                                     value={formData.role}
@@ -155,6 +152,7 @@ const AdminAddUser = ({ onClose, onSave, showToast }) => {
                             <input
                                 type="text"
                                 name="address"
+                                autoComplete="off"
                                 value={formData.address}
                                 onChange={handleChange}
                                 placeholder="Nhập địa chỉ..."
@@ -184,6 +182,7 @@ const AdminAddUser = ({ onClose, onSave, showToast }) => {
                                 <input
                                     type="password"
                                     name="password"
+                                    autoComplete="new-password"
                                     value={formData.password}
                                     onChange={handleChange}
                                     placeholder="Tối thiểu 6 ký tự"
@@ -207,6 +206,7 @@ const AdminAddUser = ({ onClose, onSave, showToast }) => {
                                 <input
                                     type="password"
                                     name="confirmPassword"
+                                    autoComplete="new-password"
                                     value={formData.confirmPassword}
                                     onChange={handleChange}
                                     placeholder="Nhập lại mật khẩu"

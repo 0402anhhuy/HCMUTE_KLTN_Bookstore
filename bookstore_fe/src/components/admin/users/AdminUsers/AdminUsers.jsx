@@ -90,7 +90,9 @@ const AdminUsers = ({ users = [], showToast }) => {
                     <div className="admin-users-search-wrapper">
                         <Search size={16} className="admin-users-search-icon" />
                         <input
-                            type="text"
+                            type="search"
+                            name="admin-user-search"
+                            autoComplete="off"
                             placeholder="Tìm kiếm theo tên, email, sđt..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
