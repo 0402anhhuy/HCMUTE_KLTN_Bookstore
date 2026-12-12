@@ -176,9 +176,7 @@ export const useNavbar = () => {
         }
     };
 
-    const totalCartItems = cart?.items
-        ? cart.items.reduce((sum, item) => sum + item.quantity, 0)
-        : 0;
+    const totalCartItems = cart?.items?.length || 0;
 
     const getAvatarInitials = (name) => {
         if (!name) return "U";
