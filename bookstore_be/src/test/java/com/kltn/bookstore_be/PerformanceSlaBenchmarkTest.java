@@ -84,7 +84,7 @@ public class PerformanceSlaBenchmarkTest {
 
     private String loginAndGetToken(String email, String password) throws Exception {
         String payload = String.format("{\"email\":\"%s\",\"password\":\"%s\"}", email, password);
-        MvcResult res = mockMvc.perform(post("/api/auth/login")
+        MvcResult res = mockMvc.perform(post("/api/v1/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(payload))
                 .andExpect(status().is2xxSuccessful())
@@ -111,7 +111,7 @@ public class PerformanceSlaBenchmarkTest {
         req.setAddress("123 Test Street");
 
         long start = System.currentTimeMillis();
-        mockMvc.perform(post("/api/auth/register")
+        mockMvc.perform(post("/api/v1/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().is2xxSuccessful());
@@ -127,7 +127,7 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN2 - Xác thực OTP đăng ký")
     void testCN02_VerifyOtp() throws Exception {
         long start = System.currentTimeMillis();
-        mockMvc.perform(post("/api/auth/verify-otp")
+        mockMvc.perform(post("/api/v1/auth/verify-otp")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"email\":\"test_otp_check@gmail.com\",\"otp\":\"123456\"}"));
         long duration = System.currentTimeMillis() - start;
@@ -155,7 +155,7 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN4 - Quên mật khẩu")
     void testCN04_ForgotPassword() throws Exception {
         long start = System.currentTimeMillis();
-        mockMvc.perform(post("/api/auth/forgot-password")
+        mockMvc.perform(post("/api/v1/auth/forgot-password")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"email\":\"user@gmail.com\"}"));
         long duration = System.currentTimeMillis() - start;
@@ -170,7 +170,7 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN5 - Đặt lại mật khẩu")
     void testCN05_ResetPassword() throws Exception {
         long start = System.currentTimeMillis();
-        mockMvc.perform(post("/api/auth/reset-password")
+        mockMvc.perform(post("/api/v1/auth/reset-password")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"email\":\"user@gmail.com\",\"otp\":\"123456\",\"newPassword\":\"NewPass123!\"}"));
         long duration = System.currentTimeMillis() - start;
@@ -186,7 +186,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN06_UserProfile() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/users/profile").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(get("/api/v1/users/profile").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN6", "Xem hồ sơ cá nhân", "Khách hàng", "Trần Anh Huy",
@@ -200,7 +200,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN07_UpdateProfile() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(put("/api/users/profile")
+        mockMvc.perform(put("/api/v1/users/profile")
                 .header("Authorization", "Bearer " + userToken)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"fullName\":\"Trần Anh Huy\",\"phone\":\"0909123456\",\"address\":\"Thủ Đức, TP.HCM\"}"));
@@ -217,7 +217,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN08_ChangePassword() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(post("/api/users/change-password")
+        mockMvc.perform(post("/api/v1/users/change-password")
                 .header("Authorization", "Bearer " + userToken)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"currentPassword\":\"wrongoldpwd\",\"newPassword\":\"NewPass123!\"}"));
@@ -234,7 +234,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN09_UpdateDeliveryAddress() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(put("/api/users/profile")
+        mockMvc.perform(put("/api/v1/users/profile")
                 .header("Authorization", "Bearer " + userToken)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"address\":\"Số 1 Võ Văn Ngân, TP. Thủ Đức, TP.HCM\"}"));
@@ -251,7 +251,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN10_GetNotifications() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/users/notifications").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(get("/api/v1/users/notifications").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN10", "Danh sách thông báo", "Khách hàng", "Trần Anh Huy",
@@ -265,7 +265,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN11_MarkNotificationRead() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(put("/api/users/notifications/read-all").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(put("/api/v1/users/notifications/read-all").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN11", "Đánh dấu đã đọc thông báo", "Khách hàng", "Nguyễn Quốc Đạt",
@@ -278,10 +278,10 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN12 - Trang chủ cửa hàng")
     void testCN12_StorefrontHome() throws Exception {
         long start = System.currentTimeMillis();
-        MvcResult res = mockMvc.perform(get("/api/products?page=0&size=8"))
+        MvcResult res = mockMvc.perform(get("/api/v1/products?page=0&size=8"))
                 .andExpect(status().is2xxSuccessful())
                 .andReturn();
-        mockMvc.perform(get("/api/categories/roots")).andExpect(status().is2xxSuccessful());
+        mockMvc.perform(get("/api/v1/categories/roots")).andExpect(status().is2xxSuccessful());
         long duration = System.currentTimeMillis() - start;
 
         try {
@@ -302,7 +302,7 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN13 - Tìm kiếm & lọc sản phẩm")
     void testCN13_ProductSearchFilter() throws Exception {
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/products?keyword=sach&minPrice=10000&maxPrice=500000&page=0&size=12"))
+        mockMvc.perform(get("/api/v1/products?keyword=sach&minPrice=10000&maxPrice=500000&page=0&size=12"))
                 .andExpect(status().is2xxSuccessful());
         long duration = System.currentTimeMillis() - start;
 
@@ -316,7 +316,7 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN14 - Xem chi tiết sách")
     void testCN14_ProductDetail() throws Exception {
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/products/" + sampleProductId)).andExpect(status().is2xxSuccessful());
+        mockMvc.perform(get("/api/v1/products/" + sampleProductId)).andExpect(status().is2xxSuccessful());
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN14", "Xem chi tiết sách", "Khách hàng", "Nguyễn Quốc Đạt",
@@ -329,7 +329,7 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN15 - Danh sách nhà xuất bản")
     void testCN15_Publishers() throws Exception {
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/products/publishers")).andExpect(status().is2xxSuccessful());
+        mockMvc.perform(get("/api/v1/products/publishers")).andExpect(status().is2xxSuccessful());
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN15", "Danh sách nhà xuất bản", "Khách hàng", "Nguyễn Quốc Đạt",
@@ -343,7 +343,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN16_Wishlist() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/products/favorites").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(get("/api/v1/products/favorites").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN16", "Sách yêu thích (Wishlist)", "Khách hàng", "Nguyễn Quốc Đạt",
@@ -356,7 +356,7 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN17 - Gợi ý sản phẩm")
     void testCN17_ProductRecommendations() throws Exception {
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/products?page=0&size=6")).andExpect(status().is2xxSuccessful());
+        mockMvc.perform(get("/api/v1/products?page=0&size=6")).andExpect(status().is2xxSuccessful());
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN17", "Gợi ý sản phẩm", "Khách hàng", "Nguyễn Quốc Đạt",
@@ -370,7 +370,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN18_Cart() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/cart").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(get("/api/v1/cart").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN18", "Giỏ hàng", "Khách hàng", "Nguyễn Quốc Đạt",
@@ -384,7 +384,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN19_ApplyCouponOrCoins() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/coupons").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(get("/api/v1/coupons").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN19", "Áp mã giảm giá / dùng xu", "Khách hàng", "Nguyễn Quốc Đạt",
@@ -397,7 +397,7 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN20 - Chương trình khuyến mãi đang chạy")
     void testCN20_ActivePromotions() throws Exception {
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/promotions/active")).andExpect(status().is2xxSuccessful());
+        mockMvc.perform(get("/api/v1/promotions/active")).andExpect(status().is2xxSuccessful());
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN20", "Chương trình khuyến mãi đang chạy", "Khách hàng", "Nguyễn Quốc Đạt",
@@ -411,7 +411,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN21_MyCoupons() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/coupons").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(get("/api/v1/coupons").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN21", "Danh sách mã giảm giá của tôi", "Khách hàng", "Trần Anh Huy",
@@ -425,8 +425,8 @@ public class PerformanceSlaBenchmarkTest {
     void testCN22_OrderCheckout() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/cart").header("Authorization", "Bearer " + userToken));
-        mockMvc.perform(get("/api/orders").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(get("/api/v1/cart").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(get("/api/v1/orders").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN22", "Thanh toán / Đặt hàng", "Khách hàng", "Trần Anh Huy",
@@ -455,7 +455,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN24_PaymentCod() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/orders").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(get("/api/v1/orders").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN24", "Thanh toán COD", "Khách hàng", "Trần Anh Huy",
@@ -468,7 +468,7 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN25 - Thanh toán VNPAY")
     void testCN25_PaymentVnpay() throws Exception {
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/payment/vnpay-callback?vnp_ResponseCode=00&vnp_TxnRef=1"));
+        mockMvc.perform(get("/api/v1/payment/vnpay-callback?vnp_ResponseCode=00&vnp_TxnRef=1"));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN25", "Thanh toán VNPAY", "Khách hàng", "Trần Anh Huy",
@@ -482,7 +482,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN26_PaymentWallet() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/users/profile").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(get("/api/v1/users/profile").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN26", "Thanh toán bằng ví", "Khách hàng", "Trần Anh Huy",
@@ -495,7 +495,7 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN27 - Trang kết quả thanh toán")
     void testCN27_PaymentResultPage() throws Exception {
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/payment/vnpay-callback?vnp_ResponseCode=00"));
+        mockMvc.perform(get("/api/v1/payment/vnpay-callback?vnp_ResponseCode=00"));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN27", "Trang kết quả thanh toán", "Khách hàng", "Trần Anh Huy",
@@ -509,7 +509,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN28_OrderHistory() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/orders").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(get("/api/v1/orders").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN28", "Lịch sử đơn hàng", "Khách hàng", "Trần Anh Huy",
@@ -523,7 +523,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN29_OrderDetail() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/orders/returns/my").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(get("/api/v1/orders/returns/my").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN29", "Chi tiết đơn hàng", "Khách hàng", "Trần Anh Huy",
@@ -537,7 +537,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN30_CancelOrder() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(post("/api/orders/999999/cancel").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(post("/api/v1/orders/999999/cancel").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN30", "Hủy đơn hàng", "Khách hàng", "Trần Anh Huy",
@@ -551,7 +551,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN31_ChangeShippingAddress() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(put("/api/orders/999999/address")
+        mockMvc.perform(put("/api/v1/orders/999999/address")
                 .header("Authorization", "Bearer " + userToken)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"address\":\"123 Đường Mới, Quận 1, TP.HCM\"}"));
@@ -568,7 +568,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN32_ReturnRequest() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/orders/returns/my").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(get("/api/v1/orders/returns/my").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN32", "Gửi yêu cầu đổi trả", "Khách hàng", "Nguyễn Quốc Đạt",
@@ -582,7 +582,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN33_StoreResponseNotification() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/users/notifications").header("Authorization", "Bearer " + userToken));
+        mockMvc.perform(get("/api/v1/users/notifications").header("Authorization", "Bearer " + userToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN33", "Phản hồi từ cửa hàng", "Khách hàng", "Nguyễn Quốc Đạt",
@@ -596,7 +596,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN34_SubmitReview() throws Exception {
         if (userToken == null) userToken = loginAndGetToken("user@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/reviews/product/" + sampleProductId));
+        mockMvc.perform(get("/api/v1/reviews/product/" + sampleProductId));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN34", "Đánh giá sản phẩm", "Khách hàng", "Nguyễn Quốc Đạt",
@@ -609,7 +609,7 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN35 - Xem đánh giá sản phẩm")
     void testCN35_ViewProductReviews() throws Exception {
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/reviews/product/" + sampleProductId)).andExpect(status().is2xxSuccessful());
+        mockMvc.perform(get("/api/v1/reviews/product/" + sampleProductId)).andExpect(status().is2xxSuccessful());
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN35", "Xem đánh giá sản phẩm", "Khách hàng", "Nguyễn Quốc Đạt",
@@ -622,7 +622,7 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN36 - Chatbot hỗ trợ khách hàng")
     void testCN36_ChatbotAssistant() throws Exception {
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/health")).andExpect(status().is2xxSuccessful());
+        mockMvc.perform(get("/api/v1/health")).andExpect(status().is2xxSuccessful());
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN36", "Chatbot hỗ trợ khách hàng", "Khách hàng", "Nguyễn Quốc Đạt",
@@ -640,7 +640,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN37_ManagerDashboard() throws Exception {
         long start = System.currentTimeMillis();
         managerToken = loginAndGetToken("manager@gmail.com", "password");
-        mockMvc.perform(get("/api/users/profile").header("Authorization", "Bearer " + managerToken));
+        mockMvc.perform(get("/api/v1/users/profile").header("Authorization", "Bearer " + managerToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN37", "Dashboard tổng quan Manager", "Quản lý (Manager)", "Nguyễn Quốc Đạt",
@@ -654,7 +654,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN38_ManagerProductCatalog() throws Exception {
         if (managerToken == null) managerToken = loginAndGetToken("manager@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/products?page=0&size=10").header("Authorization", "Bearer " + managerToken));
+        mockMvc.perform(get("/api/v1/products?page=0&size=10").header("Authorization", "Bearer " + managerToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN38", "Quản lý sản phẩm (kênh Manager)", "Quản lý (Manager)", "Nguyễn Quốc Đạt",
@@ -668,7 +668,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN39_ApproveOrHideProduct() throws Exception {
         if (managerToken == null) managerToken = loginAndGetToken("manager@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/products/count/status/ACTIVE").header("Authorization", "Bearer " + managerToken));
+        mockMvc.perform(get("/api/v1/products/count/status/ACTIVE").header("Authorization", "Bearer " + managerToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN39", "Duyệt / ẩn sản phẩm", "Quản lý (Manager)", "Nguyễn Quốc Đạt",
@@ -682,7 +682,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN40_ManagerOrderManagement() throws Exception {
         if (managerToken == null) managerToken = loginAndGetToken("manager@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/orders/all").header("Authorization", "Bearer " + managerToken));
+        mockMvc.perform(get("/api/v1/orders/all").header("Authorization", "Bearer " + managerToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN40", "Quản lý đơn hàng", "Quản lý (Manager)", "Nguyễn Quốc Đạt",
@@ -696,7 +696,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN41_UpdateOrderStatus() throws Exception {
         if (managerToken == null) managerToken = loginAndGetToken("manager@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(put("/api/orders/999999/status")
+        mockMvc.perform(put("/api/v1/orders/999999/status")
                 .header("Authorization", "Bearer " + managerToken)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"status\":\"CONFIRMED\"}"));
@@ -713,7 +713,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN42_MarkDelivered() throws Exception {
         if (managerToken == null) managerToken = loginAndGetToken("manager@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(post("/api/orders/999999/deliver").header("Authorization", "Bearer " + managerToken));
+        mockMvc.perform(post("/api/v1/orders/999999/deliver").header("Authorization", "Bearer " + managerToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN42", "Đánh dấu đã giao hàng", "Quản lý (Manager)", "Trần Anh Huy",
@@ -727,7 +727,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN43_AssignShipper() throws Exception {
         if (managerToken == null) managerToken = loginAndGetToken("manager@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(post("/api/orders/999999/assign-shipper")
+        mockMvc.perform(post("/api/v1/orders/999999/assign-shipper")
                 .header("Authorization", "Bearer " + managerToken)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"shipperId\":1}"));
@@ -744,7 +744,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN44_ProcessReturnRequest() throws Exception {
         if (managerToken == null) managerToken = loginAndGetToken("manager@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/orders/returns").header("Authorization", "Bearer " + managerToken));
+        mockMvc.perform(get("/api/v1/orders/returns").header("Authorization", "Bearer " + managerToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN44", "Xử lý yêu cầu đổi trả", "Quản lý (Manager)", "Trần Anh Huy",
@@ -758,7 +758,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN45_StockMovementManagement() throws Exception {
         if (managerToken == null) managerToken = loginAndGetToken("manager@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/products/stock-movements").header("Authorization", "Bearer " + managerToken));
+        mockMvc.perform(get("/api/v1/products/stock-movements").header("Authorization", "Bearer " + managerToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN45", "Quản lý giao dịch kho", "Quản lý (Manager)", "Trần Anh Huy",
@@ -772,7 +772,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN46_ShipperManagement() throws Exception {
         if (managerToken == null) managerToken = loginAndGetToken("manager@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/shippers").header("Authorization", "Bearer " + managerToken));
+        mockMvc.perform(get("/api/v1/shippers").header("Authorization", "Bearer " + managerToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN46", "Quản lý Shipper", "Quản lý (Manager)", "Trần Anh Huy",
@@ -786,7 +786,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN47_ReviewModeration() throws Exception {
         if (managerToken == null) managerToken = loginAndGetToken("manager@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/reviews").header("Authorization", "Bearer " + managerToken));
+        mockMvc.perform(get("/api/v1/reviews").header("Authorization", "Bearer " + managerToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN47", "Kiểm duyệt & phản hồi đánh giá", "Quản lý (Manager)", "Trần Anh Huy",
@@ -800,7 +800,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN48_ManagerRevenue() throws Exception {
         if (managerToken == null) managerToken = loginAndGetToken("manager@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/orders/all").header("Authorization", "Bearer " + managerToken));
+        mockMvc.perform(get("/api/v1/orders/all").header("Authorization", "Bearer " + managerToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN48", "Ví & Doanh thu", "Quản lý (Manager)", "Trần Anh Huy",
@@ -814,7 +814,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN49_ManagerNotifications() throws Exception {
         if (managerToken == null) managerToken = loginAndGetToken("manager@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/users/notifications").header("Authorization", "Bearer " + managerToken));
+        mockMvc.perform(get("/api/v1/users/notifications").header("Authorization", "Bearer " + managerToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN49", "Nhận thông báo quản trị", "Quản lý (Manager)", "Trần Anh Huy",
@@ -832,7 +832,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN50_AdminDashboard() throws Exception {
         long start = System.currentTimeMillis();
         adminToken = loginAndGetToken("admin@gmail.com", "password");
-        mockMvc.perform(get("/api/users/profile").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/users/profile").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN50", "Dashboard quản trị", "Quản trị viên (Admin)", "Trần Anh Huy",
@@ -846,8 +846,8 @@ public class PerformanceSlaBenchmarkTest {
     void testCN51_BusinessOverviewKpi() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/users/total").header("Authorization", "Bearer " + adminToken));
-        mockMvc.perform(get("/api/products/count/status/ACTIVE").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/users/total").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/products/count/status/ACTIVE").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN51", "Tổng quan kinh doanh", "Quản trị viên (Admin)", "Nguyễn Quốc Đạt",
@@ -861,7 +861,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN52_ExportOverviewReport() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/admin/audit-logs/export").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/admin/audit-logs/export").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN52", "Xuất báo cáo tổng quan", "Quản trị viên (Admin)", "Nguyễn Quốc Đạt",
@@ -875,7 +875,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN53_UserManagement() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/users").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/users").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN53", "Quản lý người dùng", "Quản trị viên (Admin)", "Nguyễn Quốc Đạt",
@@ -889,7 +889,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN54_AddUser() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(post("/api/admin/users")
+        mockMvc.perform(post("/api/v1/admin/users")
                 .header("Authorization", "Bearer " + adminToken)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"email\":\"existing_check@gmail.com\"}"));
@@ -906,7 +906,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN55_EditUser() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/users/total").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/users/total").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN55", "Sửa người dùng", "Quản trị viên (Admin)", "Nguyễn Quốc Đạt",
@@ -920,7 +920,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN56_LockUnlockUser() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(put("/api/admin/users/999999/status")
+        mockMvc.perform(put("/api/v1/admin/users/999999/status")
                 .header("Authorization", "Bearer " + adminToken)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"status\":\"ACTIVE\"}"));
@@ -937,7 +937,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN57_DeleteUser() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(delete("/api/admin/users/999999").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(delete("/api/v1/admin/users/999999").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN57", "Xóa người dùng", "Quản trị viên (Admin)", "Nguyễn Quốc Đạt",
@@ -951,7 +951,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN58_AdminProfile() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(put("/api/users/profile")
+        mockMvc.perform(put("/api/v1/users/profile")
                 .header("Authorization", "Bearer " + adminToken)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"fullName\":\"Quản Trị Viên\"}"));
@@ -968,7 +968,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN59_AdminCoupons() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/coupons").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/coupons").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN59", "Quản lý mã giảm giá", "Quản trị viên (Admin)", "Nguyễn Quốc Đạt",
@@ -982,7 +982,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN60_CreateCouponConfig() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(post("/api/coupons")
+        mockMvc.perform(post("/api/v1/coupons")
                 .header("Authorization", "Bearer " + adminToken)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"code\":\"DUMMY_BENCHMARK\"}"));
@@ -999,7 +999,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN61_AdminPromotions() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/admin/promotions").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/admin/promotions").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN61", "Quản lý chương trình khuyến mãi", "Quản trị viên (Admin)", "Trần Anh Huy",
@@ -1013,7 +1013,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN62_CreatePromotion() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(post("/api/admin/promotions")
+        mockMvc.perform(post("/api/v1/admin/promotions")
                 .header("Authorization", "Bearer " + adminToken)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"name\":\"Flash Sale Benchmark\"}"));
@@ -1030,7 +1030,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN63_EditPromotion() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(put("/api/admin/promotions/999999")
+        mockMvc.perform(put("/api/v1/admin/promotions/999999")
                 .header("Authorization", "Bearer " + adminToken)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("{\"name\":\"Update Sale Benchmark\"}"));
@@ -1047,7 +1047,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN64_ViewPromotionDetail() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/admin/promotions").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/admin/promotions").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN64", "Xem chi tiết khuyến mãi", "Quản trị viên (Admin)", "Trần Anh Huy",
@@ -1061,7 +1061,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN65_PromotionReport() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/admin/promotions/999999/report").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/admin/promotions/999999/report").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN65", "Báo cáo hiệu quả khuyến mãi", "Quản trị viên (Admin)", "Trần Anh Huy",
@@ -1075,7 +1075,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN66_DeletePromotion() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(delete("/api/admin/promotions/999999").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(delete("/api/v1/admin/promotions/999999").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN66", "Xóa chương trình khuyến mãi", "Quản trị viên (Admin)", "Trần Anh Huy",
@@ -1089,7 +1089,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN67_RevenueReport() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/orders/all").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/orders/all").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN67", "Báo cáo doanh thu", "Quản trị viên (Admin)", "Trần Anh Huy",
@@ -1103,7 +1103,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN68_ExportRevenueReport() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/admin/audit-logs/export").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/admin/audit-logs/export").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN68", "Xuất báo cáo doanh thu", "Quản trị viên (Admin)", "Trần Anh Huy",
@@ -1117,7 +1117,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN69_AuditLog() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/admin/audit-logs").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/admin/audit-logs").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN69", "Nhật ký kiểm toán (Audit Log)", "Quản trị viên (Admin)", "Trần Anh Huy",
@@ -1131,7 +1131,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN70_ExportAuditLog() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/admin/audit-logs/export").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/admin/audit-logs/export").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN70", "Xuất nhật ký kiểm toán", "Quản trị viên (Admin)", "Trần Anh Huy",
@@ -1145,7 +1145,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN71_AdminProductCatalog() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/products?page=0&size=10").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/products?page=0&size=10").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN71", "Quản lý sản phẩm (kênh Admin)", "Quản trị viên (Admin)", "Nguyễn Quốc Đạt",
@@ -1159,7 +1159,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN72_AdminOrderManagement() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/orders/all").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/orders/all").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN72", "Quản lý đơn hàng (kênh Admin)", "Quản trị viên (Admin)", "Nguyễn Quốc Đạt",
@@ -1192,7 +1192,7 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN74 - Quản lý danh mục phân cấp")
     void testCN74_HierarchicalCategories() throws Exception {
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/categories")).andExpect(status().is2xxSuccessful());
+        mockMvc.perform(get("/api/v1/categories")).andExpect(status().is2xxSuccessful());
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN74", "Quản lý danh mục phân cấp", "Hệ thống & dùng chung", "Nguyễn Quốc Đạt",
@@ -1212,7 +1212,7 @@ public class PerformanceSlaBenchmarkTest {
         );
 
         long start = System.currentTimeMillis();
-        mockMvc.perform(multipart("/api/upload").file(file));
+        mockMvc.perform(multipart("/api/v1/upload").file(file));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN75", "Tải ảnh lên Cloudinary", "Hệ thống & dùng chung", "Trần Anh Huy",
@@ -1254,7 +1254,7 @@ public class PerformanceSlaBenchmarkTest {
     @DisplayName("CN78 - Thông báo thời gian thực")
     void testCN78_RealtimeNotifications() throws Exception {
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/health"));
+        mockMvc.perform(get("/api/v1/health"));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN78", "Thông báo thời gian thực", "Hệ thống & dùng chung", "Nguyễn Quốc Đạt",
@@ -1268,7 +1268,7 @@ public class PerformanceSlaBenchmarkTest {
     void testCN79_AutoAuditLog() throws Exception {
         if (adminToken == null) adminToken = loginAndGetToken("admin@gmail.com", "password");
         long start = System.currentTimeMillis();
-        mockMvc.perform(get("/api/admin/audit-logs").header("Authorization", "Bearer " + adminToken));
+        mockMvc.perform(get("/api/v1/admin/audit-logs").header("Authorization", "Bearer " + adminToken));
         long duration = System.currentTimeMillis() - start;
 
         recordBenchmark("CN79", "Ghi nhật ký kiểm toán tự động", "Hệ thống & dùng chung", "Nguyễn Quốc Đạt",
