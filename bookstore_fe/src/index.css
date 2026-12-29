@@ -125,6 +125,7 @@ button {
 .btn-primary:hover {
   transform: translateY(-1px);
   background: var(--primary-hover);
+  color: #ffffff;
 }
 .btn-primary:active {
   transform: translateY(0);
