@@ -103,6 +103,7 @@ export const useAdminCoupons = ({ coupons = [], loadData, showToast }) => {
             });
             showToast?.("Tạo mã giảm giá thành công!", "success");
             setShowForm(false);
+            setCurrentPage(1);
             setFormData({
                 code: "",
                 discountPercentage: "",
