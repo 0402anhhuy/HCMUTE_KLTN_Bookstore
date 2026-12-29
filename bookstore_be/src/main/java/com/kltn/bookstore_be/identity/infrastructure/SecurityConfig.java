@@ -72,7 +72,6 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/coupons/**").permitAll()
                         .requestMatchers("/api/v1/reviews/product/**").permitAll()
                         .requestMatchers("/uploads/**").permitAll()
-                        .requestMatchers("/api/v1/upload").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/ws/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/payment/vnpay-callback").permitAll()

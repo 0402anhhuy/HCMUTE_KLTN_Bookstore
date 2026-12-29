@@ -31,7 +31,7 @@ public class CloudinaryService {
         params.put("folder", folderName);
         params.put("use_filename", true);
         params.put("unique_filename", false);
-        params.put("resource_type", "auto");
+        params.put("resource_type", "image");
         if (customFilename != null && !customFilename.isBlank()) {
             params.put("public_id", customFilename);
         }

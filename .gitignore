@@ -12,4 +12,12 @@ bugs.md
 docs/benchmark_sla_data*.csv
 docs/BENCHMARK_SLA_REPORT.md
 bookstore_be/docs/
+<<<<<<< HEAD
 .vscode/
+=======
+
+# Local environment secrets (never commit)
+.env
+.env.*
+!.env.example
+>>>>>>> 950b6b4421ff99c7bc430984403c2ea565341ee5
