@@ -1,5 +1,7 @@
 package com.kltn.bookstore_be.notification.application;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.kltn.bookstore_be.identity.domain.User;
 import com.kltn.bookstore_be.identity.domain.UserRepository;
 import com.kltn.bookstore_be.notification.domain.Notification;
@@ -89,6 +91,31 @@ class NotificationServiceTest {
             assertEquals("Đơn hàng mới", saved.getTitle());
             assertEquals(Notification.NotificationType.ORDER, saved.getType());
             assertFalse(saved.isRead());
+        }
+
+        @Test
+        @DisplayName("Payload WebSocket giữ JSON hợp lệ khi nội dung có xuống dòng, dấu ngoặc kép và backslash")
+        void buildNotificationPayloadJson_escapesControlCharsAndBackslashes() throws Exception {
+            Notification notif = Notification.builder()
+                    .id(99L)
+                    .user(sampleUser)
+                    .title("Đánh giá \"mới\" \\ thử")
+                    .message("Dòng 1\nDòng 2\r\nCó\ttab và \"ngoặc\" \\ gạch")
+                    .type(Notification.NotificationType.SYSTEM)
+                    .referenceType("reviews")
+                    .referenceId(55L)
+                    .read(false)
+                    .createdAt(LocalDateTime.of(2026, 12, 30, 10, 0, 0))
+                    .build();
+
+            String json = notificationService.buildNotificationPayloadJson(notif, sampleUser);
+            JsonNode parsed = new ObjectMapper().readTree(json);
+
+            assertEquals(99L, parsed.get("id").asLong());
+            assertEquals("Đánh giá \"mới\" \\ thử", parsed.get("title").asText());
+            assertEquals("Dòng 1\nDòng 2\r\nCó\ttab và \"ngoặc\" \\ gạch", parsed.get("message").asText());
+            assertEquals("reviews", parsed.get("referenceType").asText());
+            assertEquals(55L, parsed.get("referenceId").asLong());
         }
     }
 

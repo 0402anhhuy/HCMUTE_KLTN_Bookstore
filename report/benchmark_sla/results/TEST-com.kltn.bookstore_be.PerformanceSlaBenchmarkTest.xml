@@ -1,0 +1,711 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="24.11" tests="79" errors="0" skipped="0" failures="0" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="D:\AnhHuy\Code\Project\BookStore\bookstore_be\target\test-classes;D:\AnhHuy\Code\Project\BookStore\bookstore_be\target\classes;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\4.1.0\spring-boot-starter-data-jpa-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter\4.1.0\spring-boot-starter-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-logging\4.1.0\spring-boot-starter-logging-4.1.0.jar;C:\Users\anhhu\.m2\repository\ch\qos\logback\logback-classic\1.5.34\logback-classic-1.5.34.jar;C:\Users\anhhu\.m2\repository\ch\qos\logback\logback-core\1.5.34\logback-core-1.5.34.jar;C:\Users\anhhu\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.25.4\log4j-to-slf4j-2.25.4.jar;C:\Users\anhhu\.m2\repository\org\apache\logging\log4j\log4j-api\2.25.4\log4j-api-2.25.4.jar;C:\Users\anhhu\.m2\repository\org\slf4j\jul-to-slf4j\2.0.18\jul-to-slf4j-2.0.18.jar;C:\Users\anhhu\.m2\repository\jakarta\annotation\jakarta.annotation-api\3.0.0\jakarta.annotation-api-3.0.0.jar;C:\Users\anhhu\.m2\repository\org\yaml\snakeyaml\2.6\snakeyaml-2.6.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\4.1.0\spring-boot-starter-jdbc-4.1.0.jar;C:\Users\anhhu\.m2\repository\com\zaxxer\HikariCP\7.0.2\HikariCP-7.0.2.jar;C:\Users\anhhu\.m2\repository\org\slf4j\slf4j-api\2.0.18\slf4j-api-2.0.18.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-data-jpa\4.1.0\spring-boot-data-jpa-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-data-commons\4.1.0\spring-boot-data-commons-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-persistence\4.1.0\spring-boot-persistence-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\data\spring-data-commons\4.1.0\spring-data-commons-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-hibernate\4.1.0\spring-boot-hibernate-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-jpa\4.1.0\spring-boot-jpa-4.1.0.jar;C:\Users\anhhu\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.2.0\jakarta.persistence-api-3.2.0.jar;C:\Users\anhhu\.m2\repository\org\hibernate\orm\hibernate-core\7.4.1.Final\hibernate-core-7.4.1.Final.jar;C:\Users\anhhu\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\anhhu\.m2\repository\org\hibernate\models\hibernate-models\1.1.1\hibernate-models-1.1.1.jar;C:\Users\anhhu\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.9\jaxb-runtime-4.0.9.jar;C:\Users\anhhu\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.9\jaxb-core-4.0.9.jar;C:\Users\anhhu\.m2\repository\org\glassfish\jaxb\txw2\4.0.9\txw2-4.0.9.jar;C:\Users\anhhu\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\anhhu\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-orm\7.0.8\spring-orm-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\data\spring-data-jpa\4.1.0\spring-data-jpa-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-tx\7.0.8\spring-tx-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\antlr\antlr4-runtime\4.13.2\antlr4-runtime-4.13.2.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-aspects\7.0.8\spring-aspects-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\aspectj\aspectjweaver\1.9.25.1\aspectjweaver-1.9.25.1.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-jdbc\4.1.0\spring-boot-jdbc-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-sql\4.1.0\spring-boot-sql-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-transaction\4.1.0\spring-boot-transaction-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-jdbc\7.0.8\spring-jdbc-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-data-redis\4.1.0\spring-boot-starter-data-redis-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-data-redis\4.1.0\spring-boot-data-redis-4.1.0.jar;C:\Users\anhhu\.m2\repository\io\lettuce\lettuce-core\7.5.2.RELEASE\lettuce-core-7.5.2.RELEASE.jar;C:\Users\anhhu\.m2\repository\redis\clients\authentication\redis-authx-core\0.1.1-beta2\redis-authx-core-0.1.1-beta2.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-common\4.2.15.Final\netty-common-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-handler\4.2.15.Final\netty-handler-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-resolver\4.2.15.Final\netty-resolver-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-buffer\4.2.15.Final\netty-buffer-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-transport-native-unix-common\4.2.15.Final\netty-transport-native-unix-common-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-codec-base\4.2.15.Final\netty-codec-base-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-transport\4.2.15.Final\netty-transport-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\projectreactor\reactor-core\3.8.6\reactor-core-3.8.6.jar;C:\Users\anhhu\.m2\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-resolver-dns\4.2.15.Final\netty-resolver-dns-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-codec-dns\4.2.15.Final\netty-codec-dns-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\org\springframework\data\spring-data-redis\4.1.0\spring-data-redis-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\data\spring-data-keyvalue\4.1.0\spring-data-keyvalue-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-oxm\7.0.8\spring-oxm-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-netty\4.1.0\spring-boot-netty-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-messaging\7.0.8\spring-messaging-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-beans\7.0.8\spring-beans-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-core\7.0.8\spring-core-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-security\4.1.0\spring-boot-starter-security-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-security\4.1.0\spring-boot-security-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\security\spring-security-config\7.1.0\spring-security-config-7.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\security\spring-security-core\7.1.0\spring-security-core-7.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\security\spring-security-crypto\7.1.0\spring-security-crypto-7.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\security\spring-security-web\7.1.0\spring-security-web-7.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-expression\7.0.8\spring-expression-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-aop\7.0.8\spring-aop-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-webmvc\4.1.0\spring-boot-starter-webmvc-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-jackson\4.1.0\spring-boot-starter-jackson-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-jackson\4.1.0\spring-boot-jackson-4.1.0.jar;C:\Users\anhhu\.m2\repository\tools\jackson\core\jackson-databind\3.1.4\jackson-databind-3.1.4.jar;C:\Users\anhhu\.m2\repository\tools\jackson\core\jackson-core\3.1.4\jackson-core-3.1.4.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\4.1.0\spring-boot-starter-tomcat-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat-runtime\4.1.0\spring-boot-starter-tomcat-runtime-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\11.0.22\tomcat-embed-core-11.0.22.jar;C:\Users\anhhu\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\11.0.22\tomcat-embed-websocket-11.0.22.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-tomcat\4.1.0\spring-boot-tomcat-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-http-converter\4.1.0\spring-boot-http-converter-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-web\7.0.8\spring-web-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-webmvc\4.1.0\spring-boot-webmvc-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-servlet\4.1.0\spring-boot-servlet-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-webmvc\7.0.8\spring-webmvc-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-websocket\4.1.0\spring-boot-starter-websocket-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-websocket\4.1.0\spring-boot-websocket-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-websocket\7.0.8\spring-websocket-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-devtools\4.1.0\spring-boot-devtools-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot\4.1.0\spring-boot-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-context\7.0.8\spring-context-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\4.1.0\spring-boot-autoconfigure-4.1.0.jar;C:\Users\anhhu\.m2\repository\com\mysql\mysql-connector-j\9.7.0\mysql-connector-j-9.7.0.jar;C:\Users\anhhu\.m2\repository\org\projectlombok\lombok\1.18.46\lombok-1.18.46.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-validation\4.1.0\spring-boot-starter-validation-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-validation\4.1.0\spring-boot-validation-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\11.0.22\tomcat-embed-el-11.0.22.jar;C:\Users\anhhu\.m2\repository\org\hibernate\validator\hibernate-validator\9.1.0.Final\hibernate-validator-9.1.0.Final.jar;C:\Users\anhhu\.m2\repository\jakarta\validation\jakarta.validation-api\3.1.1\jakarta.validation-api-3.1.1.jar;C:\Users\anhhu\.m2\repository\org\jboss\logging\jboss-logging\3.6.3.Final\jboss-logging-3.6.3.Final.jar;C:\Users\anhhu\.m2\repository\com\fasterxml\classmate\1.7.3\classmate-1.7.3.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-mail\4.1.0\spring-boot-starter-mail-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-mail\4.1.0\spring-boot-mail-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-context-support\7.0.8\spring-context-support-7.0.8.jar;C:\Users\anhhu\.m2\repository\jakarta\mail\jakarta.mail-api\2.1.5\jakarta.mail-api-2.1.5.jar;C:\Users\anhhu\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar;C:\Users\anhhu\.m2\repository\org\eclipse\angus\angus-mail\2.0.5\angus-mail-2.0.5.jar;C:\Users\anhhu\.m2\repository\org\eclipse\angus\angus-activation\2.0.3\angus-activation-2.0.3.jar;C:\Users\anhhu\.m2\repository\io\jsonwebtoken\jjwt-api\0.12.5\jjwt-api-0.12.5.jar;C:\Users\anhhu\.m2\repository\io\jsonwebtoken\jjwt-impl\0.12.5\jjwt-impl-0.12.5.jar;C:\Users\anhhu\.m2\repository\io\jsonwebtoken\jjwt-jackson\0.12.5\jjwt-jackson-0.12.5.jar;C:\Users\anhhu\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.21.4\jackson-databind-2.21.4.jar;C:\Users\anhhu\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar;C:\Users\anhhu\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.21.4\jackson-core-2.21.4.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa-test\4.1.0\spring-boot-starter-data-jpa-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-test\4.1.0\spring-boot-starter-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-test\4.1.0\spring-boot-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\4.1.0\spring-boot-test-autoconfigure-4.1.0.jar;C:\Users\anhhu\.m2\repository\com\jayway\jsonpath\json-path\2.10.0\json-path-2.10.0.jar;C:\Users\anhhu\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.5\jakarta.xml.bind-api-4.0.5.jar;C:\Users\anhhu\.m2\repository\net\minidev\json-smart\2.6.0\json-smart-2.6.0.jar;C:\Users\anhhu\.m2\repository\net\minidev\accessors-smart\2.6.0\accessors-smart-2.6.0.jar;C:\Users\anhhu\.m2\repository\org\ow2\asm\asm\9.7.1\asm-9.7.1.jar;C:\Users\anhhu\.m2\repository\org\assertj\assertj-core\3.27.7\assertj-core-3.27.7.jar;C:\Users\anhhu\.m2\repository\net\bytebuddy\byte-buddy\1.18.10\byte-buddy-1.18.10.jar;C:\Users\anhhu\.m2\repository\org\awaitility\awaitility\4.3.0\awaitility-4.3.0.jar;C:\Users\anhhu\.m2\repository\org\hamcrest\hamcrest\3.0\hamcrest-3.0.jar;C:\Users\anhhu\.m2\repository\org\junit\jupiter\junit-jupiter\6.0.3\junit-jupiter-6.0.3.jar;C:\Users\anhhu\.m2\repository\org\junit\jupiter\junit-jupiter-api\6.0.3\junit-jupiter-api-6.0.3.jar;C:\Users\anhhu\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\anhhu\.m2\repository\org\junit\platform\junit-platform-commons\6.0.3\junit-platform-commons-6.0.3.jar;C:\Users\anhhu\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\anhhu\.m2\repository\org\junit\jupiter\junit-jupiter-params\6.0.3\junit-jupiter-params-6.0.3.jar;C:\Users\anhhu\.m2\repository\org\junit\jupiter\junit-jupiter-engine\6.0.3\junit-jupiter-engine-6.0.3.jar;C:\Users\anhhu\.m2\repository\org\junit\platform\junit-platform-engine\6.0.3\junit-platform-engine-6.0.3.jar;C:\Users\anhhu\.m2\repository\org\mockito\mockito-core\5.23.0\mockito-core-5.23.0.jar;C:\Users\anhhu\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.10\byte-buddy-agent-1.18.10.jar;C:\Users\anhhu\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\anhhu\.m2\repository\org\mockito\mockito-junit-jupiter\5.23.0\mockito-junit-jupiter-5.23.0.jar;C:\Users\anhhu\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\anhhu\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-test\7.0.8\spring-test-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\xmlunit\xmlunit-core\2.11.0\xmlunit-core-2.11.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc-test\4.1.0\spring-boot-starter-jdbc-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-jdbc-test\4.1.0\spring-boot-jdbc-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-data-jpa-test\4.1.0\spring-boot-data-jpa-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-jpa-test\4.1.0\spring-boot-jpa-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-security-test\4.1.0\spring-boot-starter-security-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-security-test\4.1.0\spring-boot-security-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\security\spring-security-test\7.1.0\spring-security-test-7.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-webmvc-test\4.1.0\spring-boot-starter-webmvc-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-jackson-test\4.1.0\spring-boot-starter-jackson-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-webmvc-test\4.1.0\spring-boot-webmvc-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-web-server\4.1.0\spring-boot-web-server-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-resttestclient\4.1.0\spring-boot-resttestclient-4.1.0.jar;C:\Users\anhhu\.m2\repository\com\cloudinary\cloudinary-http44\1.38.0\cloudinary-http44-1.38.0.jar;C:\Users\anhhu\.m2\repository\com\cloudinary\cloudinary-core\1.38.0\cloudinary-core-1.38.0.jar;C:\Users\anhhu\.m2\repository\org\apache\commons\commons-lang3\3.20.0\commons-lang3-3.20.0.jar;C:\Users\anhhu\.m2\repository\org\apache\httpcomponents\httpclient\4.4\httpclient-4.4.jar;C:\Users\anhhu\.m2\repository\org\apache\httpcomponents\httpcore\4.4.16\httpcore-4.4.16.jar;C:\Users\anhhu\.m2\repository\commons-logging\commons-logging\1.3.6\commons-logging-1.3.6.jar;C:\Users\anhhu\.m2\repository\commons-codec\commons-codec\1.21.0\commons-codec-1.21.0.jar;C:\Users\anhhu\.m2\repository\org\apache\httpcomponents\httpmime\4.4\httpmime-4.4.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-actuator\4.1.0\spring-boot-starter-actuator-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-micrometer-metrics\4.1.0\spring-boot-starter-micrometer-metrics-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-micrometer-metrics\4.1.0\spring-boot-micrometer-metrics-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-micrometer-observation\4.1.0\spring-boot-micrometer-observation-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-actuator-autoconfigure\4.1.0\spring-boot-actuator-autoconfigure-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-actuator\4.1.0\spring-boot-actuator-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-health\4.1.0\spring-boot-health-4.1.0.jar;C:\Users\anhhu\.m2\repository\io\micrometer\micrometer-observation\1.17.0\micrometer-observation-1.17.0.jar;C:\Users\anhhu\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\anhhu\.m2\repository\io\micrometer\micrometer-commons\1.17.0\micrometer-commons-1.17.0.jar;C:\Users\anhhu\.m2\repository\io\micrometer\micrometer-jakarta9\1.17.0\micrometer-jakarta9-1.17.0.jar;C:\Users\anhhu\.m2\repository\io\micrometer\micrometer-core\1.17.0\micrometer-core-1.17.0.jar;C:\Users\anhhu\.m2\repository\org\hdrhistogram\HdrHistogram\2.2.2\HdrHistogram-2.2.2.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Asia/Saigon"/>
+    <property name="org.jboss.logging.provider" value="slf4j"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.boot.library.path" value="D:\Install\JDK\jdk_21\bin"/>
+    <property name="sun.java.command" value="C:\Users\anhhu\AppData\Local\Temp\surefire9624312483537832100\surefirebooter-20261229231235055_3.jar C:\Users\anhhu\AppData\Local\Temp\surefire9624312483537832100 2026-12-29T23-12-34_640-jvmRun1 surefire-20261229231235055_1tmp surefire_0-20261229231235055_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="D:\AnhHuy\Code\Project\BookStore\bookstore_be\target\test-classes;D:\AnhHuy\Code\Project\BookStore\bookstore_be\target\classes;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\4.1.0\spring-boot-starter-data-jpa-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter\4.1.0\spring-boot-starter-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-logging\4.1.0\spring-boot-starter-logging-4.1.0.jar;C:\Users\anhhu\.m2\repository\ch\qos\logback\logback-classic\1.5.34\logback-classic-1.5.34.jar;C:\Users\anhhu\.m2\repository\ch\qos\logback\logback-core\1.5.34\logback-core-1.5.34.jar;C:\Users\anhhu\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.25.4\log4j-to-slf4j-2.25.4.jar;C:\Users\anhhu\.m2\repository\org\apache\logging\log4j\log4j-api\2.25.4\log4j-api-2.25.4.jar;C:\Users\anhhu\.m2\repository\org\slf4j\jul-to-slf4j\2.0.18\jul-to-slf4j-2.0.18.jar;C:\Users\anhhu\.m2\repository\jakarta\annotation\jakarta.annotation-api\3.0.0\jakarta.annotation-api-3.0.0.jar;C:\Users\anhhu\.m2\repository\org\yaml\snakeyaml\2.6\snakeyaml-2.6.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\4.1.0\spring-boot-starter-jdbc-4.1.0.jar;C:\Users\anhhu\.m2\repository\com\zaxxer\HikariCP\7.0.2\HikariCP-7.0.2.jar;C:\Users\anhhu\.m2\repository\org\slf4j\slf4j-api\2.0.18\slf4j-api-2.0.18.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-data-jpa\4.1.0\spring-boot-data-jpa-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-data-commons\4.1.0\spring-boot-data-commons-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-persistence\4.1.0\spring-boot-persistence-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\data\spring-data-commons\4.1.0\spring-data-commons-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-hibernate\4.1.0\spring-boot-hibernate-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-jpa\4.1.0\spring-boot-jpa-4.1.0.jar;C:\Users\anhhu\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.2.0\jakarta.persistence-api-3.2.0.jar;C:\Users\anhhu\.m2\repository\org\hibernate\orm\hibernate-core\7.4.1.Final\hibernate-core-7.4.1.Final.jar;C:\Users\anhhu\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\anhhu\.m2\repository\org\hibernate\models\hibernate-models\1.1.1\hibernate-models-1.1.1.jar;C:\Users\anhhu\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.9\jaxb-runtime-4.0.9.jar;C:\Users\anhhu\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.9\jaxb-core-4.0.9.jar;C:\Users\anhhu\.m2\repository\org\glassfish\jaxb\txw2\4.0.9\txw2-4.0.9.jar;C:\Users\anhhu\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\anhhu\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-orm\7.0.8\spring-orm-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\data\spring-data-jpa\4.1.0\spring-data-jpa-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-tx\7.0.8\spring-tx-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\antlr\antlr4-runtime\4.13.2\antlr4-runtime-4.13.2.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-aspects\7.0.8\spring-aspects-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\aspectj\aspectjweaver\1.9.25.1\aspectjweaver-1.9.25.1.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-jdbc\4.1.0\spring-boot-jdbc-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-sql\4.1.0\spring-boot-sql-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-transaction\4.1.0\spring-boot-transaction-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-jdbc\7.0.8\spring-jdbc-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-data-redis\4.1.0\spring-boot-starter-data-redis-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-data-redis\4.1.0\spring-boot-data-redis-4.1.0.jar;C:\Users\anhhu\.m2\repository\io\lettuce\lettuce-core\7.5.2.RELEASE\lettuce-core-7.5.2.RELEASE.jar;C:\Users\anhhu\.m2\repository\redis\clients\authentication\redis-authx-core\0.1.1-beta2\redis-authx-core-0.1.1-beta2.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-common\4.2.15.Final\netty-common-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-handler\4.2.15.Final\netty-handler-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-resolver\4.2.15.Final\netty-resolver-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-buffer\4.2.15.Final\netty-buffer-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-transport-native-unix-common\4.2.15.Final\netty-transport-native-unix-common-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-codec-base\4.2.15.Final\netty-codec-base-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-transport\4.2.15.Final\netty-transport-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\projectreactor\reactor-core\3.8.6\reactor-core-3.8.6.jar;C:\Users\anhhu\.m2\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-resolver-dns\4.2.15.Final\netty-resolver-dns-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\io\netty\netty-codec-dns\4.2.15.Final\netty-codec-dns-4.2.15.Final.jar;C:\Users\anhhu\.m2\repository\org\springframework\data\spring-data-redis\4.1.0\spring-data-redis-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\data\spring-data-keyvalue\4.1.0\spring-data-keyvalue-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-oxm\7.0.8\spring-oxm-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-netty\4.1.0\spring-boot-netty-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-messaging\7.0.8\spring-messaging-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-beans\7.0.8\spring-beans-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-core\7.0.8\spring-core-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-security\4.1.0\spring-boot-starter-security-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-security\4.1.0\spring-boot-security-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\security\spring-security-config\7.1.0\spring-security-config-7.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\security\spring-security-core\7.1.0\spring-security-core-7.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\security\spring-security-crypto\7.1.0\spring-security-crypto-7.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\security\spring-security-web\7.1.0\spring-security-web-7.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-expression\7.0.8\spring-expression-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-aop\7.0.8\spring-aop-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-webmvc\4.1.0\spring-boot-starter-webmvc-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-jackson\4.1.0\spring-boot-starter-jackson-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-jackson\4.1.0\spring-boot-jackson-4.1.0.jar;C:\Users\anhhu\.m2\repository\tools\jackson\core\jackson-databind\3.1.4\jackson-databind-3.1.4.jar;C:\Users\anhhu\.m2\repository\tools\jackson\core\jackson-core\3.1.4\jackson-core-3.1.4.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\4.1.0\spring-boot-starter-tomcat-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat-runtime\4.1.0\spring-boot-starter-tomcat-runtime-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\11.0.22\tomcat-embed-core-11.0.22.jar;C:\Users\anhhu\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\11.0.22\tomcat-embed-websocket-11.0.22.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-tomcat\4.1.0\spring-boot-tomcat-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-http-converter\4.1.0\spring-boot-http-converter-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-web\7.0.8\spring-web-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-webmvc\4.1.0\spring-boot-webmvc-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-servlet\4.1.0\spring-boot-servlet-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-webmvc\7.0.8\spring-webmvc-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-websocket\4.1.0\spring-boot-starter-websocket-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-websocket\4.1.0\spring-boot-websocket-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-websocket\7.0.8\spring-websocket-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-devtools\4.1.0\spring-boot-devtools-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot\4.1.0\spring-boot-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-context\7.0.8\spring-context-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\4.1.0\spring-boot-autoconfigure-4.1.0.jar;C:\Users\anhhu\.m2\repository\com\mysql\mysql-connector-j\9.7.0\mysql-connector-j-9.7.0.jar;C:\Users\anhhu\.m2\repository\org\projectlombok\lombok\1.18.46\lombok-1.18.46.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-validation\4.1.0\spring-boot-starter-validation-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-validation\4.1.0\spring-boot-validation-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\11.0.22\tomcat-embed-el-11.0.22.jar;C:\Users\anhhu\.m2\repository\org\hibernate\validator\hibernate-validator\9.1.0.Final\hibernate-validator-9.1.0.Final.jar;C:\Users\anhhu\.m2\repository\jakarta\validation\jakarta.validation-api\3.1.1\jakarta.validation-api-3.1.1.jar;C:\Users\anhhu\.m2\repository\org\jboss\logging\jboss-logging\3.6.3.Final\jboss-logging-3.6.3.Final.jar;C:\Users\anhhu\.m2\repository\com\fasterxml\classmate\1.7.3\classmate-1.7.3.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-mail\4.1.0\spring-boot-starter-mail-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-mail\4.1.0\spring-boot-mail-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-context-support\7.0.8\spring-context-support-7.0.8.jar;C:\Users\anhhu\.m2\repository\jakarta\mail\jakarta.mail-api\2.1.5\jakarta.mail-api-2.1.5.jar;C:\Users\anhhu\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar;C:\Users\anhhu\.m2\repository\org\eclipse\angus\angus-mail\2.0.5\angus-mail-2.0.5.jar;C:\Users\anhhu\.m2\repository\org\eclipse\angus\angus-activation\2.0.3\angus-activation-2.0.3.jar;C:\Users\anhhu\.m2\repository\io\jsonwebtoken\jjwt-api\0.12.5\jjwt-api-0.12.5.jar;C:\Users\anhhu\.m2\repository\io\jsonwebtoken\jjwt-impl\0.12.5\jjwt-impl-0.12.5.jar;C:\Users\anhhu\.m2\repository\io\jsonwebtoken\jjwt-jackson\0.12.5\jjwt-jackson-0.12.5.jar;C:\Users\anhhu\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.21.4\jackson-databind-2.21.4.jar;C:\Users\anhhu\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar;C:\Users\anhhu\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.21.4\jackson-core-2.21.4.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa-test\4.1.0\spring-boot-starter-data-jpa-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-test\4.1.0\spring-boot-starter-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-test\4.1.0\spring-boot-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\4.1.0\spring-boot-test-autoconfigure-4.1.0.jar;C:\Users\anhhu\.m2\repository\com\jayway\jsonpath\json-path\2.10.0\json-path-2.10.0.jar;C:\Users\anhhu\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.5\jakarta.xml.bind-api-4.0.5.jar;C:\Users\anhhu\.m2\repository\net\minidev\json-smart\2.6.0\json-smart-2.6.0.jar;C:\Users\anhhu\.m2\repository\net\minidev\accessors-smart\2.6.0\accessors-smart-2.6.0.jar;C:\Users\anhhu\.m2\repository\org\ow2\asm\asm\9.7.1\asm-9.7.1.jar;C:\Users\anhhu\.m2\repository\org\assertj\assertj-core\3.27.7\assertj-core-3.27.7.jar;C:\Users\anhhu\.m2\repository\net\bytebuddy\byte-buddy\1.18.10\byte-buddy-1.18.10.jar;C:\Users\anhhu\.m2\repository\org\awaitility\awaitility\4.3.0\awaitility-4.3.0.jar;C:\Users\anhhu\.m2\repository\org\hamcrest\hamcrest\3.0\hamcrest-3.0.jar;C:\Users\anhhu\.m2\repository\org\junit\jupiter\junit-jupiter\6.0.3\junit-jupiter-6.0.3.jar;C:\Users\anhhu\.m2\repository\org\junit\jupiter\junit-jupiter-api\6.0.3\junit-jupiter-api-6.0.3.jar;C:\Users\anhhu\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\anhhu\.m2\repository\org\junit\platform\junit-platform-commons\6.0.3\junit-platform-commons-6.0.3.jar;C:\Users\anhhu\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\anhhu\.m2\repository\org\junit\jupiter\junit-jupiter-params\6.0.3\junit-jupiter-params-6.0.3.jar;C:\Users\anhhu\.m2\repository\org\junit\jupiter\junit-jupiter-engine\6.0.3\junit-jupiter-engine-6.0.3.jar;C:\Users\anhhu\.m2\repository\org\junit\platform\junit-platform-engine\6.0.3\junit-platform-engine-6.0.3.jar;C:\Users\anhhu\.m2\repository\org\mockito\mockito-core\5.23.0\mockito-core-5.23.0.jar;C:\Users\anhhu\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.10\byte-buddy-agent-1.18.10.jar;C:\Users\anhhu\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\anhhu\.m2\repository\org\mockito\mockito-junit-jupiter\5.23.0\mockito-junit-jupiter-5.23.0.jar;C:\Users\anhhu\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\anhhu\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\anhhu\.m2\repository\org\springframework\spring-test\7.0.8\spring-test-7.0.8.jar;C:\Users\anhhu\.m2\repository\org\xmlunit\xmlunit-core\2.11.0\xmlunit-core-2.11.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc-test\4.1.0\spring-boot-starter-jdbc-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-jdbc-test\4.1.0\spring-boot-jdbc-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-data-jpa-test\4.1.0\spring-boot-data-jpa-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-jpa-test\4.1.0\spring-boot-jpa-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-security-test\4.1.0\spring-boot-starter-security-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-security-test\4.1.0\spring-boot-security-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\security\spring-security-test\7.1.0\spring-security-test-7.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-webmvc-test\4.1.0\spring-boot-starter-webmvc-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-jackson-test\4.1.0\spring-boot-starter-jackson-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-webmvc-test\4.1.0\spring-boot-webmvc-test-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-web-server\4.1.0\spring-boot-web-server-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-resttestclient\4.1.0\spring-boot-resttestclient-4.1.0.jar;C:\Users\anhhu\.m2\repository\com\cloudinary\cloudinary-http44\1.38.0\cloudinary-http44-1.38.0.jar;C:\Users\anhhu\.m2\repository\com\cloudinary\cloudinary-core\1.38.0\cloudinary-core-1.38.0.jar;C:\Users\anhhu\.m2\repository\org\apache\commons\commons-lang3\3.20.0\commons-lang3-3.20.0.jar;C:\Users\anhhu\.m2\repository\org\apache\httpcomponents\httpclient\4.4\httpclient-4.4.jar;C:\Users\anhhu\.m2\repository\org\apache\httpcomponents\httpcore\4.4.16\httpcore-4.4.16.jar;C:\Users\anhhu\.m2\repository\commons-logging\commons-logging\1.3.6\commons-logging-1.3.6.jar;C:\Users\anhhu\.m2\repository\commons-codec\commons-codec\1.21.0\commons-codec-1.21.0.jar;C:\Users\anhhu\.m2\repository\org\apache\httpcomponents\httpmime\4.4\httpmime-4.4.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-actuator\4.1.0\spring-boot-starter-actuator-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-starter-micrometer-metrics\4.1.0\spring-boot-starter-micrometer-metrics-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-micrometer-metrics\4.1.0\spring-boot-micrometer-metrics-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-micrometer-observation\4.1.0\spring-boot-micrometer-observation-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-actuator-autoconfigure\4.1.0\spring-boot-actuator-autoconfigure-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-actuator\4.1.0\spring-boot-actuator-4.1.0.jar;C:\Users\anhhu\.m2\repository\org\springframework\boot\spring-boot-health\4.1.0\spring-boot-health-4.1.0.jar;C:\Users\anhhu\.m2\repository\io\micrometer\micrometer-observation\1.17.0\micrometer-observation-1.17.0.jar;C:\Users\anhhu\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\anhhu\.m2\repository\io\micrometer\micrometer-commons\1.17.0\micrometer-commons-1.17.0.jar;C:\Users\anhhu\.m2\repository\io\micrometer\micrometer-jakarta9\1.17.0\micrometer-jakarta9-1.17.0.jar;C:\Users\anhhu\.m2\repository\io\micrometer\micrometer-core\1.17.0\micrometer-core-1.17.0.jar;C:\Users\anhhu\.m2\repository\org\hdrhistogram\HdrHistogram\2.2.2\HdrHistogram-2.2.2.jar;"/>
+    <property name="test" value="PerformanceSlaBenchmarkTest"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\anhhu"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="D:\Install\JDK\jdk_21"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="D:\AnhHuy\Code\Project\BookStore\bookstore_be"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="FILE_LOG_CHARSET" value="UTF-8"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="surefire.real.class.path" value="C:\Users\anhhu\AppData\Local\Temp\surefire9624312483537832100\surefirebooter-20261229231235055_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.9+7-LTS-338"/>
+    <property name="user.name" value="anhhu"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\anhhu\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\anhhu\AppData\Local\Temp\"/>
+    <property name="com.zaxxer.hikari.pool_number" value="1"/>
+    <property name="java.version" value="21.0.9"/>
+    <property name="user.dir" value="D:\AnhHuy\Code\Project\BookStore\bookstore_be"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="13028"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="CONSOLE_LOG_CHARSET" value="UTF-8"/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="D:\Install\JDK\jdk_21\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Users\anhhu\.codegpt\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;D:\Install\Git\cmd;D:\Install\nodejs\;C:\ProgramData\chocolatey\bin;C:\Program Files (x86)\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\180\Tools\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\Program Files\Docker\Docker\resources\bin;C:\Program Files\dotnet\;C:\Program Files\GitHub CLI\;C:\Users\anhhu\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\anhhu\AppData\Local\Programs\Python\Python312\;C:\Program Files\MySQL\MySQL Shell 8.0\bin\;C:\Users\anhhu\AppData\Local\Microsoft\WindowsApps;D:\Install\Microsoft VS Code\bin;C:\Users\anhhu\.dotnet\tools;D:\Install\JetBrains\IntelliJ IDEA 2026.1\bin;C:\Users\anhhu\AppData\Roaming\npm;D:\Install\JetBrains\WebStorm 2026.1\bin;D:\Install\msys64\ucrt64\bin;C:\Users\anhhu\AppData\Local\Programs\Antigravity IDE\bin;D:\Install\Antigravity\bin;D:\Install\Microsoft VS Code\bin\copilot-shim;C:\Users\anhhu\AppData\Local\VibeFlow\bin;C:\Users\anhhu\AppData\Local\Microsoft\WinGet\Packages\Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Program Files\GitHub CLI;C:\Users\anhhu\AppData\Local\Microsoft\WinGet\Packages\jqlang.jq_Microsoft.Winget.Source_8wekyb3d8bbwe;;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="21.0.9+7-LTS-338"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="testCN01_Register" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="1.595">
+    <system-out><![CDATA[23:12:39.747 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.kltn.bookstore_be.PerformanceSlaBenchmarkTest]: PerformanceSlaBenchmarkTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:12:40.135 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.kltn.bookstore_be.BookstoreBeApplication for test class com.kltn.bookstore_be.PerformanceSlaBenchmarkTest
+23:12:40.493 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.kltn.bookstore_be.PerformanceSlaBenchmarkTest]: PerformanceSlaBenchmarkTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:12:40.498 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.kltn.bookstore_be.BookstoreBeApplication for test class com.kltn.bookstore_be.PerformanceSlaBenchmarkTest
+23:12:41.209 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.0)
+
+2026-12-29T23:12:41.915+07:00  INFO 13028 --- [           main] c.k.b.PerformanceSlaBenchmarkTest        : Starting PerformanceSlaBenchmarkTest using Java 21.0.9 with PID 13028 (started by anhhu in D:\AnhHuy\Code\Project\BookStore\bookstore_be)
+2026-12-29T23:12:41.919+07:00  INFO 13028 --- [           main] c.k.b.PerformanceSlaBenchmarkTest        : The following 1 profile is active: "test"
+2026-12-29T23:12:45.128+07:00  INFO 13028 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-29T23:12:45.132+07:00  INFO 13028 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T23:12:45.820+07:00  INFO 13028 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 658 ms. Found 19 JPA repository interfaces.
+2026-12-29T23:12:46.038+07:00  INFO 13028 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-29T23:12:46.041+07:00  INFO 13028 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-29T23:12:46.095+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.audit.domain.AuditLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.096+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.catalog.domain.CategoryRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.097+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.catalog.domain.FavoriteProductRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.097+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.catalog.domain.ProductRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.099+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.catalog.domain.PublisherRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.099+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.catalog.domain.StockMovementRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.100+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.identity.domain.OtpTokenRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.100+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.identity.domain.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.101+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.notification.domain.NotificationRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.101+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.CartItemRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.101+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.CartRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.101+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.CouponRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.102+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.OrderItemRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.102+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.OrderRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.102+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.PromotionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.102+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.ReturnRequestRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.103+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.ShipperRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.103+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.payment.domain.PaymentRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.103+07:00  INFO 13028 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.review.domain.ProductReviewRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T23:12:46.103+07:00  INFO 13028 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 40 ms. Found 0 Redis repository interfaces.
+2026-12-29T23:12:48.000+07:00  INFO 13028 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T23:12:48.155+07:00  INFO 13028 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.1.Final
+2026-12-29T23:12:48.875+07:00  INFO 13028 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T23:12:48.919+07:00  INFO 13028 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-29T23:12:49.218+07:00  INFO 13028 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7b9b6a56
+2026-12-29T23:12:49.220+07:00  INFO 13028 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-29T23:12:49.318+07:00  WARN 13028 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-29T23:12:49.341+07:00  INFO 13028 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/bookstore_test?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: bookstore_test/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T23:12:51.170+07:00  INFO 13028 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T23:12:51.331+07:00  INFO 13028 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T23:12:51.467+07:00  INFO 13028 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-29T23:12:54.413+07:00  INFO 13028 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-29T23:12:54.662+07:00  WARN 13028 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-29T23:12:57.017+07:00  INFO 13028 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-29T23:12:57.170+07:00  INFO 13028 --- [           main] c.k.b.PerformanceSlaBenchmarkTest        : Started PerformanceSlaBenchmarkTest in 15.986 seconds (process running for 21.624)
+Executing schema migration: updating payment_method and discount_type columns to VARCHAR(50)...
+Schema migration executed successfully!
+=== PRINTING ALL ORDERS IN DB ===
+=================================
+===> Running DataSeeder checks...
+===> Seeding/Checking Users...
+===> Seeding/Checking Catalog...
+===> Seeding/Checking Publishers...
+===> Linking 25 product(s) to publishers...
+===> Seeding Coupons...
+===> DataSeeder checks completed successfully!
+FIX DATABASE: Altered promotions.status to VARCHAR(50) perfectly.
+2026-12-29T23:12:59.144+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:12:59.144+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:12:59.147+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN1 ] [Khách hàng] Đăng ký tài khoản                =>  726 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+    <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\anhhu\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.10\byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+  </testcase>
+  <testcase name="testCN02_VerifyOtp" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.049">
+    <system-out><![CDATA[2026-12-29T23:12:59.935+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:12:59.935+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:12:59.940+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN2 ] [Khách hàng] Xác thực OTP đăng ký             =>   30 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN03_LoginJwt" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.595">
+    <system-out><![CDATA[2026-12-29T23:12:59.986+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:12:59.986+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:12:59.990+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN3 ] [Khách hàng] Đăng nhập (JWT)                  =>  577 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN04_ForgotPassword" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.076">
+    <system-out><![CDATA[2026-12-29T23:13:00.591+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:00.592+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:00.598+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 6 ms
+[BENCHMARK] [CN4 ] [Khách hàng] Quên mật khẩu                    =>   51 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN05_ResetPassword" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.044">
+    <system-out><![CDATA[2026-12-29T23:13:00.665+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:00.667+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:00.673+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 6 ms
+[BENCHMARK] [CN5 ] [Khách hàng] Đặt lại mật khẩu                 =>   23 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN06_UserProfile" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.131">
+    <system-out><![CDATA[2026-12-29T23:13:00.718+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:00.719+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:00.722+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN6 ] [Khách hàng] Xem hồ sơ cá nhân                =>  114 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN07_UpdateProfile" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.039">
+    <system-out><![CDATA[2026-12-29T23:13:00.847+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:00.847+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:00.848+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN7 ] [Khách hàng] Cập nhật hồ sơ                   =>   30 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN08_ChangePassword" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.029">
+    <system-out><![CDATA[2026-12-29T23:13:00.890+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:00.890+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:00.893+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN8 ] [Khách hàng] Đổi mật khẩu                     =>   18 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN09_UpdateDeliveryAddress" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.02">
+    <system-out><![CDATA[2026-12-29T23:13:00.919+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:00.920+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:00.922+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN9 ] [Khách hàng] Sửa địa chỉ giao hàng            =>   12 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN10_GetNotifications" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.026">
+    <system-out><![CDATA[2026-12-29T23:13:00.942+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:00.942+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:00.944+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN10] [Khách hàng] Danh sách thông báo              =>   20 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN11_MarkNotificationRead" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.025">
+    <system-out><![CDATA[2026-12-29T23:13:00.969+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:00.969+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:00.972+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN11] [Khách hàng] Đánh dấu đã đọc thông báo        =>   19 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN12_StorefrontHome" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.088">
+    <system-out><![CDATA[2026-12-29T23:13:00.996+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:00.997+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:00.998+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-29T23:13:01.057+07:00  WARN 13028 --- [           main] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+[BENCHMARK] [CN12] [Khách hàng] Trang chủ cửa hàng               =>   81 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN13_ProductSearchFilter" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.016">
+    <system-out><![CDATA[2026-12-29T23:13:01.087+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.087+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.090+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN13] [Khách hàng] Tìm kiếm & lọc sản phẩm          =>   10 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN14_ProductDetail" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.041">
+    <system-out><![CDATA[2026-12-29T23:13:01.109+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.109+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.112+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN14] [Khách hàng] Xem chi tiết sách                =>   31 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN15_Publishers" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.051">
+    <system-out><![CDATA[2026-12-29T23:13:01.147+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.148+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.149+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN15] [Khách hàng] Danh sách nhà xuất bản           =>   40 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN16_Wishlist" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.051">
+    <system-out><![CDATA[2026-12-29T23:13:01.205+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.206+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.209+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN16] [Khách hàng] Sách yêu thích (Wishlist)        =>   35 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN17_ProductRecommendations" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.03">
+    <system-out><![CDATA[2026-12-29T23:13:01.261+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.261+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.264+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN17] [Khách hàng] Gợi ý sản phẩm                   =>   19 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN18_Cart" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.042">
+    <system-out><![CDATA[2026-12-29T23:13:01.292+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.294+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.296+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN18] [Khách hàng] Giỏ hàng                         =>   33 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN19_ApplyCouponOrCoins" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.038">
+    <system-out><![CDATA[2026-12-29T23:13:01.336+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.336+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.339+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN19] [Khách hàng] Áp mã giảm giá / dùng xu         =>   30 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN20_ActivePromotions" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.057">
+    <system-out><![CDATA[2026-12-29T23:13:01.379+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.379+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.381+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN20] [Khách hàng] Chương trình khuyến mãi đang chạy =>   47 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN21_MyCoupons" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.03">
+    <system-out><![CDATA[2026-12-29T23:13:01.438+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.438+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.441+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN21] [Khách hàng] Danh sách mã giảm giá của tôi    =>   20 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN22_OrderCheckout" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.059">
+    <system-out><![CDATA[2026-12-29T23:13:01.471+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.471+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.473+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN22] [Khách hàng] Thanh toán / Đặt hàng            =>   48 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN23_ShippingFeeCalculation" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.01">
+    <system-out><![CDATA[2026-12-29T23:13:01.532+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.533+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.536+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN23] [Khách hàng] Tính phí vận chuyển              =>   25 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN24_PaymentCod" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.023">
+    <system-out><![CDATA[2026-12-29T23:13:01.545+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.545+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.546+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN24] [Khách hàng] Thanh toán COD                   =>   15 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN25_PaymentVnpay" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.013">
+    <system-out><![CDATA[2026-12-29T23:13:01.568+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.569+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.570+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN25] [Khách hàng] Thanh toán VNPAY                 =>    6 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN26_PaymentWallet" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.026">
+    <system-out><![CDATA[2026-12-29T23:13:01.585+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.585+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.589+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN26] [Khách hàng] Thanh toán bằng ví               =>   15 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN27_PaymentResultPage" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.02">
+    <system-out><![CDATA[2026-12-29T23:13:01.613+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.613+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.617+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN27] [Khách hàng] Trang kết quả thanh toán         =>    9 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN28_OrderHistory" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.02">
+    <system-out><![CDATA[2026-12-29T23:13:01.634+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.634+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.636+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN28] [Khách hàng] Lịch sử đơn hàng                 =>   12 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN29_OrderDetail" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.024">
+    <system-out><![CDATA[2026-12-29T23:13:01.653+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.654+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.655+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN29] [Khách hàng] Chi tiết đơn hàng                =>   17 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN30_CancelOrder" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.014">
+    <system-out><![CDATA[2026-12-29T23:13:01.679+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.679+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.680+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN30] [Khách hàng] Hủy đơn hàng                     =>    9 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN31_ChangeShippingAddress" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.013">
+    <system-out><![CDATA[2026-12-29T23:13:01.695+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.695+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.696+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN31] [Khách hàng] Sửa địa chỉ nhận hàng            =>    5 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN32_ReturnRequest" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.018">
+    <system-out><![CDATA[2026-12-29T23:13:01.711+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.711+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.712+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN32] [Khách hàng] Gửi yêu cầu đổi trả              =>   10 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN33_StoreResponseNotification" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.016">
+    <system-out><![CDATA[2026-12-29T23:13:01.728+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.728+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.729+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN33] [Khách hàng] Phản hồi từ cửa hàng             =>   10 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN34_SubmitReview" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.018">
+    <system-out><![CDATA[2026-12-29T23:13:01.745+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.745+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.747+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN34] [Khách hàng] Đánh giá sản phẩm                =>   13 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN35_ViewProductReviews" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.014">
+    <system-out><![CDATA[2026-12-29T23:13:01.765+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.765+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.767+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN35] [Khách hàng] Xem đánh giá sản phẩm            =>    6 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN36_ChatbotAssistant" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.018">
+    <system-out><![CDATA[2026-12-29T23:13:01.781+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.781+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.785+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN36] [Khách hàng] Chatbot hỗ trợ khách hàng        =>    7 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN37_ManagerDashboard" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.135">
+    <system-out><![CDATA[2026-12-29T23:13:01.802+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.802+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.806+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN37] [Quản lý (Manager)] Dashboard tổng quan Manager      =>  125 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN38_ManagerProductCatalog" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.018">
+    <system-out><![CDATA[2026-12-29T23:13:01.935+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.936+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.937+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN38] [Quản lý (Manager)] Quản lý sản phẩm (kênh Manager)  =>   12 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN39_ApproveOrHideProduct" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.019">
+    <system-out><![CDATA[2026-12-29T23:13:01.955+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.955+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.957+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN39] [Quản lý (Manager)] Duyệt / ẩn sản phẩm              =>   11 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN40_ManagerOrderManagement" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.023">
+    <system-out><![CDATA[2026-12-29T23:13:01.975+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:01.975+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:01.976+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN40] [Quản lý (Manager)] Quản lý đơn hàng                 =>   17 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN41_UpdateOrderStatus" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.018">
+    <system-out><![CDATA[2026-12-29T23:13:01.999+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.000+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.001+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN41] [Quản lý (Manager)] Cập nhật trạng thái đơn          =>   11 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN42_MarkDelivered" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.04">
+    <system-out><![CDATA[2026-12-29T23:13:02.019+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.019+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.024+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+[BENCHMARK] [CN42] [Quản lý (Manager)] Đánh dấu đã giao hàng            =>   29 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN43_AssignShipper" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.014">
+    <system-out><![CDATA[2026-12-29T23:13:02.062+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.063+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.065+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN43] [Quản lý (Manager)] Phân công Shipper                =>    6 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN44_ProcessReturnRequest" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.023">
+    <system-out><![CDATA[2026-12-29T23:13:02.078+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.078+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.079+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN44] [Quản lý (Manager)] Xử lý yêu cầu đổi trả            =>   16 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN45_StockMovementManagement" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.064">
+    <system-out><![CDATA[2026-12-29T23:13:02.100+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.100+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.102+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN45] [Quản lý (Manager)] Quản lý giao dịch kho            =>   59 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN46_ShipperManagement" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.024">
+    <system-out><![CDATA[2026-12-29T23:13:02.166+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.166+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.167+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN46] [Quản lý (Manager)] Quản lý Shipper                  =>   19 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN47_ReviewModeration" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.019">
+    <system-out><![CDATA[2026-12-29T23:13:02.193+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.193+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.194+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN47] [Quản lý (Manager)] Kiểm duyệt & phản hồi đánh giá   =>   13 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN48_ManagerRevenue" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.02">
+    <system-out><![CDATA[2026-12-29T23:13:02.212+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.212+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.213+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN48] [Quản lý (Manager)] Ví & Doanh thu                   =>   16 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN49_ManagerNotifications" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.016">
+    <system-out><![CDATA[2026-12-29T23:13:02.232+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.232+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.233+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN49] [Quản lý (Manager)] Nhận thông báo quản trị          =>   11 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN50_AdminDashboard" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.138">
+    <system-out><![CDATA[2026-12-29T23:13:02.249+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.249+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.251+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN50] [Quản trị viên (Admin)] Dashboard quản trị               =>  133 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN51_BusinessOverviewKpi" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.039">
+    <system-out><![CDATA[2026-12-29T23:13:02.392+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.392+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.394+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN51] [Quản trị viên (Admin)] Tổng quan kinh doanh             =>   31 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN52_ExportOverviewReport" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.022">
+    <system-out><![CDATA[2026-12-29T23:13:02.431+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.431+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.432+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN52] [Quản trị viên (Admin)] Xuất báo cáo tổng quan           =>   17 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN53_UserManagement" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.028">
+    <system-out><![CDATA[2026-12-29T23:13:02.453+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.453+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.456+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN53] [Quản trị viên (Admin)] Quản lý người dùng               =>   22 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN54_AddUser" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.025">
+    <system-out><![CDATA[2026-12-29T23:13:02.484+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.484+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.485+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN54] [Quản trị viên (Admin)] Thêm người dùng                  =>   16 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN55_EditUser" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.023">
+    <system-out><![CDATA[2026-12-29T23:13:02.509+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.509+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.511+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN55] [Quản trị viên (Admin)] Sửa người dùng                   =>   16 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN56_LockUnlockUser" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.016">
+    <system-out><![CDATA[2026-12-29T23:13:02.533+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.533+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.534+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN56] [Quản trị viên (Admin)] Khóa / mở khóa tài khoản         =>   10 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN57_DeleteUser" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.023">
+    <system-out><![CDATA[2026-12-29T23:13:02.550+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.550+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.551+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN57] [Quản trị viên (Admin)] Xóa người dùng                   =>   18 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN58_AdminProfile" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.023">
+    <system-out><![CDATA[2026-12-29T23:13:02.576+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.576+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.577+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN58] [Quản trị viên (Admin)] Hồ sơ & mật khẩu Admin           =>   16 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN59_AdminCoupons" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.02">
+    <system-out><![CDATA[2026-12-29T23:13:02.598+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.598+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.599+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN59] [Quản trị viên (Admin)] Quản lý mã giảm giá              =>   15 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN60_CreateCouponConfig" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.02">
+    <system-out><![CDATA[2026-12-29T23:13:02.619+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.619+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.620+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN60] [Quản trị viên (Admin)] Thiết lập mã giảm giá            =>   14 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN61_AdminPromotions" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.016">
+    <system-out><![CDATA[2026-12-29T23:13:02.642+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.642+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.644+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN61] [Quản trị viên (Admin)] Quản lý chương trình khuyến mãi  =>    9 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN62_CreatePromotion" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.016">
+    <system-out><![CDATA[2026-12-29T23:13:02.658+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.658+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.659+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN62] [Quản trị viên (Admin)] Tạo chương trình khuyến mãi      =>   11 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN63_EditPromotion" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.016">
+    <system-out><![CDATA[2026-12-29T23:13:02.679+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.679+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.681+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN63] [Quản trị viên (Admin)] Sửa chương trình khuyến mãi      =>    9 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN64_ViewPromotionDetail" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.017">
+    <system-out><![CDATA[2026-12-29T23:13:02.694+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.694+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.695+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN64] [Quản trị viên (Admin)] Xem chi tiết khuyến mãi          =>   12 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN65_PromotionReport" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.016">
+    <system-out><![CDATA[2026-12-29T23:13:02.712+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.712+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.714+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN65] [Quản trị viên (Admin)] Báo cáo hiệu quả khuyến mãi      =>   12 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN66_DeletePromotion" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.014">
+    <system-out><![CDATA[2026-12-29T23:13:02.730+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.730+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.731+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN66] [Quản trị viên (Admin)] Xóa chương trình khuyến mãi      =>    8 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN67_RevenueReport" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.02">
+    <system-out><![CDATA[2026-12-29T23:13:02.744+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.744+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.746+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN67] [Quản trị viên (Admin)] Báo cáo doanh thu                =>   14 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN68_ExportRevenueReport" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.021">
+    <system-out><![CDATA[2026-12-29T23:13:02.765+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.765+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.767+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN68] [Quản trị viên (Admin)] Xuất báo cáo doanh thu           =>   13 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN69_AuditLog" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.04">
+    <system-out><![CDATA[2026-12-29T23:13:02.789+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.790+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.792+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN69] [Quản trị viên (Admin)] Nhật ký kiểm toán (Audit Log)    =>   32 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN70_ExportAuditLog" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.017">
+    <system-out><![CDATA[2026-12-29T23:13:02.828+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.828+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.830+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN70] [Quản trị viên (Admin)] Xuất nhật ký kiểm toán           =>   12 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN71_AdminProductCatalog" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.021">
+    <system-out><![CDATA[2026-12-29T23:13:02.848+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.848+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.850+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN71] [Quản trị viên (Admin)] Quản lý sản phẩm (kênh Admin)    =>   15 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN72_AdminOrderManagement" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.023">
+    <system-out><![CDATA[2026-12-29T23:13:02.870+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.871+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.874+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN72] [Quản trị viên (Admin)] Quản lý đơn hàng (kênh Admin)    =>   14 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN73_JwtSecurity" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.009">
+    <system-out><![CDATA[2026-12-29T23:13:02.896+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.896+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.898+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN73] [Hệ thống & dùng chung] Bảo mật JWT & Phân quyền         =>    8 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN74_HierarchicalCategories" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.019">
+    <system-out><![CDATA[2026-12-29T23:13:02.903+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.903+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.907+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN74] [Hệ thống & dùng chung] Quản lý danh mục phân cấp        =>   12 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN75_UploadFile" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.019">
+    <system-out><![CDATA[2026-12-29T23:13:02.925+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.925+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.927+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN75] [Hệ thống & dùng chung] Tải ảnh lên Cloudinary           =>    9 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN76_SendOtpEmail" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.007">
+    <system-out><![CDATA[2026-12-29T23:13:02.946+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.946+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.949+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN76] [Hệ thống & dùng chung] Gửi email OTP                    =>   12 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN77_GenerateAndVerifyOtp" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.011">
+    <system-out><![CDATA[2026-12-29T23:13:02.956+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.957+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.960+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN77] [Hệ thống & dùng chung] Sinh và xác thực mã OTP          =>    5 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN78_RealtimeNotifications" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.013">
+    <system-out><![CDATA[2026-12-29T23:13:02.965+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.966+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.967+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN78] [Hệ thống & dùng chung] Thông báo thời gian thực         =>    4 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+  <testcase name="testCN79_AutoAuditLog" classname="com.kltn.bookstore_be.PerformanceSlaBenchmarkTest" time="0.083">
+    <system-out><![CDATA[2026-12-29T23:13:02.980+07:00  INFO 13028 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T23:13:02.981+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T23:13:02.982+07:00  INFO 13028 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN79] [Hệ thống & dùng chung] Ghi nhật ký kiểm toán tự động    =>   72 ms (SLA <= 3000ms: PASS)
+]]></system-out>
+  </testcase>
+</testsuite>

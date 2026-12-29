@@ -4,7 +4,7 @@
 skills-lock.json
 CONTEXT.md
 AGENTS.md
-scripts/
+scripts_cloudinary/
 memory.md
 bugs.md
 temp_addy/
@@ -20,8 +20,17 @@ bookstore_be/docs/
 *.doc
 *.docx
 chuong_3_4_goc.md
+# SLA benchmark reports and datasets (keep in local docs only, do not push to GitHub)
+docs/benchmark_sla_data*.csv
+docs/BENCHMARK_SLA_REPORT.md
+bookstore_be/docs/
+.vscode/
 
 # Local environment secrets (never commit)
 .env
 .env.*
 !.env.example
+
+report/coverage_test/results/surefire-reports/
+report/jacoco/results/site
+UC/

@@ -162,7 +162,7 @@ public class ReviewService {
     }
 
     public List<ProductReview> getAllReviews() {
-        return reviewRepository.findAll();
+        return reviewRepository.findAllByOrderByReviewedAtDescIdDesc();
     }
 
     @Transactional

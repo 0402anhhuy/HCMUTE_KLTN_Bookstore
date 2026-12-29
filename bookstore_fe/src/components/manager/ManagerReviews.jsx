@@ -18,6 +18,7 @@ import {
 import api from '../../services/api';
 import { useApp } from '../../context/AppContext';
 import EmptyState from '../common/EmptyState/EmptyState';
+import { formatReviewDate } from '../user/products/ProductDetail/productReviews';
 
 const ManagerReviews = ({ reviews = [], loadData }) => {
   const { showToast } = useApp();
@@ -371,7 +372,7 @@ const ManagerReviews = ({ reviews = [], loadData }) => {
                           {review.user?.fullName || 'Khách vãng lai'}
                         </div>
                         <div style={{ fontSize: '0.75rem', color: 'var(--mgr-text-muted)', marginTop: '2px' }}>
-                          {review.createdAt ? new Date(review.createdAt).toLocaleDateString('vi-VN') : 'Gần đây'}
+                          {formatReviewDate(review.reviewedAt || review.createdAt) || 'Gần đây'}
                         </div>
                       </div>
                     </div>
@@ -582,7 +583,7 @@ const ManagerReviews = ({ reviews = [], loadData }) => {
                   <div>
                     <span className="manager-card-title">{review.user?.fullName || 'Khách hàng'}</span>
                     <div style={{ fontSize: '0.72rem', color: 'var(--mgr-text-muted)' }}>
-                      {review.createdAt ? new Date(review.createdAt).toLocaleDateString('vi-VN') : 'Gần đây'}
+                      {formatReviewDate(review.reviewedAt || review.createdAt) || 'Gần đây'}
                     </div>
                   </div>
                 </div>

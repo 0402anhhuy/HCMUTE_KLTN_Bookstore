@@ -57,6 +57,7 @@ const ManagerDashboard = () => {
   const [loading, setLoading] = useState(false);
   const hasLoadedOnceRef = useRef(false);
   const productsRequestIdRef = useRef(0);
+  const reviewsRequestIdRef = useRef(0);
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [orders, setOrders] = useState([]);
@@ -76,6 +77,18 @@ const ManagerDashboard = () => {
     }
   }, []);
 
+  const loadReviews = useCallback(async () => {
+    const requestId = ++reviewsRequestIdRef.current;
+    try {
+      const reviewRes = await api.get('/reviews');
+      if (requestId === reviewsRequestIdRef.current) {
+        setReviews(reviewRes.data || []);
+      }
+    } catch (error) {
+      console.error('Error loading manager reviews', error);
+    }
+  }, []);
+
   const loadData = useCallback(async () => {
     if (!hasLoadedOnceRef.current) {
       setLoading(true);
@@ -85,14 +98,14 @@ const ManagerDashboard = () => {
         ,
         catRes,
         orderRes,
-        reviewRes,
+        ,
         movementRes,
         shipperRes
       ] = await Promise.all([
         loadProducts(),
         api.get('/categories').catch(() => ({ data: [] })),
         api.get('/orders/all').catch(() => ({ data: [] })),
-        api.get('/reviews').catch(() => ({ data: [] })),
+        loadReviews(),
         api.get('/products/stock-movements').catch(() => ({ data: [] })),
         api.get('/shippers').catch(() => ({ data: [] }))
       ]);
@@ -101,7 +114,6 @@ const ManagerDashboard = () => {
 
       const sortedOrders = (orderRes.data || []).sort((a, b) => b.id - a.id);
       setOrders(sortedOrders);
-      setReviews(reviewRes.data || []);
 
       const mappedMovements = (movementRes.data || []).map(m => ({
         id: `GD${m.id}`,
@@ -120,7 +132,7 @@ const ManagerDashboard = () => {
       hasLoadedOnceRef.current = true;
       setLoading(false);
     }
-  }, [loadProducts]);
+  }, [loadProducts, loadReviews]);
 
   // Load all data on mount
   useEffect(() => {
@@ -142,11 +154,24 @@ const ManagerDashboard = () => {
 
   useEffect(() => {
     if (!user?.id || (user.role !== 'MANAGER' && user.role !== 'ADMIN')) return;
+    if (!hasLoadedOnceRef.current || activeTab !== 'reviews') return;
+    loadReviews();
+  }, [user?.id, user?.role, activeTab, loadReviews]);
+
+  useEffect(() => {
+    if (!user?.id || (user.role !== 'MANAGER' && user.role !== 'ADMIN')) return;
     let productRefreshTimer;
+    let reviewRefreshTimer;
     const handleProductUpdated = () => {
       if (productRefreshTimer) window.clearTimeout(productRefreshTimer);
       productRefreshTimer = window.setTimeout(() => {
         loadProducts();
+      }, 150);
+    };
+    const handleReviewUpdated = () => {
+      if (reviewRefreshTimer) window.clearTimeout(reviewRefreshTimer);
+      reviewRefreshTimer = window.setTimeout(() => {
+        loadReviews();
       }, 150);
     };
     const handleOrderUpdated = () => {
@@ -155,13 +180,16 @@ const ManagerDashboard = () => {
       }
     };
     window.addEventListener('product-updated', handleProductUpdated);
+    window.addEventListener('review-updated', handleReviewUpdated);
     window.addEventListener('order-updated', handleOrderUpdated);
     return () => {
       if (productRefreshTimer) window.clearTimeout(productRefreshTimer);
+      if (reviewRefreshTimer) window.clearTimeout(reviewRefreshTimer);
       window.removeEventListener('product-updated', handleProductUpdated);
+      window.removeEventListener('review-updated', handleReviewUpdated);
       window.removeEventListener('order-updated', handleOrderUpdated);
     };
-  }, [user?.id, user?.role, activeTab, loadData, loadProducts]);
+  }, [user?.id, user?.role, activeTab, loadData, loadProducts, loadReviews]);
 
   const handleNotificationClick = (n) => {
     if (!n.read) {
@@ -174,7 +202,11 @@ const ManagerDashboard = () => {
     } else if (n.referenceType === 'products' || n.type === 'PRODUCT') {
       setActiveTab('products');
     } else if (n.referenceType === 'reviews' || n.type === 'REVIEW') {
-      setActiveTab('reviews');
+      if (activeTab === 'reviews') {
+        loadReviews();
+      } else {
+        setActiveTab('reviews');
+      }
     } else if (n.referenceType === 'return_requests' || n.type === 'RETURN') {
       setActiveTab('orders');
     } else {
@@ -422,7 +454,7 @@ const ManagerDashboard = () => {
                 <ManagerRevenue user={user} orders={orders} />
               )}
               {activeTab === 'reviews' && (
-                <ManagerReviews reviews={reviews} loadData={loadData} />
+                <ManagerReviews reviews={reviews} loadData={loadReviews} />
               )}
               {activeTab === 'warehouse' && (
                 <ManagerWarehouse stockMovements={stockMovements} products={products} loadData={loadData} setStockMovements={setStockMovements} />
