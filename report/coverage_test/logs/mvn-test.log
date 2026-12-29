@@ -1,0 +1,766 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< com.kltn:bookstore_be >------------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ bookstore_be ---
+[INFO] Deleting D:\AnhHuy\Code\Project\BookStore\bookstore_be\target
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ bookstore_be ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ bookstore_be ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 103 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ bookstore_be ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ bookstore_be ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 35 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] /D:/AnhHuy/Code/Project/BookStore/bookstore_be/src/test/java/com/kltn/bookstore_be/catalog/infrastructure/DataSeederTest.java: D:\AnhHuy\Code\Project\BookStore\bookstore_be\src\test\java\com\kltn\bookstore_be\catalog\infrastructure\DataSeederTest.java uses unchecked or unsafe operations.
+[INFO] /D:/AnhHuy/Code/Project/BookStore/bookstore_be/src/test/java/com/kltn/bookstore_be/catalog/infrastructure/DataSeederTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ bookstore_be ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.kltn.bookstore_be.audit.application.AuditLogServiceTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\anhhu\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.10\byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.469 s -- in com.kltn.bookstore_be.audit.application.AuditLogServiceTest
+[INFO] Running com.kltn.bookstore_be.BookstoreBeApplicationTests
+21:03:50.395 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.kltn.bookstore_be.BookstoreBeApplicationTests]: BookstoreBeApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:03:50.881 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.kltn.bookstore_be.BookstoreBeApplication for test class com.kltn.bookstore_be.BookstoreBeApplicationTests
+21:03:51.131 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.kltn.bookstore_be.BookstoreBeApplicationTests]: BookstoreBeApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:03:51.136 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.kltn.bookstore_be.BookstoreBeApplication for test class com.kltn.bookstore_be.BookstoreBeApplicationTests
+21:03:51.325 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.0)
+
+2026-12-29T21:03:52.186+07:00  INFO 21136 --- [           main] c.k.b.BookstoreBeApplicationTests        : Starting BookstoreBeApplicationTests using Java 21.0.9 with PID 21136 (started by anhhu in D:\AnhHuy\Code\Project\BookStore\bookstore_be)
+2026-12-29T21:03:52.186+07:00  INFO 21136 --- [           main] c.k.b.BookstoreBeApplicationTests        : The following 1 profile is active: "test"
+2026-12-29T21:03:55.242+07:00  INFO 21136 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-29T21:03:55.251+07:00  INFO 21136 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T21:03:55.867+07:00  INFO 21136 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 583 ms. Found 19 JPA repository interfaces.
+2026-12-29T21:03:56.105+07:00  INFO 21136 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-29T21:03:56.108+07:00  INFO 21136 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-29T21:03:56.191+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.audit.domain.AuditLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.192+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.catalog.domain.CategoryRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.193+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.catalog.domain.FavoriteProductRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.193+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.catalog.domain.ProductRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.197+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.catalog.domain.PublisherRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.199+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.catalog.domain.StockMovementRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.201+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.identity.domain.OtpTokenRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.202+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.identity.domain.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.203+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.notification.domain.NotificationRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.204+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.CartItemRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.204+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.CartRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.205+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.CouponRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.206+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.OrderItemRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.207+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.OrderRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.208+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.PromotionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.209+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.ReturnRequestRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.209+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.ordering.domain.ShipperRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.210+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.payment.domain.PaymentRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.210+07:00  INFO 21136 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.kltn.bookstore_be.review.domain.ProductReviewRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-29T21:03:56.210+07:00  INFO 21136 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 67 ms. Found 0 Redis repository interfaces.
+2026-12-29T21:03:58.572+07:00  INFO 21136 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T21:03:58.833+07:00  INFO 21136 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.1.Final
+2026-12-29T21:03:59.642+07:00  INFO 21136 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T21:03:59.718+07:00  INFO 21136 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-29T21:04:00.251+07:00  INFO 21136 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@73f6ffb1
+2026-12-29T21:04:00.258+07:00  INFO 21136 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-29T21:04:00.461+07:00  WARN 21136 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-29T21:04:00.525+07:00  INFO 21136 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/bookstore_test?useSSL=false]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.45
+	Default catalog/schema: bookstore_test/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T21:04:04.357+07:00  INFO 21136 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T21:04:04.730+07:00  INFO 21136 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T21:04:05.151+07:00  INFO 21136 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-29T21:04:11.247+07:00  INFO 21136 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-12-29T21:04:11.663+07:00  WARN 21136 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-29T21:04:15.843+07:00  INFO 21136 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-29T21:04:16.176+07:00  INFO 21136 --- [           main] c.k.b.BookstoreBeApplicationTests        : Started BookstoreBeApplicationTests in 24.879 seconds (process running for 33.958)
+Executing schema migration: updating payment_method and discount_type columns to VARCHAR(50)...
+Schema migration executed successfully!
+=== PRINTING ALL ORDERS IN DB ===
+=================================
+===> Running DataSeeder checks...
+===> Seeding/Checking Users...
+===> Seeding/Checking Catalog...
+===> Seeding/Checking Publishers...
+===> Linking 25 product(s) to publishers...
+===> Seeding Coupons...
+===> DataSeeder checks completed successfully!
+FIX DATABASE: Altered promotions.status to VARCHAR(50) perfectly.
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.49 s -- in com.kltn.bookstore_be.BookstoreBeApplicationTests
+[INFO] Running com.kltn.bookstore_be.catalog.application.ProductServiceTest
+[INFO] Running L?y danh sách Bestseller th?c t?
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.434 s -- in L?y danh sách Bestseller th?c t?
+[INFO] Running Manager - Qu?n lý s?n ph?m
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.223 s -- in Manager - Qu?n lý s?n ph?m
+[INFO] Running Guest - Tìm ki?m và xem s?n ph?m
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.098 s -- in Guest - Tìm ki?m và xem s?n ph?m
+[INFO] Running Manager - Qu?n lý danh m?c
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in Manager - Qu?n lý danh m?c
+[INFO] Running Manager - Qu?n lý t?n kho
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.098 s -- in Manager - Qu?n lý t?n kho
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.918 s -- in com.kltn.bookstore_be.catalog.application.ProductServiceTest
+[INFO] Running com.kltn.bookstore_be.catalog.application.PublisherServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in com.kltn.bookstore_be.catalog.application.PublisherServiceTest
+[INFO] Running com.kltn.bookstore_be.catalog.infrastructure.DataSeederTest
+===> Running DataSeeder checks...
+===> Seeding/Checking Users...
+===> Seeding/Checking Catalog...
+===> Seeding/Checking Publishers...
+===> Seeding Coupons...
+===> DataSeeder checks completed successfully!
+===> Running DataSeeder checks...
+===> Seeding/Checking Users...
+===> Seeding/Checking Catalog...
+===> Seeding/Checking Publishers...
+===> Seeding Coupons...
+===> DataSeeder checks completed successfully!
+===> Running DataSeeder checks...
+===> Seeding/Checking Users...
+===> Seeding/Checking Catalog...
+===> Seeding/Checking Publishers...
+===> Linking 2 product(s) to publishers...
+===> Seeding Coupons...
+===> DataSeeder checks completed successfully!
+===> Seeding/Checking Catalog...
+===> Running DataSeeder checks...
+===> Seeding/Checking Users...
+===> Seeding/Checking Catalog...
+===> Seeding/Checking Publishers...
+===> Seeding/Checking Publishers...
+===> Seeding Coupons...
+===> DataSeeder checks completed successfully!
+===> Running DataSeeder checks...
+===> Seeding/Checking Users...
+===> Seeding/Checking Catalog...
+===> Seeding/Checking Publishers...
+===> Linking 2 product(s) to publishers...
+===> Seeding Coupons...
+===> DataSeeder checks completed successfully!
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.301 s -- in com.kltn.bookstore_be.catalog.infrastructure.DataSeederTest
+[INFO] Running com.kltn.bookstore_be.catalog.presentation.ProductControllerApprovalTest
+2026-12-29T21:04:22.541+07:00  INFO 21136 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.kltn.bookstore_be.catalog.presentation.ProductControllerApprovalTest]: ProductControllerApprovalTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-29T21:04:22.756+07:00  INFO 21136 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.kltn.bookstore_be.BookstoreBeApplication for test class com.kltn.bookstore_be.catalog.presentation.ProductControllerApprovalTest
+2026-12-29T21:04:22.760+07:00  INFO 21136 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.kltn.bookstore_be.catalog.presentation.ProductControllerApprovalTest]: ProductControllerApprovalTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-29T21:04:22.812+07:00  INFO 21136 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.kltn.bookstore_be.BookstoreBeApplication for test class com.kltn.bookstore_be.catalog.presentation.ProductControllerApprovalTest
+2026-12-29T21:04:22.888+07:00  INFO 21136 --- [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.0)
+
+2026-12-29T21:04:23.022+07:00  INFO 21136 --- [           main] c.k.b.c.p.ProductControllerApprovalTest  : Starting ProductControllerApprovalTest using Java 21.0.9 with PID 21136 (started by anhhu in D:\AnhHuy\Code\Project\BookStore\bookstore_be)
+2026-12-29T21:04:23.024+07:00  INFO 21136 --- [           main] c.k.b.c.p.ProductControllerApprovalTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T21:04:26.096+07:00  WARN 21136 --- [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: a553710b-1e50-466b-b7f9-b7f18b6a3169
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-29T21:04:26.298+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:26.299+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:26.304+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+2026-12-29T21:04:26.409+07:00  WARN 21136 --- [           main] r$InitializeUserDetailsManagerConfigurer : Found 2 UserDetailsService beans, with names [inMemoryUserDetailsManager, com.kltn.bookstore_be.identity.infrastructure.CustomUserDetailsService#0]. Global Authentication Manager will not use a UserDetailsService for username/password login. Consider publishing a single UserDetailsService bean.
+2026-12-29T21:04:26.695+07:00  INFO 21136 --- [           main] c.k.b.c.p.ProductControllerApprovalTest  : Started ProductControllerApprovalTest in 3.809 seconds (process running for 44.478)
+Executing schema migration: updating payment_method and discount_type columns to VARCHAR(50)...
+Schema migration executed successfully!
+Added column confirmed_at to orders table.
+Added column preparing_at to orders table.
+Added column shipping_at to orders table.
+Added column delivered_at to orders table.
+Added column cancelled_at to orders table.
+Added column refunded_at to orders table.
+=== PRINTING ALL ORDERS IN DB ===
+=================================
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.222 s -- in com.kltn.bookstore_be.catalog.presentation.ProductControllerApprovalTest
+[INFO] Running com.kltn.bookstore_be.catalog.presentation.PublisherCategoryControllerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.061 s -- in com.kltn.bookstore_be.catalog.presentation.PublisherCategoryControllerTest
+[INFO] Running com.kltn.bookstore_be.common.CloudinaryConfigTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.080 s -- in com.kltn.bookstore_be.common.CloudinaryConfigTest
+[INFO] Running com.kltn.bookstore_be.common.CommonControllersTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.226 s -- in com.kltn.bookstore_be.common.CommonControllersTest
+[INFO] Running com.kltn.bookstore_be.common.GlobalExceptionHandlerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.kltn.bookstore_be.common.GlobalExceptionHandlerTest
+[INFO] Running com.kltn.bookstore_be.common.MailServiceTest
+2026-12-29T21:04:28.406+07:00 ERROR 21136 --- [           main] c.kltn.bookstore_be.common.MailService   : Could not send real email via SMTP: SMTP connection timed out
+2026-12-29T21:04:28.801+07:00  INFO 21136 --- [           main] c.kltn.bookstore_be.common.MailService   : Sent OTP email via Google Apps Script to user@example.com
+2026-12-29T21:04:28.838+07:00 ERROR 21136 --- [           main] c.kltn.bookstore_be.common.MailService   : Could not send email via Google Apps Script: 500 Internal Server Error: [no body]
+2026-12-29T21:04:28.857+07:00  WARN 21136 --- [           main] c.kltn.bookstore_be.common.MailService   : Google Apps Script rejected email request: {"ok":false,"error":"Unauthorized"}
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.713 s -- in com.kltn.bookstore_be.common.MailServiceTest
+[INFO] Running com.kltn.bookstore_be.identity.application.OtpServiceTest
+[INFO] Running Xác th?c OTP
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.404 s -- in Xác th?c OTP
+[INFO] Running T?o và g?i OTP
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in T?o và g?i OTP
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.446 s -- in com.kltn.bookstore_be.identity.application.OtpServiceTest
+[INFO] Running com.kltn.bookstore_be.identity.application.UserServiceTest
+[INFO] Running User - ??i m?t kh?u
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.027 s -- in User - ??i m?t kh?u
+[INFO] Running User - Các ch?c n?ng b? tr?
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in User - Các ch?c n?ng b? tr?
+[INFO] Running User - C?p nh?t h? s? cá nhân
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in User - C?p nh?t h? s? cá nhân
+[INFO] Running Admin - Xóa ng??i dùng & D?n ràng bu?c khóa ngo?i
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in Admin - Xóa ng??i dùng & D?n ràng bu?c khóa ngo?i
+[INFO] Running Guest - Quên/??t l?i m?t kh?u
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.059 s -- in Guest - Quên/??t l?i m?t kh?u
+[INFO] Running Guest - ??ng ký tài kho?n
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in Guest - ??ng ký tài kho?n
+[INFO] Running Guest - Xác th?c OTP ??ng ký
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in Guest - Xác th?c OTP ??ng ký
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.326 s -- in com.kltn.bookstore_be.identity.application.UserServiceTest
+[INFO] Running com.kltn.bookstore_be.identity.infrastructure.JwtTokenProviderTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.683 s -- in com.kltn.bookstore_be.identity.infrastructure.JwtTokenProviderTest
+[INFO] Running com.kltn.bookstore_be.identity.presentation.AdminUserControllerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.kltn.bookstore_be.identity.presentation.AdminUserControllerTest
+[INFO] Running com.kltn.bookstore_be.identity.presentation.AuthControllerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.393 s -- in com.kltn.bookstore_be.identity.presentation.AuthControllerTest
+[INFO] Running com.kltn.bookstore_be.identity.presentation.UserControllerTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in com.kltn.bookstore_be.identity.presentation.UserControllerTest
+[INFO] Running com.kltn.bookstore_be.notification.application.NotificationServiceTest
+[INFO] Running T?o thông báo
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in T?o thông báo
+[INFO] Running G?i thông báo cho Manager/Admin
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in G?i thông báo cho Manager/Admin
+[INFO] Running ?ánh d?u ?ã ??c
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in ?ánh d?u ?ã ??c
+[INFO] Running L?y thông báo c?a user
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in L?y thông báo c?a user
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.109 s -- in com.kltn.bookstore_be.notification.application.NotificationServiceTest
+[INFO] Running com.kltn.bookstore_be.ordering.application.CartServiceTest
+[INFO] Running User - Xóa s?n ph?m kh?i gi?
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.205 s -- in User - Xóa s?n ph?m kh?i gi?
+[INFO] Running User - Thêm s?n ph?m vào gi? hàng
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in User - Thêm s?n ph?m vào gi? hàng
+[INFO] Running User - Xóa toàn b? gi? hàng
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in User - Xóa toàn b? gi? hàng
+[INFO] Running User - Xem gi? hàng
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in User - Xem gi? hàng
+[INFO] Running User - C?p nh?t s? l??ng trong gi?
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in User - C?p nh?t s? l??ng trong gi?
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.348 s -- in com.kltn.bookstore_be.ordering.application.CartServiceTest
+[INFO] Running com.kltn.bookstore_be.ordering.application.CouponServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in com.kltn.bookstore_be.ordering.application.CouponServiceTest
+[INFO] Running com.kltn.bookstore_be.ordering.application.OrderServiceTest
+[INFO] Running User - C?p nh?t ??a ch? giao hàng
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.523 s -- in User - C?p nh?t ??a ch? giao hàng
+[INFO] Running Checkout - Gi?m giá Flash Sale theo s?n ph?m áp d?ng
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.061 s -- in Checkout - Gi?m giá Flash Sale theo s?n ph?m áp d?ng
+[INFO] Running Manager - Giao hàng và phân công shipper
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in Manager - Giao hàng và phân công shipper
+[INFO] Running User - Yêu c?u ??i tr?
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.065 s -- in User - Yêu c?u ??i tr?
+[INFO] Running T?o ??n hàng & URL VNPay - Ki?m tra Múi gi?
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.246 s -- in T?o ??n hàng & URL VNPay - Ki?m tra Múi gi?
+[INFO] Running User - H?y ??n hàng
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.073 s -- in User - H?y ??n hàng
+[INFO] Running Manager - C?p nh?t tr?ng thái ??n hàng
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in Manager - C?p nh?t tr?ng thái ??n hàng
+[INFO] Running Manager - X? lý yêu c?u ??i tr?
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in Manager - X? lý yêu c?u ??i tr?
+[INFO] Running User/Manager - Truy v?n ??n hàng
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in User/Manager - Truy v?n ??n hàng
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.134 s -- in com.kltn.bookstore_be.ordering.application.OrderServiceTest
+[INFO] Running com.kltn.bookstore_be.ordering.application.PromotionServiceBranchesTest
+2026-12-29T21:04:33.538+07:00  WARN 21136 --- [           main] c.k.b.o.application.PromotionService     : Không th? ghi audit log khi t?o khuy?n mãi Sale: no user
+2026-12-29T21:04:33.541+07:00  WARN 21136 --- [           main] c.k.b.o.application.PromotionService     : Không th? ghi audit log khi t?o khuy?n mãi Sale: no user
+2026-12-29T21:04:33.568+07:00  WARN 21136 --- [           main] c.k.b.o.application.PromotionService     : Không th? ghi audit log khi c?p nh?t khuy?n mãi Sale: audit fail
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in com.kltn.bookstore_be.ordering.application.PromotionServiceBranchesTest
+[INFO] Running com.kltn.bookstore_be.ordering.application.PromotionServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s -- in com.kltn.bookstore_be.ordering.application.PromotionServiceTest
+[INFO] Running com.kltn.bookstore_be.ordering.presentation.AdminPromotionControllerTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.193 s -- in com.kltn.bookstore_be.ordering.presentation.AdminPromotionControllerTest
+[INFO] Running com.kltn.bookstore_be.ordering.presentation.CartControllerTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in com.kltn.bookstore_be.ordering.presentation.CartControllerTest
+[INFO] Running com.kltn.bookstore_be.ordering.presentation.CouponControllerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.189 s -- in com.kltn.bookstore_be.ordering.presentation.CouponControllerTest
+[INFO] Running com.kltn.bookstore_be.ordering.presentation.OrderControllerTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.312 s -- in com.kltn.bookstore_be.ordering.presentation.OrderControllerTest
+[INFO] Running com.kltn.bookstore_be.ordering.presentation.PromotionControllerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.kltn.bookstore_be.ordering.presentation.PromotionControllerTest
+[INFO] Running com.kltn.bookstore_be.ordering.presentation.ShipperControllerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in com.kltn.bookstore_be.ordering.presentation.ShipperControllerTest
+[INFO] Running com.kltn.bookstore_be.payment.application.PaymentServiceTest
+[INFO] Running X? lý callback VNPay
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.085 s -- in X? lý callback VNPay
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.090 s -- in com.kltn.bookstore_be.payment.application.PaymentServiceTest
+[INFO] Running com.kltn.bookstore_be.payment.infrastructure.VNPayUtilTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.kltn.bookstore_be.payment.infrastructure.VNPayUtilTest
+[INFO] Running com.kltn.bookstore_be.PerformanceSlaBenchmarkTest
+2026-12-29T21:04:34.636+07:00  INFO 21136 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.kltn.bookstore_be.PerformanceSlaBenchmarkTest]: PerformanceSlaBenchmarkTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-29T21:04:34.652+07:00  INFO 21136 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.kltn.bookstore_be.BookstoreBeApplication for test class com.kltn.bookstore_be.PerformanceSlaBenchmarkTest
+2026-12-29T21:04:34.656+07:00  INFO 21136 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.kltn.bookstore_be.PerformanceSlaBenchmarkTest]: PerformanceSlaBenchmarkTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-29T21:04:34.660+07:00  INFO 21136 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.kltn.bookstore_be.BookstoreBeApplication for test class com.kltn.bookstore_be.PerformanceSlaBenchmarkTest
+2026-12-29T21:04:34.688+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:34.689+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:34.693+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN1 ] [Khách hàng] ??ng ký tài kho?n                =>  714 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:35.436+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:35.437+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:35.442+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+[BENCHMARK] [CN2 ] [Khách hàng] Xác th?c OTP ??ng ký             =>   85 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:35.550+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:35.551+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:35.557+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+[BENCHMARK] [CN3 ] [Khách hàng] ??ng nh?p (JWT)                  =>  367 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:35.938+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:35.940+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:35.943+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN4 ] [Khách hàng] Quên m?t kh?u                    =>   40 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:35.998+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:35.998+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:36.001+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN5 ] [Khách hàng] ??t l?i m?t kh?u                 =>   22 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:36.043+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:36.044+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:36.049+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+[BENCHMARK] [CN6 ] [Khách hàng] Xem h? s? cá nhân                =>   33 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:36.100+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:36.100+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:36.104+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN7 ] [Khách hàng] C?p nh?t h? s?                   =>   85 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:36.206+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:36.207+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:36.208+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN8 ] [Khách hàng] ??i m?t kh?u                     =>   27 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:36.252+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:36.252+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:36.255+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN9 ] [Khách hàng] S?a ??a ch? giao hàng            =>   15 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:36.285+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:36.285+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:36.289+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN10] [Khách hàng] Danh sách thông báo              =>   57 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:36.360+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:36.361+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:36.365+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN11] [Khách hàng] ?ánh d?u ?ã ??c thông báo        =>   42 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:36.423+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:36.424+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:36.426+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-29T21:04:36.660+07:00  WARN 21136 --- [           main] ration$PageModule$WarningLoggingModifier : Serializing PageImpl instances as-is is not supported, meaning that there is no guarantee about the stability of the resulting JSON structure!
+	For a stable JSON structure, please use Spring Data's PagedModel (globally via @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO))
+	or Spring HATEOAS and Spring Data's PagedResourcesAssembler as documented in https://docs.spring.io/spring-data/commons/reference/repositories/core-extensions.html#core.web.pageables.
+
+[BENCHMARK] [CN12] [Khách hàng] Trang ch? c?a hàng               =>  308 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:36.756+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:36.756+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:36.762+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+[BENCHMARK] [CN13] [Khách hàng] Tìm ki?m & l?c s?n ph?m          =>   28 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:36.810+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:36.811+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:36.816+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+[BENCHMARK] [CN14] [Khách hàng] Xem chi ti?t sách                =>   72 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:36.906+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:36.906+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:36.912+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 6 ms
+[BENCHMARK] [CN15] [Khách hàng] Danh sách nhà xu?t b?n           =>   36 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:36.965+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:36.966+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:36.972+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+[BENCHMARK] [CN16] [Khách hàng] Sách yêu thích (Wishlist)        =>   36 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.026+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.027+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.033+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 6 ms
+[BENCHMARK] [CN17] [Khách hàng] G?i ý s?n ph?m                   =>   37 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.089+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.089+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.099+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 9 ms
+[BENCHMARK] [CN18] [Khách hàng] Gi? hàng                         =>   71 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.186+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.186+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.191+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN19] [Khách hàng] Áp mã gi?m giá / dùng xu         =>   84 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.291+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.291+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.295+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN20] [Khách hàng] Ch??ng trình khuy?n mãi ?ang ch?y =>  111 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.420+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.420+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.422+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN21] [Khách hàng] Danh sách mã gi?m giá c?a tôi    =>   24 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.460+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.461+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.465+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN22] [Khách hàng] Thanh toán / ??t hàng            =>   56 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.535+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.536+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.537+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN23] [Khách hàng] Tính phí v?n chuy?n              =>   25 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.549+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.549+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.552+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN24] [Khách hàng] Thanh toán COD                   =>   19 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.586+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.586+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.590+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN25] [Khách hàng] Thanh toán VNPAY                 =>   12 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.616+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.616+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.619+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN26] [Khách hàng] Thanh toán b?ng ví               =>   20 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.653+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.654+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.657+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN27] [Khách hàng] Trang k?t qu? thanh toán         =>   29 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.695+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.696+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.698+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN28] [Khách hàng] L?ch s? ??n hàng                 =>   18 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.727+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.727+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.730+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN29] [Khách hàng] Chi ti?t ??n hàng                =>   28 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.771+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.771+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.774+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN30] [Khách hàng] H?y ??n hàng                     =>   20 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.811+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.811+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.817+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 6 ms
+[BENCHMARK] [CN31] [Khách hàng] S?a ??a ch? nh?n hàng            =>   20 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.853+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.853+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.856+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN32] [Khách hàng] G?i yêu c?u ??i tr?              =>   21 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.894+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.894+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.898+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN33] [Khách hàng] Ph?n h?i t? c?a hàng             =>   21 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.933+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.933+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.935+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN34] [Khách hàng] ?ánh giá s?n ph?m                =>   34 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:37.981+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:37.982+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:37.985+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN35] [Khách hàng] Xem ?ánh giá s?n ph?m            =>   24 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.023+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.024+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.027+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN36] [Khách hàng] Chatbot h? tr? khách hàng        =>    7 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.048+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.049+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.051+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN37] [Qu?n lý (Manager)] Dashboard t?ng quan Manager      =>  220 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.285+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.286+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.288+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN38] [Qu?n lý (Manager)] Qu?n lý s?n ph?m (kênh Manager)  =>   36 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.341+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.341+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.346+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+[BENCHMARK] [CN39] [Qu?n lý (Manager)] Duy?t / ?n s?n ph?m              =>   39 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.402+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.402+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.404+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN40] [Qu?n lý (Manager)] Qu?n lý ??n hàng                 =>   46 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.467+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.467+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.470+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN41] [Qu?n lý (Manager)] C?p nh?t tr?ng thái ??n          =>   21 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.505+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.506+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.510+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN42] [Qu?n lý (Manager)] ?ánh d?u ?ã giao hàng            =>   50 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.577+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.577+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.582+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+[BENCHMARK] [CN43] [Qu?n lý (Manager)] Phân công Shipper                =>   21 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.619+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.620+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.623+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN44] [Qu?n lý (Manager)] X? lý yêu c?u ??i tr?            =>   34 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.674+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.674+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.677+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN45] [Qu?n lý (Manager)] Qu?n lý giao d?ch kho            =>  141 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.830+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.831+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.832+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN46] [Qu?n lý (Manager)] Qu?n lý Shipper                  =>   25 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.867+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.867+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.870+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN47] [Qu?n lý (Manager)] Ki?m duy?t & ph?n h?i ?ánh giá   =>   27 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.906+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.906+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.908+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN48] [Qu?n lý (Manager)] Ví & Doanh thu                   =>   28 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.949+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.950+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.955+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN49] [Qu?n lý (Manager)] Nh?n thông báo qu?n tr?          =>   26 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:38.992+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:38.992+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:38.996+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN50] [Qu?n tr? viên (Admin)] Dashboard qu?n tr?               =>  197 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.207+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.207+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.209+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN51] [Qu?n tr? viên (Admin)] T?ng quan kinh doanh             =>   56 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.275+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.275+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.278+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN52] [Qu?n tr? viên (Admin)] Xu?t báo cáo t?ng quan           =>   55 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.345+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.345+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.348+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN53] [Qu?n tr? viên (Admin)] Qu?n lý ng??i dùng               =>   49 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.410+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.411+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.415+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN54] [Qu?n tr? viên (Admin)] Thêm ng??i dùng                  =>   40 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.468+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.469+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.473+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN55] [Qu?n tr? viên (Admin)] S?a ng??i dùng                   =>   31 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.518+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.518+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.522+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN56] [Qu?n tr? viên (Admin)] Khóa / m? khóa tài kho?n         =>   14 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.546+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.547+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.551+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN57] [Qu?n tr? viên (Admin)] Xóa ng??i dùng                   =>   21 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.584+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.584+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.588+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN58] [Qu?n tr? viên (Admin)] H? s? & m?t kh?u Admin           =>   41 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.641+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.642+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.648+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 6 ms
+[BENCHMARK] [CN59] [Qu?n tr? viên (Admin)] Qu?n lý mã gi?m giá              =>   29 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.688+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.688+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.691+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN60] [Qu?n tr? viên (Admin)] Thi?t l?p mã gi?m giá            =>   26 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.729+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.729+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.732+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN61] [Qu?n tr? viên (Admin)] Qu?n lý ch??ng trình khuy?n mãi  =>   28 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.770+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.771+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.775+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN62] [Qu?n tr? viên (Admin)] T?o ch??ng trình khuy?n mãi      =>   25 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.808+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.808+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.811+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN63] [Qu?n tr? viên (Admin)] S?a ch??ng trình khuy?n mãi      =>   12 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.832+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.832+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.834+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN64] [Qu?n tr? viên (Admin)] Xem chi ti?t khuy?n mãi          =>   19 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.862+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.862+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.864+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN65] [Qu?n tr? viên (Admin)] Báo cáo hi?u qu? khuy?n mãi      =>   18 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.888+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.888+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.890+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN66] [Qu?n tr? viên (Admin)] Xóa ch??ng trình khuy?n mãi      =>   17 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.916+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.916+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.918+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN67] [Qu?n tr? viên (Admin)] Báo cáo doanh thu                =>   22 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.948+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.949+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.950+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN68] [Qu?n tr? viên (Admin)] Xu?t báo cáo doanh thu           =>   12 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:39.972+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:39.972+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:39.974+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN69] [Qu?n tr? viên (Admin)] Nh?t ký ki?m toán (Audit Log)    =>   61 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:40.047+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:40.048+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:40.050+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN70] [Qu?n tr? viên (Admin)] Xu?t nh?t ký ki?m toán           =>   20 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:40.081+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:40.082+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:40.086+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN71] [Qu?n tr? viên (Admin)] Qu?n lý s?n ph?m (kênh Admin)    =>   41 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:40.142+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:40.142+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:40.146+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+[BENCHMARK] [CN72] [Qu?n tr? viên (Admin)] Qu?n lý ??n hàng (kênh Admin)    =>   35 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:40.188+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:40.188+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:40.191+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN73] [H? th?ng & dùng chung] B?o m?t JWT & Phân quy?n         =>   10 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:40.202+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:40.202+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:40.204+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[BENCHMARK] [CN74] [H? th?ng & dùng chung] Qu?n lý danh m?c phân c?p        =>   18 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:40.233+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:40.233+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:40.236+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN75] [H? th?ng & dùng chung] T?i ?nh lên Cloudinary           =>   20 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:40.268+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:40.269+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:40.272+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN76] [H? th?ng & dùng chung] G?i email OTP                    =>   12 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:40.283+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:40.283+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:40.286+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN77] [H? th?ng & dùng chung] Sinh và xác th?c mã OTP          =>    5 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:40.295+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:40.296+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:40.298+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+[BENCHMARK] [CN78] [H? th?ng & dùng chung] Thông báo th?i gian th?c         =>    4 ms (SLA <= 3000ms: PASS)
+2026-12-29T21:04:40.313+07:00  INFO 21136 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:04:40.313+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:04:40.316+07:00  INFO 21136 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+[BENCHMARK] [CN79] [H? th?ng & dùng chung] Ghi nh?t ký ki?m toán t? ??ng    =>   37 ms (SLA <= 3000ms: PASS)
+
+========================================================================================================================
+                 BÁO CÁO ?O L??NG SLA PH?N H?I TH?C T? 79 TÍNH N?NG (?? ÁN KHÓA LU?N T?T NGHI?P)                        
+========================================================================================================================
+Mã    | Role         | Tính n?ng                        | API Endpoint                             | Th?i gian  | SLA <= 3s
+------+--------------+----------------------------------+------------------------------------------+------------+---------
+CN1   | Khách hàng   | ??ng ký tài kho?n                | POST /api/auth/register                  |    714 ms | PASS    
+CN2   | Khách hàng   | Xác th?c OTP ??ng ký             | POST /api/auth/verify-otp                |     85 ms | PASS    
+CN3   | Khách hàng   | ??ng nh?p (JWT)                  | POST /api/auth/login                     |    367 ms | PASS    
+CN4   | Khách hàng   | Quên m?t kh?u                    | POST /api/auth/forgot-password           |     40 ms | PASS    
+CN5   | Khách hàng   | ??t l?i m?t kh?u                 | POST /api/auth/reset-password            |     22 ms | PASS    
+CN6   | Khách hàng   | Xem h? s? cá nhân                | GET /api/users/profile                   |     33 ms | PASS    
+CN7   | Khách hàng   | C?p nh?t h? s?                   | PUT /api/users/profile                   |     85 ms | PASS    
+CN8   | Khách hàng   | ??i m?t kh?u                     | POST /api/users/change-password          |     27 ms | PASS    
+CN9   | Khách hàng   | S?a ??a ch? giao hàng            | PUT /api/users/profile                   |     15 ms | PASS    
+CN10  | Khách hàng   | Danh sách thông báo              | GET /api/users/notifications             |     57 ms | PASS    
+CN11  | Khách hàng   | ?ánh d?u ?ã ??c thông báo        | PUT /api/users/notifications/read-all    |     42 ms | PASS    
+CN12  | Khách hàng   | Trang ch? c?a hàng               | GET /api/products, /api/categories       |    308 ms | PASS    
+CN13  | Khách hàng   | Tìm ki?m & l?c s?n ph?m          | GET /api/products                        |     28 ms | PASS    
+CN14  | Khách hàng   | Xem chi ti?t sách                | GET /api/products/{id}                   |     72 ms | PASS    
+CN15  | Khách hàng   | Danh sách nhà xu?t b?n           | GET /api/products/publishers             |     36 ms | PASS    
+CN16  | Khách hàng   | Sách yêu thích (Wishlist)        | GET /api/products/favorites              |     36 ms | PASS    
+CN17  | Khách hàng   | G?i ý s?n ph?m                   | GET /api/products?size=6                 |     37 ms | PASS    
+CN18  | Khách hàng   | Gi? hàng                         | GET /api/cart                            |     71 ms | PASS    
+CN19  | Khách hàng   | Áp mã gi?m giá / dùng xu         | POST /api/cart/apply-coupon              |     84 ms | PASS    
+CN20  | Khách hàng   | Ch??ng trình khuy?n mãi ?ang ch?y | GET /api/promotions/active               |    111 ms | PASS    
+CN21  | Khách hàng   | Danh sách mã gi?m giá c?a tôi    | GET /api/coupons                         |     24 ms | PASS    
+CN22  | Khách hàng   | Thanh toán / ??t hàng            | POST /api/orders                         |     56 ms | PASS    
+CN23  | Khách hàng   | Tính phí v?n chuy?n              | Service /api/orders/shipping-fee         |     25 ms | PASS    
+CN24  | Khách hàng   | Thanh toán COD                   | POST /api/orders (COD)                   |     19 ms | PASS    
+CN25  | Khách hàng   | Thanh toán VNPAY                 | GET /api/payment/vnpay-create-url        |     12 ms | PASS    
+CN26  | Khách hàng   | Thanh toán b?ng ví               | POST /api/orders (WALLET)                |     20 ms | PASS    
+CN27  | Khách hàng   | Trang k?t qu? thanh toán         | GET /api/payment/vnpay-callback          |     29 ms | PASS    
+CN28  | Khách hàng   | L?ch s? ??n hàng                 | GET /api/orders                          |     18 ms | PASS    
+CN29  | Khách hàng   | Chi ti?t ??n hàng                | GET /api/orders/{id}                     |     28 ms | PASS    
+CN30  | Khách hàng   | H?y ??n hàng                     | PUT /api/orders/{id}/cancel              |     20 ms | PASS    
+CN31  | Khách hàng   | S?a ??a ch? nh?n hàng            | PUT /api/orders/{id}/address             |     20 ms | PASS    
+CN32  | Khách hàng   | G?i yêu c?u ??i tr?              | POST /api/orders/{id}/return             |     21 ms | PASS    
+CN33  | Khách hàng   | Ph?n h?i t? c?a hàng             | WebSocket / Event Listener               |     21 ms | PASS    
+CN34  | Khách hàng   | ?ánh giá s?n ph?m                | POST /api/reviews                        |     34 ms | PASS    
+CN35  | Khách hàng   | Xem ?ánh giá s?n ph?m            | GET /api/reviews/product/{id}            |     24 ms | PASS    
+CN36  | Khách hàng   | Chatbot h? tr? khách hàng        | POST /api/chat/assistant                 |      7 ms | PASS    
+CN37  | Qu?n lý (Manager) | Dashboard t?ng quan Manager      | GET /api/users/profile                   |    220 ms | PASS    
+CN38  | Qu?n lý (Manager) | Qu?n lý s?n ph?m (kênh Manager)  | GET /api/products?manager=true           |     36 ms | PASS    
+CN39  | Qu?n lý (Manager) | Duy?t / ?n s?n ph?m              | PUT /api/products/{id}/status            |     39 ms | PASS    
+CN40  | Qu?n lý (Manager) | Qu?n lý ??n hàng                 | GET /api/orders/all                      |     46 ms | PASS    
+CN41  | Qu?n lý (Manager) | C?p nh?t tr?ng thái ??n          | PUT /api/orders/{id}/status              |     21 ms | PASS    
+CN42  | Qu?n lý (Manager) | ?ánh d?u ?ã giao hàng            | PUT /api/orders/{id}/delivered           |     50 ms | PASS    
+CN43  | Qu?n lý (Manager) | Phân công Shipper                | PUT /api/orders/{id}/assign-shipper      |     21 ms | PASS    
+CN44  | Qu?n lý (Manager) | X? lý yêu c?u ??i tr?            | PUT /api/orders/returns/{id}             |     34 ms | PASS    
+CN45  | Qu?n lý (Manager) | Qu?n lý giao d?ch kho            | GET /api/products/stock-movements        |    141 ms | PASS    
+CN46  | Qu?n lý (Manager) | Qu?n lý Shipper                  | GET /api/shippers                        |     25 ms | PASS    
+CN47  | Qu?n lý (Manager) | Ki?m duy?t & ph?n h?i ?ánh giá   | GET /api/reviews                         |     27 ms | PASS    
+CN48  | Qu?n lý (Manager) | Ví & Doanh thu                   | GET /api/manager/revenue                 |     28 ms | PASS    
+CN49  | Qu?n lý (Manager) | Nh?n thông báo qu?n tr?          | WebSocket / Notifications                |     26 ms | PASS    
+CN50  | Qu?n tr? viên (Admin) | Dashboard qu?n tr?               | GET /api/users/profile                   |    197 ms | PASS    
+CN51  | Qu?n tr? viên (Admin) | T?ng quan kinh doanh             | GET /api/admin/dashboard-stats           |     56 ms | PASS    
+CN52  | Qu?n tr? viên (Admin) | Xu?t báo cáo t?ng quan           | GET /api/admin/export/overview           |     55 ms | PASS    
+CN53  | Qu?n tr? viên (Admin) | Qu?n lý ng??i dùng               | GET /api/users                           |     49 ms | PASS    
+CN54  | Qu?n tr? viên (Admin) | Thêm ng??i dùng                  | POST /api/admin/users                    |     40 ms | PASS    
+CN55  | Qu?n tr? viên (Admin) | S?a ng??i dùng                   | PUT /api/admin/users/{id}                |     31 ms | PASS    
+CN56  | Qu?n tr? viên (Admin) | Khóa / m? khóa tài kho?n         | PUT /api/admin/users/{id}/status         |     14 ms | PASS    
+CN57  | Qu?n tr? viên (Admin) | Xóa ng??i dùng                   | DELETE /api/admin/users/{id}             |     21 ms | PASS    
+CN58  | Qu?n tr? viên (Admin) | H? s? & m?t kh?u Admin           | PUT /api/users/profile                   |     41 ms | PASS    
+CN59  | Qu?n tr? viên (Admin) | Qu?n lý mã gi?m giá              | GET /api/coupons                         |     29 ms | PASS    
+CN60  | Qu?n tr? viên (Admin) | Thi?t l?p mã gi?m giá            | POST /api/coupons                        |     26 ms | PASS    
+CN61  | Qu?n tr? viên (Admin) | Qu?n lý ch??ng trình khuy?n mãi  | GET /api/admin/promotions                |     28 ms | PASS    
+CN62  | Qu?n tr? viên (Admin) | T?o ch??ng trình khuy?n mãi      | POST /api/admin/promotions               |     25 ms | PASS    
+CN63  | Qu?n tr? viên (Admin) | S?a ch??ng trình khuy?n mãi      | PUT /api/admin/promotions/{id}           |     12 ms | PASS    
+CN64  | Qu?n tr? viên (Admin) | Xem chi ti?t khuy?n mãi          | GET /api/admin/promotions/{id}           |     19 ms | PASS    
+CN65  | Qu?n tr? viên (Admin) | Báo cáo hi?u qu? khuy?n mãi      | GET /api/admin/promotions/{id}/report    |     18 ms | PASS    
+CN66  | Qu?n tr? viên (Admin) | Xóa ch??ng trình khuy?n mãi      | PUT /api/admin/promotions/{id}/end       |     17 ms | PASS    
+CN67  | Qu?n tr? viên (Admin) | Báo cáo doanh thu                | GET /api/admin/revenue                   |     22 ms | PASS    
+CN68  | Qu?n tr? viên (Admin) | Xu?t báo cáo doanh thu           | GET /api/admin/revenue/export            |     12 ms | PASS    
+CN69  | Qu?n tr? viên (Admin) | Nh?t ký ki?m toán (Audit Log)    | GET /api/admin/audit-logs                |     61 ms | PASS    
+CN70  | Qu?n tr? viên (Admin) | Xu?t nh?t ký ki?m toán           | GET /api/admin/audit-logs/export         |     20 ms | PASS    
+CN71  | Qu?n tr? viên (Admin) | Qu?n lý s?n ph?m (kênh Admin)    | GET /api/products?admin=true             |     41 ms | PASS    
+CN72  | Qu?n tr? viên (Admin) | Qu?n lý ??n hàng (kênh Admin)    | GET /api/orders/all                      |     35 ms | PASS    
+CN73  | H? th?ng & dùng chung | B?o m?t JWT & Phân quy?n         | JwtAuthenticationFilter                  |     10 ms | PASS    
+CN74  | H? th?ng & dùng chung | Qu?n lý danh m?c phân c?p        | GET /api/categories                      |     18 ms | PASS    
+CN75  | H? th?ng & dùng chung | T?i ?nh lên Cloudinary           | POST /api/upload                         |     20 ms | PASS    
+CN76  | H? th?ng & dùng chung | G?i email OTP                    | MailService (@Async)                     |     12 ms | PASS    
+CN77  | H? th?ng & dùng chung | Sinh và xác th?c mã OTP          | OtpService / OtpTokenRepository          |      5 ms | PASS    
+CN78  | H? th?ng & dùng chung | Thông báo th?i gian th?c         | WebSocketHandler / Stomp                 |      4 ms | PASS    
+CN79  | H? th?ng & dùng chung | Ghi nh?t ký ki?m toán t? ??ng    | AuditLogService / Repository             |     37 ms | PASS    
+========================================================================================================================
+
+[INFO] ?ã ghi thành công CSV: D:\AnhHuy\Code\Project\BookStore\bookstore_be\.\docs\benchmark_sla_data.csv
+[INFO] ?ã ghi thành công Markdown: D:\AnhHuy\Code\Project\BookStore\bookstore_be\.\docs\BENCHMARK_SLA_REPORT.md
+[INFO] Tests run: 79, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.782 s -- in com.kltn.bookstore_be.PerformanceSlaBenchmarkTest
+[INFO] Running com.kltn.bookstore_be.review.application.ReviewServiceTest
+[INFO] Running Guest - Xem ?ánh giá s?n ph?m
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in Guest - Xem ?ánh giá s?n ph?m
+[INFO] Running User - Thêm ?ánh giá
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in User - Thêm ?ánh giá
+[INFO] Running Manager - Xem t?t c? ?ánh giá
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in Manager - Xem t?t c? ?ánh giá
+[INFO] Running Manager - Xóa ?ánh giá
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in Manager - Xóa ?ánh giá
+[INFO] Running Manager - Ph?n h?i ?ánh giá
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in Manager - Ph?n h?i ?ánh giá
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.140 s -- in com.kltn.bookstore_be.review.application.ReviewServiceTest
+[INFO] Running com.kltn.bookstore_be.review.presentation.ReviewControllerTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.160 s -- in com.kltn.bookstore_be.review.presentation.ReviewControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 322, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:22 min
+[INFO] Finished at: 2026-12-29T21:04:43+07:00
+[INFO] ------------------------------------------------------------------------
