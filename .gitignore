@@ -7,17 +7,21 @@ AGENTS.md
 scripts/
 memory.md
 bugs.md
+temp_addy/
+graphify-out/
+scratch/
 
-# SLA benchmark reports and datasets (keep in local docs only, do not push to GitHub)
-docs/benchmark_sla_data*.csv
-docs/BENCHMARK_SLA_REPORT.md
-bookstore_be/docs/
-<<<<<<< HEAD
+# IDE settings
 .vscode/
-=======
+
+# Local documentation, thesis drafts, and reports (do not push to GitHub)
+docs/
+bookstore_be/docs/
+*.doc
+*.docx
+chuong_3_4_goc.md
 
 # Local environment secrets (never commit)
 .env
 .env.*
 !.env.example
->>>>>>> 950b6b4421ff99c7bc430984403c2ea565341ee5
