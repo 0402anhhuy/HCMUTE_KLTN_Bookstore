@@ -1,0 +1,48 @@
+﻿{
+    "generatedAt":  "2026-12-29T17:20:23.180Z",
+    "totalFiles":  157,
+    "filesWithIssues":  1,
+    "totalIssues":  1,
+    "errors":  0,
+    "warnings":  1,
+    "fatalErrors":  0,
+    "rulesOfInterest":  [
+                            "react-hooks/set-state-in-effect",
+                            "react-hooks/exhaustive-deps",
+                            "no-use-before-define",
+                            "no-undef",
+                            "react-hooks/immutability"
+                        ],
+    "ruleStats":  {
+                      "react-hooks/exhaustive-deps":  {
+                                                          "error":  0,
+                                                          "warning":  1
+                                                      }
+                  },
+    "selectedMessages":  [
+                             {
+                                 "filePath":  "D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\common\\CustomSelect\\CustomSelect.jsx",
+                                 "line":  163,
+                                 "column":  9,
+                                 "endLine":  163,
+                                 "endColumn":  44,
+                                 "ruleId":  "react-hooks/exhaustive-deps",
+                                 "severity":  "warning",
+                                 "message":  "React Hook useCallback has a missing dependency: \u0027name\u0027. Either include it or remove the dependency array.",
+                                 "fatal":  false
+                             }
+                         ],
+    "allMessages":  [
+                        {
+                            "filePath":  "D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\common\\CustomSelect\\CustomSelect.jsx",
+                            "line":  163,
+                            "column":  9,
+                            "endLine":  163,
+                            "endColumn":  44,
+                            "ruleId":  "react-hooks/exhaustive-deps",
+                            "severity":  "warning",
+                            "message":  "React Hook useCallback has a missing dependency: \u0027name\u0027. Either include it or remove the dependency array.",
+                            "fatal":  false
+                        }
+                    ]
+}

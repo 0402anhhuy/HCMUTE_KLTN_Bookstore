@@ -1,0 +1,21 @@
+{
+    "$schema": "https://raw.githubusercontent.com/kucherenko/jscpd/master/packages/jscpd/schema.json",
+    "minTokens": 50,
+    "minLines": 5,
+    "reporters": ["json", "html", "console"],
+    "absolute": true,
+    "format": ["java", "javascript", "jsx", "typescript", "tsx"],
+    "ignore": [
+        "**/node_modules/**",
+        "**/target/**",
+        "**/build/**",
+        "**/dist/**",
+        "**/coverage/**",
+        "**/*.css",
+        "**/*.md",
+        "**/*.min.js",
+        "**/*.test.js"
+    ],
+    "paths": ["bookstore_be/src/main/java", "bookstore_fe/src"],
+    "output": "report/duplication/results"
+}
