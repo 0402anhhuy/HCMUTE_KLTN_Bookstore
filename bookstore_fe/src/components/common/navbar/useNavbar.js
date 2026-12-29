@@ -162,6 +162,8 @@ export const useNavbar = () => {
                 navigate("/manager?tab=orders");
             } else if (n.referenceType === "products" || n.type === "PRODUCT") {
                 navigate("/manager?tab=products");
+            } else if (n.referenceType === "reviews" || n.type === "REVIEW") {
+                navigate("/manager?tab=reviews");
             } else {
                 navigate("/manager?tab=dashboard");
             }

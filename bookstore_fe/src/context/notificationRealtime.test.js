@@ -94,3 +94,39 @@ test("getRealtimeNotificationActions emits order-updated for users/staff and pro
         { name: "product-updated", detail: { productId: 44 } },
     ]);
 });
+
+test("getRealtimeNotificationActions emits review-updated for review notifications", () => {
+    const newReviewNotif = {
+        id: 12,
+        userId: 2,
+        type: "SYSTEM",
+        referenceType: "reviews",
+        referenceId: 55,
+        read: false,
+    };
+    const managerActions = getRealtimeNotificationActions(newReviewNotif, {
+        id: 2,
+        role: "MANAGER",
+    });
+    assert.equal(managerActions.shouldDeliver, true);
+    assert.deepEqual(managerActions.events, [
+        { name: "review-updated", detail: { reviewId: 55 } },
+    ]);
+
+    const deleteReviewNotif = {
+        id: 13,
+        userId: 2,
+        type: "SYSTEM",
+        referenceType: "reviews",
+        referenceId: null,
+        read: false,
+    };
+    const deleteActions = getRealtimeNotificationActions(deleteReviewNotif, {
+        id: 2,
+        role: "MANAGER",
+    });
+    assert.equal(deleteActions.shouldDeliver, true);
+    assert.deepEqual(deleteActions.events, [
+        { name: "review-updated", detail: { reviewId: null } },
+    ]);
+});
