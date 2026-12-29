@@ -1,0 +1,2 @@
+﻿file,line,column,rule,severity,message
+"D:\AnhHuy\Code\Project\BookStore\bookstore_fe\src\components\common\CustomSelect\CustomSelect.jsx","163","9","react-hooks/exhaustive-deps","warning","React Hook useCallback has a missing dependency: 'name'. Either include it or remove the dependency array."

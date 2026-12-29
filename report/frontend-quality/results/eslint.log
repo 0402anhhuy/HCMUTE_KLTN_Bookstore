@@ -1,0 +1,4 @@
+﻿
+> bookstore_fe@0.1.0 lint
+> eslint . --format json --output-file D:\AnhHuy\Code\Project\BookStore\report\frontend-quality\results\20261230_002001\eslint-report.json
+

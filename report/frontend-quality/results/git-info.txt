@@ -1,0 +1,82 @@
+﻿Generated at: 2026-12-30 00:20:01 +07:00
+Frontend directory: D:\AnhHuy\Code\Project\BookStore\bookstore_fe
+
+Repository root:
+D:/AnhHuy/Code/Project/BookStore
+
+Branch:
+TranAnhHuy
+
+Commit:
+4037ae1ea9fbffa3ed3ed49579f2a316d57426cc
+
+Commit short:
+4037ae1
+
+Commit date:
+2026-12-29T21:53:41+07:00
+
+Commit message:
+Merge branch 'TranAnhHuy' of https://github.com/0402anhhuy/HCMUTE_KLTN_Bookstore into TranAnhHuy
+
+Working tree:
+DIRTY
+ M ../.gitignore
+ M ../bookstore_be/src/test/java/com/kltn/bookstore_be/common/CommonControllersTest.java
+ M ../bookstore_be/src/test/resources/application-test.properties
+ D ../bookstore_be/uploads/29eb05f0-305a-4306-bd57-6e302a982672.png
+ D ../bookstore_be/uploads/76c7f48a-56f6-4472-8cd9-7758d976d2e1.png
+ M src/components/user/products/ProductDetail/ProductDetail.css
+?? ../10_benchmark_detail.sh
+?? ../11_jacoco_by_package.sh
+?? ../12_jacoco_by_layer.sh
+?? ../13_unit_testing.sh
+?? ../14_controller_api_slice.sh
+?? ../15_integration_context.sh
+?? ../16_performance_sla_tests.sh
+?? ../17_frontend_ai_lint_logout.sh
+?? ../18_ai_java_quality.sh
+?? ../19_ai_test_behavior.sh
+?? ../20_ai_issue_history.sh
+?? ../20_code_duplication_report.sh
+?? ../BAO_CAO_KIEM_TRA_CHAT_LUONG.md
+?? ../KIEM_KE_CHAT_LUONG_MA_NGUON.md
+?? ../PHI_CHUC_NANG_DINH_LUONG.md
+?? ../PHU_LUC_E_K_SO_LIEU.md
+?? "../Phi\341\272\277u kh\341\272\243o s\303\241t \303\275 ki\341\272\277n ng\306\260\341\273\235i d\303\271ng v\341\273\201 tr\341\272\243i nghi\341\273\207m website (C\303\242u tr\341\272\243 l\341\273\235i).xlsx"
+?? ../api-sla-report.md
+?? ../bookstore_be/spotbugs-exclude.xml
+?? ../bookstore_be/uploads/75226637-7208-4013-b5e4-60ec5e91f326.png
+?? ../bookstore_be/uploads/f1a5ef2d-b59a-4de0-9c59-b31fcfdd65d9.png
+?? FRONTEND_COVERAGE_REPORT.md
+?? FRONTEND_TEST_REPORT.md
+?? coverage/
+?? tools/
+?? ../check_api_sla.sh
+?? ../check_backend_coverage.sh
+?? ../check_backend_render_health.sh
+?? ../check_backend_tests.sh
+?? ../check_ci_success_rate.sh
+?? ../check_ddd_structure.sh
+?? ../check_frontend_coverage.sh
+?? ../check_frontend_tests.sh
+?? ../check_transactional_business.sh
+?? ../check_vercel_deploys.sh
+?? ../cicd-github-actions-report.md
+?? ../config.sh
+?? ../ddd-architecture-report.md
+?? ../docs/
+?? ../endpoints.txt
+?? ../github-actions-report.md
+?? ../report/benchmark_sla/
+?? ../report/coverage_test/config/application-test.local-mysql.properties
+?? ../report/coverage_test/results/sla/benchmark_sla_data.csv
+?? ../report/coverage_test/results/test-summary.csv
+?? ../report/duplication/
+?? ../report/frontend-quality/
+?? ../report/function_system/
+?? ../report/jacoco/
+?? ../report/jacoco_by_package/
+?? ../report/manual_test/
+?? ../report/users_report/
+?? ../reports/
