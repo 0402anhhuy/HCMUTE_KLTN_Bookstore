@@ -7,10 +7,13 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.junit.jupiter.api.io.TempDir;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.test.util.ReflectionTestUtils;
 
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
@@ -19,6 +22,14 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class CommonControllersTest {
+
+    private static final byte[] VALID_PNG_BYTES = new byte[]{
+            (byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A,
+            0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52
+    };
+
+    @TempDir
+    Path tempDir;
 
     @Mock
     private AuditLogService auditLogService;
@@ -61,7 +72,7 @@ class CommonControllersTest {
     @DisplayName("UploadController: cloudinary configured trả url từ cloudinary")
     void uploadController_cloudinaryConfigured_returnsCloudUrl() throws Exception {
         UploadController controller = new UploadController(cloudinaryService);
-        MockMultipartFile file = new MockMultipartFile("file", "a.png", MediaType.IMAGE_PNG_VALUE, new byte[]{1, 2, 3});
+        MockMultipartFile file = new MockMultipartFile("file", "a.png", MediaType.IMAGE_PNG_VALUE, VALID_PNG_BYTES);
         when(cloudinaryService.isCloudinaryConfigured()).thenReturn(true);
         when(cloudinaryService.uploadFile(file, "books", "name")).thenReturn("https://cloudinary/a.png");
 
@@ -74,7 +85,8 @@ class CommonControllersTest {
     @DisplayName("UploadController: fallback lưu local và trả URL /uploads/")
     void uploadController_localFallback_savesFileAndReturnsUrl() throws Exception {
         UploadController controller = new UploadController(cloudinaryService);
-        MockMultipartFile file = new MockMultipartFile("file", "a.png", MediaType.IMAGE_PNG_VALUE, new byte[]{1, 2, 3});
+        ReflectionTestUtils.setField(controller, "root", tempDir);
+        MockMultipartFile file = new MockMultipartFile("file", "a.png", MediaType.IMAGE_PNG_VALUE, VALID_PNG_BYTES);
         when(cloudinaryService.isCloudinaryConfigured()).thenReturn(false);
 
         ResponseEntity<?> response;
