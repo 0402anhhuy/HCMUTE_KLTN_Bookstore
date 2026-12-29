@@ -41,7 +41,7 @@ public class PromotionService {
 
     @Transactional
     public List<Promotion> getAllPromotions() {
-        List<Promotion> promotions = promotionRepository.findAll();
+        List<Promotion> promotions = promotionRepository.findAllByOrderByIdDesc();
         syncPromotionStatuses(promotions, nowVN());
         for (Promotion p : promotions) {
             List<Order> orders = orderRepository.findByPromotionId(p.getId());

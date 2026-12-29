@@ -102,6 +102,10 @@
     text-decoration: none;
 }
 
+.payment-callback-btn-primary:hover {
+    color: #ffffff;
+}
+
 .payment-callback-btn-danger {
     flex: 1;
     padding: 10px 0;

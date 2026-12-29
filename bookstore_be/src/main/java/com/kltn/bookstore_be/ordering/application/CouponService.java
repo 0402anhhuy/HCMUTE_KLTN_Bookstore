@@ -27,7 +27,7 @@ public class CouponService {
 
     // Lấy toàn bộ coupon (Dành riêng cho Admin Dashboard)
     public List<Coupon> getAllCoupons() {
-        return couponRepository.findAll();
+        return couponRepository.findAllByOrderByIdDesc();
     }
 
     public Coupon createCoupon(CouponRequest request) {

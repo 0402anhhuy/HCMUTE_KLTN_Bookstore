@@ -68,11 +68,6 @@ class CommonControllersTest {
         assertEquals(400, response.getStatusCode().value());
     }
 
-    private static final byte[] VALID_PNG_BYTES = new byte[]{
-            (byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A,
-            0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52
-    };
-
     @Test
     @DisplayName("UploadController: cloudinary configured trả url từ cloudinary")
     void uploadController_cloudinaryConfigured_returnsCloudUrl() throws Exception {
@@ -90,6 +85,7 @@ class CommonControllersTest {
     @DisplayName("UploadController: fallback lưu local và trả URL /uploads/")
     void uploadController_localFallback_savesFileAndReturnsUrl() throws Exception {
         UploadController controller = new UploadController(cloudinaryService);
+        ReflectionTestUtils.setField(controller, "root", tempDir);
         MockMultipartFile file = new MockMultipartFile("file", "a.png", MediaType.IMAGE_PNG_VALUE, VALID_PNG_BYTES);
         when(cloudinaryService.isCloudinaryConfigured()).thenReturn(false);
 

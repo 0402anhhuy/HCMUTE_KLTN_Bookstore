@@ -13,6 +13,9 @@ public interface PromotionRepository extends JpaRepository<Promotion, Long> {
     @EntityGraph(attributePaths = {"applicableProducts"})
     List<Promotion> findAll();
 
+    @EntityGraph(attributePaths = {"applicableProducts"})
+    List<Promotion> findAllByOrderByIdDesc();
+
     @Query("SELECT DISTINCT p FROM Promotion p LEFT JOIN FETCH p.applicableProducts WHERE p.status = 'ACTIVE' AND p.startDate <= :now AND p.endDate >= :now")
     List<Promotion> findActivePromotions(@Param("now") LocalDateTime now);
 }
