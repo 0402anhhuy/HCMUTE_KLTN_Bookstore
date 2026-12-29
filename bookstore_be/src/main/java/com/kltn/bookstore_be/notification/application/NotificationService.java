@@ -45,25 +45,7 @@ public class NotificationService {
         Notification savedNotification = notificationRepository.save(notification);
 
         try {
-            String cleanTitle = savedNotification.getTitle().replace("\"", "\\\"");
-            String cleanMessage = savedNotification.getMessage().replace("\"", "\\\"");
-            String cleanRefType = savedNotification.getReferenceType() != null ? savedNotification.getReferenceType() : "";
-            String dateStr = java.time.format.DateTimeFormatter.ISO_DATE_TIME.format(
-                    savedNotification.getCreatedAt() != null ? savedNotification.getCreatedAt() : java.time.LocalDateTime.now()
-            );
-
-            String json = String.format(
-                    "{\"id\":%d,\"userId\":%s,\"title\":\"%s\",\"message\":\"%s\",\"type\":\"%s\",\"referenceType\":\"%s\",\"referenceId\":%s,\"read\":%b,\"createdAt\":\"%s\"}",
-                    savedNotification.getId(),
-                    user != null ? user.getId().toString() : "null",
-                    cleanTitle,
-                    cleanMessage,
-                    savedNotification.getType().name(),
-                    cleanRefType,
-                    savedNotification.getReferenceId() != null ? savedNotification.getReferenceId().toString() : "null",
-                    savedNotification.isRead(),
-                    dateStr
-            );
+            String json = buildNotificationPayloadJson(savedNotification, user);
 
             if (org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive()) {
                 org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(
@@ -80,6 +62,40 @@ public class NotificationService {
         } catch (Exception e) {
             System.err.println("Failed to broadcast notification: " + e.getMessage());
         }
+    }
+
+    String buildNotificationPayloadJson(Notification savedNotification, User user) {
+        String cleanTitle = escapeJson(savedNotification.getTitle());
+        String cleanMessage = escapeJson(savedNotification.getMessage());
+        String cleanRefType = escapeJson(savedNotification.getReferenceType());
+        String dateStr = java.time.format.DateTimeFormatter.ISO_DATE_TIME.format(
+                savedNotification.getCreatedAt() != null ? savedNotification.getCreatedAt() : java.time.LocalDateTime.now()
+        );
+
+        return String.format(
+                "{\"id\":%d,\"userId\":%s,\"title\":\"%s\",\"message\":\"%s\",\"type\":\"%s\",\"referenceType\":\"%s\",\"referenceId\":%s,\"read\":%b,\"createdAt\":\"%s\"}",
+                savedNotification.getId(),
+                user != null ? user.getId().toString() : "null",
+                cleanTitle,
+                cleanMessage,
+                savedNotification.getType().name(),
+                cleanRefType,
+                savedNotification.getReferenceId() != null ? savedNotification.getReferenceId().toString() : "null",
+                savedNotification.isRead(),
+                dateStr
+        );
+    }
+
+    private static String escapeJson(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value
+                .replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+                .replace("\n", "\\n")
+                .replace("\r", "\\r")
+                .replace("\t", "\\t");
     }
 
     public List<Notification> getNotificationsForUser(Long userId) {
