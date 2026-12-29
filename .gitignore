@@ -12,3 +12,8 @@ bugs.md
 docs/benchmark_sla_data*.csv
 docs/BENCHMARK_SLA_REPORT.md
 bookstore_be/docs/
+
+# Local environment secrets (never commit)
+.env
+.env.*
+!.env.example
