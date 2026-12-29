@@ -20,6 +20,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 @Slf4j
@@ -259,29 +260,50 @@ public class PromotionService {
         throw new RuntimeException("Chương trình khuyến mãi không được phép xóa nhằm lưu giữ lịch sử đơn hàng và doanh thu. Bạn có thể điều chỉnh thời gian để kết thúc chương trình.");
     }
 
+    @Transactional(readOnly = true)
     public PromotionReportResponse getPromotionReport(Long id) {
         Promotion promotion = promotionRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Không tìm thấy chương trình khuyến mãi"));
 
-        List<Order> orders = orderRepository.findByPromotionId(id);
-        
+        List<Order> rawOrders = orderRepository.findByPromotionId(id);
+        List<Order> sortedOrders = new ArrayList<>(rawOrders != null ? rawOrders : List.of());
+        sortedOrders.sort(Comparator
+                .comparing(Order::getCreatedAt, Comparator.nullsLast(Comparator.reverseOrder()))
+                .thenComparing(Order::getId, Comparator.nullsLast(Comparator.reverseOrder())));
+
         long totalUses = 0;
         BigDecimal totalRevenue = BigDecimal.ZERO;
+        List<PromotionReportResponse.PromotionOrderSummary> orderSummaries = new ArrayList<>(sortedOrders.size());
 
-        for (Order order : orders) {
-            // Only count successful orders, not cancelled or pending
-            if (order.getStatus() != Order.OrderStatus.cancelled &&
-                order.getStatus() != Order.OrderStatus.cancel_requested &&
-                order.getStatus() != Order.OrderStatus.refunded) {
+        for (Order order : sortedOrders) {
+            boolean countedInRevenue = order.getStatus() != Order.OrderStatus.cancelled
+                    && order.getStatus() != Order.OrderStatus.cancel_requested
+                    && order.getStatus() != Order.OrderStatus.refunded;
+            BigDecimal finalAmount = order.getFinalAmount() != null ? order.getFinalAmount() : BigDecimal.ZERO;
+            if (countedInRevenue) {
                 totalUses++;
-                totalRevenue = totalRevenue.add(order.getFinalAmount() != null ? order.getFinalAmount() : BigDecimal.ZERO);
+                totalRevenue = totalRevenue.add(finalAmount);
             }
+            String customerName = order.getUser() != null && order.getUser().getFullName() != null
+                    && !order.getUser().getFullName().isBlank()
+                    ? order.getUser().getFullName()
+                    : "Khách hàng";
+            orderSummaries.add(PromotionReportResponse.PromotionOrderSummary.builder()
+                    .id(order.getId())
+                    .customerName(customerName)
+                    .status(order.getStatus() != null ? order.getStatus().name() : null)
+                    .paymentMethod(order.getPaymentMethod() != null ? order.getPaymentMethod().name() : null)
+                    .finalAmount(finalAmount)
+                    .createdAt(order.getCreatedAt())
+                    .countedInRevenue(countedInRevenue)
+                    .build());
         }
 
         return PromotionReportResponse.builder()
                 .promotion(promotion)
                 .totalUses(totalUses)
                 .totalRevenue(totalRevenue)
+                .orders(orderSummaries)
                 .build();
     }
 }
