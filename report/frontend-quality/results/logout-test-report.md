@@ -1,6 +1,6 @@
 ﻿# Logout Test Detection Report
 
-- Generated at: 2026-12-30 00:20:01 +07:00
+- Generated at: 2026-12-30 09:48:10 +07:00
 - Frontend directory: D:\AnhHuy\Code\Project\BookStore\bookstore_fe
 - Detection status: NOT_FOUND
 - Files detected: 0

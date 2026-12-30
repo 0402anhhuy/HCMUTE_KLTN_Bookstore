@@ -36,7 +36,16 @@ if (-not $DbPassword) {
     if ($env:TEST_DB_PASSWORD) {
         $DbPassword = $env:TEST_DB_PASSWORD
     } else {
-        throw "Chua co mat khau MySQL. Set `$env:TEST_DB_PASSWORD hoac truyen -DbPassword."
+        $profileEnv = Join-Path $env:USERPROFILE '.bookstore\profile.env'
+        if (Test-Path $profileEnv) {
+            foreach ($line in Get-Content $profileEnv) {
+                if ($line -match '^\s*#|^\s*$') { continue }
+                if ($line -match '^([^=]+)=(.*)$' -and $Matches[1] -eq 'TEST_DB_PASSWORD') { $DbPassword = $Matches[2].Trim() }
+            }
+        }
+        if (-not $DbPassword) {
+            throw "Chua co mat khau MySQL. Set `$env:TEST_DB_PASSWORD, tao $env:USERPROFILE\.bookstore\profile.env hoac truyen -DbPassword."
+        }
     }
 }
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $logFile) | Out-Null
@@ -50,8 +59,16 @@ $env:TEST_DB_DRIVER = $DbDriver
 Write-Host "Chay PerformanceSlaBenchmarkTest (MySQL: $DbUrl) ..."
 Push-Location $backendDir
 try {
-    & .\mvnw.cmd -B -f $pom test -Dtest=PerformanceSlaBenchmarkTest *> $logFile
-    $mavenExit = $LASTEXITCODE
+    # PowerShell 5.1: stderr cua mvnw.cmd (vd: Mockito warning) bi coi la NativeCommandError
+    # khi ErrorActionPreference='Stop' -> tam thoi ha xuong 'Continue' khi goi native.
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        & .\mvnw.cmd -B -f $pom test -Dtest=PerformanceSlaBenchmarkTest *> $logFile
+        $mavenExit = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prevEap
+    }
 } finally {
     Pop-Location
 }

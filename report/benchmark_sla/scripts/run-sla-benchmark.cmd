@@ -7,6 +7,12 @@ REM    set TEST_DB_PASSWORD=<mat khau MySQL cua ban>
 REM    report\benchmark_sla\scripts\run-sla-benchmark.cmd
 REM =====================================================================
 setlocal
+REM Load shared local DB settings (TEST_DB_URL/USERNAME/PASSWORD/DRIVER) if not set
+if not "%TEST_DB_URL%%TEST_DB_USERNAME%%TEST_DB_PASSWORD%"=="" goto :db_env_loaded
+for /f "usebackq eol=# tokens=1,* delims==" %%A in (`powershell -NoProfile -Command "Get-Content -LiteralPath (Join-Path $env:USERPROFILE '.bookstore\profile.env') -ErrorAction SilentlyContinue"`) do (
+    if not defined %%A set "%%A=%%B"
+)
+:db_env_loaded
 if not defined TEST_DB_URL set "TEST_DB_URL=jdbc:mysql://localhost:3306/bookstore_test?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
 if not defined TEST_DB_USERNAME set "TEST_DB_USERNAME=root"
 if not defined TEST_DB_PASSWORD set "TEST_DB_PASSWORD=CHANGE_ME_MYSQL_PASSWORD"

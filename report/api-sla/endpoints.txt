@@ -1,0 +1,179 @@
+# Danh sach endpoint cho check_api_sla.sh
+# Dinh dang: METHOD|/path|Ten|body JSON (tuy chon)
+#
+# File nay gom TOAN BO endpoint cua backend (theo cac *Controller.java dang mo + PerformanceSlaBenchmarkTest).
+# Phan cuoi ghi ro endpoint KHONG dua vao test tu dong va ly do.
+#
+# CANH BAO:
+#   - Cac endpoint can dang nhap/phan quyen chi PASS khi dat AUTH_TOKEN trong config.sh (hoac bien moi truong)
+#     va token do co vai tro phu hop (MANAGER/ADMIN). Neu khong, Spring Security tra 401/403 -> FAIL.
+#   - Cac endpoint POST/PUT/PATCH/DELETE CO THE GHI/SUA/XOA DU LIEU THAT tren API_BASE_URL.
+#     Chi chay tren moi truong test / tai khoan test.
+#   - Cac endpoint co /{id} dung id mau (#1 hoac 999999). Neu id khong ton tai, controller tra 4xx -> FAIL.
+
+# =====================================================================
+# 1. HE THONG (public)
+# =====================================================================
+GET|/|Health root
+GET|/api/v1/health|Health check
+
+# =====================================================================
+# 2. XAC THUC (public)
+# =====================================================================
+POST|/api/v1/auth/login|Dang nhap JWT|{"email":"USER_EMAIL","password":"USER_PASSWORD"}
+POST|/api/v1/auth/verify-otp|Xac thuc OTP dang ky|{"email":"USER_EMAIL","otp":"000000"}
+POST|/api/v1/auth/reset-password|Dat lai mat khau|{"email":"USER_EMAIL","otp":"000000","newPassword":"NewPass123!"}
+
+# =====================================================================
+# 3. SAN PHAM (catalog)
+# =====================================================================
+GET|/api/v1/products?page=0&size=12|Danh sach san pham
+GET|/api/v1/products?keyword=sach&minPrice=10000&maxPrice=500000&page=0&size=12|Tim kiem & loc san pham
+GET|/api/v1/products/filter-options|Bo loc format/ngon ngu
+GET|/api/v1/products/publishers|NXB phuc vu bo loc
+GET|/api/v1/products/bestsellers|Top ban chay
+GET|/api/v1/products/1|Chi tiet san pham #1
+GET|/api/v1/products/status/ACTIVE|San pham theo trang thai ACTIVE
+GET|/api/v1/products/count/status/ACTIVE|Dem san pham ACTIVE
+GET|/api/v1/products/stock-movements|Lich su giao dich kho (MANAGER/ADMIN)
+GET|/api/v1/products/favorites|Danh sach yeu thich (auth)
+POST|/api/v1/products/favorites?productId=1|Them yeu thich (auth)
+DELETE|/api/v1/products/favorites?productId=1|Bo yeu thich (auth)
+POST|/api/v1/products?categoryId=1|Tao san pham (MANAGER/ADMIN)|{"title":"San pham SLA test","author":"Tac gia","price":99000,"stockQuantity":10,"description":"Test SLA"}
+PUT|/api/v1/products/1?categoryId=1|Cap nhat san pham (MANAGER/ADMIN)|{"title":"San pham SLA test","author":"Tac gia","price":99000,"stockQuantity":10,"description":"Test SLA"}
+POST|/api/v1/products/1/adjust-stock?quantity=1&movementType=IMPORT&note=SLA%20test|Dieu chinh kho (MANAGER/ADMIN)
+DELETE|/api/v1/products/1|Xoa san pham (MANAGER/ADMIN)
+
+# =====================================================================
+# 4. DANH MUC (categories)
+# =====================================================================
+GET|/api/v1/categories|Tat ca danh muc
+GET|/api/v1/categories/roots|Danh muc goc
+GET|/api/v1/categories/children?parentId=1|Danh muc con
+POST|/api/v1/categories?name=Danh%20muc%20SLA%20test|Tao danh muc (MANAGER/ADMIN)
+
+# =====================================================================
+# 5. NHA XUAT BAN (publishers)
+# =====================================================================
+GET|/api/v1/publishers|Danh sach NXB
+GET|/api/v1/publishers/1|Chi tiet NXB #1
+POST|/api/v1/publishers|Tao NXB (MANAGER/ADMIN)|{"name":"NXB SLA test","active":true}
+PUT|/api/v1/publishers/1|Cap nhat NXB (MANAGER/ADMIN)|{"name":"NXB SLA test","active":true}
+DELETE|/api/v1/publishers/1|Ngung hoat dong NXB (MANAGER/ADMIN)
+
+# =====================================================================
+# 6. KHUYEN MAI / COUPON
+# =====================================================================
+GET|/api/v1/promotions/active|Khuyen mai dang chay (public)
+GET|/api/v1/coupons|Danh sach ma giam gia (auth - PUBLIC NHUNG controller goi getAuthenticatedUser, can token)
+POST|/api/v1/coupons|Tao ma giam gia (ADMIN/MANAGER)|{"code":"SLA_TEST_001","discountPercentage":10,"minOrderAmount":0,"maxDiscountAmount":50000,"validFrom":"2026-01-01T00:00:00","validTo":"2026-12-31T23:59:59","usageLimit":100,"active":true}
+PUT|/api/v1/coupons/{id}|Cap nhat ma giam gia (ADMIN/MANAGER)|{"code":"SLA_TEST_001","discountPercentage":10,"minOrderAmount":0,"maxDiscountAmount":50000,"validFrom":"2026-01-01T00:00:00","validTo":"2026-12-31T23:59:59","usageLimit":100,"active":true}
+DELETE|/api/v1/coupons/{id}|Xoa ma giam gia (ADMIN/MANAGER)
+
+# =====================================================================
+# 7. DANH GIA SAN PHAM (reviews)
+# =====================================================================
+GET|/api/v1/reviews/product/1|Danh gia cua san pham #1 (public)
+GET|/api/v1/reviews|Tat ca danh gia (MANAGER/ADMIN)
+POST|/api/v1/reviews|Gui danh gia (auth - chi don DA GIAO)|{"orderId":{orderId},"productId":1,"rating":5,"comment":"Sach rat tot"}
+PUT|/api/v1/reviews/{reviewId}/reply|Phan hoi danh gia (MANAGER/ADMIN)|{"reply":"Cam on ban da danh gia"}
+DELETE|/api/v1/reviews/{reviewId}?reason=SLA%20test|Go danh gia (MANAGER/ADMIN)
+
+# =====================================================================
+# 8. NGUOI DUNG (users - can dang nhap)
+# =====================================================================
+GET|/api/v1/users/profile|Ho so ca nhan
+PUT|/api/v1/users/profile|Cap nhat ho so|{"fullName":"Ten Test SLA","phone":"0909123456","address":"Thu Duc, TP.HCM"}
+POST|/api/v1/users/change-password|Doi mat khau|{"currentPassword":"USER_PASSWORD","newPassword":"User@12345"}
+GET|/api/v1/users/notifications|Danh sach thong bao
+PUT|/api/v1/users/notifications/{notificationId}/read|Danh dau 1 thong bao da doc
+PUT|/api/v1/users/notifications/read-all|Danh dau tat ca da doc
+GET|/api/v1/users/total|Tong so nguoi dung
+GET|/api/v1/users|Danh sach nguoi dung
+
+# =====================================================================
+# 9. GIO HANG (cart - can dang nhap)
+# =====================================================================
+GET|/api/v1/cart|Xem gio hang
+POST|/api/v1/cart/add?productId=1&quantity=1|Them san pham vao gio
+PUT|/api/v1/cart/update?productId=1&quantity=1|Cap nhat so luong
+PATCH|/api/v1/cart/update?productId=1&quantity=1|Cap nhat so luong (PATCH)
+DELETE|/api/v1/cart/remove/1|Xoa 1 san pham khoi gio
+PATCH|/api/v1/cart/remove/1|Xoa 1 san pham khoi gio (PATCH)
+DELETE|/api/v1/cart/clear|Xoa toan bo gio
+PATCH|/api/v1/cart/clear|Xoa toan bo gio (PATCH)
+
+# =====================================================================
+# 10. DON HANG (orders)
+# =====================================================================
+POST|/api/v1/orders/checkout|Danh gia / dat hang (auth - CO GHI DU LIEU)|{"shippingAddress":"123 Duong Test, Thu Duc","recipientPhone":"0909123456","paymentMethod":"COD"}
+GET|/api/v1/orders|Lich su don hang cua toi (auth)
+GET|/api/v1/orders/{orderId}|Chi tiet don hang (auth)
+POST|/api/v1/orders/{orderId}/cancel?reason=SLA%20test|Huy don hang (auth)
+PUT|/api/v1/orders/{orderId}/address?address=123%20Duong%20Moi&phone=0909123456|Sua dia chi nhan hang (auth)
+POST|/api/v1/orders/{orderId}/return?reason=SLA%20test&returnType=RETURN_REFUND|Gui yeu cau doi tra (auth)
+GET|/api/v1/orders/returns/my|Yeu cau doi tra cua toi (auth)
+GET|/api/v1/orders/{orderId}/return|Yeu cau doi tra cua don (auth)
+GET|/api/v1/orders/returns|Tat ca yeu cau doi tra (MANAGER/ADMIN)
+POST|/api/v1/orders/returns/{returnId}/process?status=APPROVED|Xu ly yeu cau doi tra (MANAGER/ADMIN)
+GET|/api/v1/orders/all|Tat ca don hang (MANAGER/ADMIN)
+POST|/api/v1/orders/{orderId}/deliver|Danh dau da giao hang (MANAGER/ADMIN)
+POST|/api/v1/orders/{orderId}/assign-shipper?shipperId=1|Phan cong shipper (MANAGER/ADMIN)
+PUT|/api/v1/orders/{orderId}/status?status=CONFIRMED|Cap nhat trang thai don (MANAGER/ADMIN)
+
+# =====================================================================
+# 11. SHIPPER (MANAGER/ADMIN)
+# =====================================================================
+GET|/api/v1/shippers|Danh sach shipper
+POST|/api/v1/shippers|Them shipper|{"fullName":"Shipper SLA test","phone":"0912345678","vehicle":"Xe may","status":"AVAILABLE"}
+PUT|/api/v1/shippers/1|Cap nhat shipper|{"fullName":"Shipper SLA test","phone":"0912345678","vehicle":"Xe may","status":"AVAILABLE"}
+DELETE|/api/v1/shippers/{shipperId}|Xoa shipper
+
+# =====================================================================
+# 12. QUAN TRI VIEN - NGUOI DUNG (ADMIN)
+# =====================================================================
+POST|/api/v1/admin/users|Them nguoi dung|{"fullName":"User SLA test","email":"sla_test@example.com","phone":"0901234567","address":"HCM","password":"Password123","role":"CUSTOMER"}
+PUT|/api/v1/admin/users/{adminUserId}|Cap nhat nguoi dung|{"fullName":"User SLA test","phone":"0901234567","address":"HCM","role":"CUSTOMER"}
+PUT|/api/v1/admin/users/{adminUserId}/status?status=ACTIVE|Khoa/mo khoa tai khoan
+DELETE|/api/v1/admin/users/{adminUserId}|Xoa nguoi dung
+
+# =====================================================================
+# 13. QUAN TRI VIEN - KHUYEN MAI / KIEM TOAN (ADMIN/MANAGER)
+# =====================================================================
+GET|/api/v1/admin/promotions|Danh sach chuong trinh khuyen mai
+POST|/api/v1/admin/promotions|Tao chuong trinh khuyen mai|{"title":"Flash Sale SLA test","discountType":"PERCENTAGE","discountValue":10,"startDate":"2026-12-19T00:00:00","endDate":"2026-12-31T23:59:59","productIds":[1]}
+PUT|/api/v1/admin/promotions/{promotionId}|Cap nhat chuong trinh khuyen mai|{"title":"Flash Sale SLA test","discountType":"PERCENTAGE","discountValue":10,"startDate":"2026-12-19T00:00:00","endDate":"2026-12-31T23:59:59","productIds":[1]}
+GET|/api/v1/admin/promotions/{promotionId}/report|Bao cao hieu qua khuyen mai
+DELETE|/api/v1/admin/promotions/{promotionId}|Xoa chuong trinh khuyen mai
+GET|/api/v1/admin/audit-logs|Nhat ky kiem toan
+
+# =====================================================================
+# 14. THANH TOAN (payment - public)
+# =====================================================================
+GET|/api/v1/payment/vnpay-callback?vnp_ResponseCode=00|VNPay callback (chi hop le khi co chu ky vnp_SecureHash)
+
+# =====================================================================
+# ===== ENDPOINT KHONG DUA VAO TEST TU DONG =====
+# =====================================================================
+# 1. POST /api/v1/auth/register, POST /api/v1/auth/forgot-password
+#    -> GUC GOM gui EMAIL OTP THAT cho moi lan goi (x3 lan/endpoint). Khong nen lap.
+# 2. POST /api/v1/upload
+#    -> Yeu cau multipart/form-data (file). Script chi gui JSON => 400/415.
+# 3. /{placeholder} trong file: chua co id that (orderId, reviewId, promotionId, adminUserId, shipperId, notificationId).
+#    -> Script khong ho tro bien dong, chay se 4xx -> FAIL. Thay {placeholder} bang id thuc te tu DB/test truoc khi chay.
+# 4. Endpoint ghi du lieu (POST/PUT/PATCH/DELETE) se THUC SU tao/sua/xoa tren API_BASE_URL.
+#    -> Nen chay tren test environment; hoac chi giu cac GET neu chi do latency.
+# 5. Cac endpoint PerformanceSlaBenchmarkTest MO PHONG trong unit test (khong thay controller thuc te tuong ung):
+#    - GET /api/v1/orders/shipping-fee (CN23 - test tinh ship logic)
+#    - POST /api/v1/chat/assistant (CN36 - test goi /api/v1/health)
+#    - GET /api/v1/manager/revenue (CN48 - test goi /orders/all)
+#    - GET /api/v1/admin/dashboard-stats (CN51 - test goi /users/total + /products/count/status)
+#    - GET /api/v1/admin/export/overview (CN52 - test goi /admin/audit-logs/export)
+#    - GET /api/v1/admin/revenue & /admin/revenue/export (CN67 - test goi /orders/all, CN68 - test goi /audit-logs/export)
+#    - GET /api/v1/admin/audit-logs/export (CN70 - khong co trong AdminAuditController)
+#    => Khong dua vao endpoints.txt vi moi lan goi se 404 -> FAIL.
+# 6. Cac ket noi/co che KHONG phai HTTP endpoint (khong the test bang curl):
+#    - WebSocket /ws/** (thong bao thoi gian thuc)
+#    - MailService @Async (gui email OTP), OtpService, JwtAuthenticationFilter, AuditLogService, CloudinaryService.
+# 7. AdminPromotionController KHONG co GET /admin/promotions/{id} (chi co /{id}/report) - benchmark CN64 goi GET list.
+#    Endpoints.txt theo dung controller: chi co report.

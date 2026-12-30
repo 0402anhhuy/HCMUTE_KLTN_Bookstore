@@ -11,7 +11,9 @@ set -Eeuo pipefail
 # ============================================================
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG_FILE="$SCRIPT_DIR/config.sh"
+GITHUB_ACTIONS_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+PROJECT_ROOT="$(cd "$GITHUB_ACTIONS_DIR/../.." && pwd)"
+CONFIG_FILE="$GITHUB_ACTIONS_DIR/config/config.sh"
 
 if [[ ! -f "$CONFIG_FILE" ]]; then
     echo "[ERROR] Missing config: $CONFIG_FILE"
@@ -36,7 +38,16 @@ RENDER_REGEX="${RENDER_REGEX:-Render|Docker}"
 SINCE_DATE="${SINCE_DATE:-}"
 UNTIL_DATE="${UNTIL_DATE:-}"
 
-REPORT_FILE="${REPORT_FILE:-$SCRIPT_DIR/github-actions-report.md}"
+# Default report location is report/github_actions/results/.
+REPORT_FILE="${REPORT_FILE:-$GITHUB_ACTIONS_DIR/results/github-actions-report.md}"
+
+# Resolve relative report paths from the repository root, not the caller's cwd.
+case "$REPORT_FILE" in
+    /*|[A-Za-z]:/*) ;;
+    *) REPORT_FILE="$PROJECT_ROOT/$REPORT_FILE" ;;
+esac
+
+mkdir -p "$(dirname "$REPORT_FILE")"
 
 # ----------------------------
 # Validation
@@ -378,12 +389,12 @@ EOF
     echo
     echo '```bash'
     echo "gh auth login"
-    echo "bash check_github_actions.sh"
+    echo "bash ./report/github_actions/scripts/check_ci_success_rate.sh"
     echo '```'
     echo
     echo "### Configuration"
     echo
-    echo "Edit \`config.sh\` to set the repository, workflow filters, and optional date range."
+    echo "Edit \`report/github_actions/config/config.sh\` to set the repository, workflow filters, and optional date range."
     echo
     echo "## 8. Scope and Limitations"
     echo

@@ -1906,14 +1906,14 @@
         "endLoc": {
           "column": 39,
           "line": 45,
-          "position": 2038
+          "position": 2053
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_be\\src\\main\\java\\com\\kltn\\bookstore_be\\ordering\\application\\CouponService.java",
         "start": 35,
         "startLoc": {
           "column": 73,
           "line": 35,
-          "position": 1375
+          "position": 1390
         }
       },
       "format": "java",
@@ -1926,14 +1926,14 @@
         "endLoc": {
           "column": 39,
           "line": 89,
-          "position": 4529
+          "position": 4544
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_be\\src\\main\\java\\com\\kltn\\bookstore_be\\ordering\\application\\CouponService.java",
         "start": 79,
         "startLoc": {
           "column": 121,
           "line": 79,
-          "position": 3874
+          "position": 3889
         }
       },
       "tokens": 140
@@ -1944,14 +1944,14 @@
         "endLoc": {
           "column": 9,
           "line": 65,
-          "position": 3087
+          "position": 3102
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_be\\src\\main\\java\\com\\kltn\\bookstore_be\\ordering\\application\\CouponService.java",
         "start": 59,
         "startLoc": {
           "column": 8,
           "line": 59,
-          "position": 2703
+          "position": 2718
         }
       },
       "format": "java",
@@ -1964,14 +1964,14 @@
         "endLoc": {
           "column": 9,
           "line": 108,
-          "position": 5518
+          "position": 5533
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_be\\src\\main\\java\\com\\kltn\\bookstore_be\\ordering\\application\\CouponService.java",
         "start": 102,
         "startLoc": {
           "column": 8,
           "line": 102,
-          "position": 5134
+          "position": 5149
         }
       },
       "tokens": 71
@@ -2282,18 +2282,18 @@
     },
     {
       "firstFile": {
-        "end": 132,
+        "end": 133,
         "endLoc": {
           "column": 9,
-          "line": 132,
-          "position": 5709
+          "line": 133,
+          "position": 5754
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_be\\src\\main\\java\\com\\kltn\\bookstore_be\\ordering\\application\\PromotionService.java",
-        "start": 123,
+        "start": 124,
         "startLoc": {
           "column": 111,
-          "line": 123,
-          "position": 5267
+          "line": 124,
+          "position": 5312
         }
       },
       "format": "java",
@@ -2302,36 +2302,36 @@
       "kind": "exact",
       "lines": 10,
       "secondFile": {
-        "end": 209,
+        "end": 210,
         "endLoc": {
           "column": 9,
-          "line": 209,
-          "position": 9636
+          "line": 210,
+          "position": 9681
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_be\\src\\main\\java\\com\\kltn\\bookstore_be\\ordering\\application\\PromotionService.java",
-        "start": 200,
+        "start": 201,
         "startLoc": {
           "column": 130,
-          "line": 200,
-          "position": 9194
+          "line": 201,
+          "position": 9239
         }
       },
       "tokens": 74
     },
     {
       "firstFile": {
-        "end": 151,
+        "end": 152,
         "endLoc": {
           "column": 12,
-          "line": 151,
-          "position": 6800
+          "line": 152,
+          "position": 6845
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_be\\src\\main\\java\\com\\kltn\\bookstore_be\\ordering\\application\\PromotionService.java",
-        "start": 138,
+        "start": 139,
         "startLoc": {
           "column": 16,
-          "line": 138,
-          "position": 6042
+          "line": 139,
+          "position": 6087
         }
       },
       "format": "java",
@@ -2340,18 +2340,18 @@
       "kind": "exact",
       "lines": 14,
       "secondFile": {
-        "end": 229,
+        "end": 230,
         "endLoc": {
           "column": 12,
-          "line": 229,
-          "position": 10811
+          "line": 230,
+          "position": 10856
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_be\\src\\main\\java\\com\\kltn\\bookstore_be\\ordering\\application\\PromotionService.java",
-        "start": 216,
+        "start": 217,
         "startLoc": {
           "column": 47,
-          "line": 216,
-          "position": 10053
+          "line": 217,
+          "position": 10098
         }
       },
       "tokens": 113
@@ -3290,18 +3290,18 @@
       "kind": "exact",
       "lines": 12,
       "secondFile": {
-        "end": 117,
+        "end": 118,
         "endLoc": {
           "column": 14,
-          "line": 117,
-          "position": 4349
+          "line": 118,
+          "position": 4381
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\admin\\coupons\\AdminCoupons\\useAdminCoupons.js",
-        "start": 106,
+        "start": 107,
         "startLoc": {
           "column": 23,
-          "line": 106,
-          "position": 3898
+          "line": 107,
+          "position": 3930
         }
       },
       "tokens": 75
@@ -4106,6 +4106,44 @@
     },
     {
       "firstFile": {
+        "end": 41,
+        "endLoc": {
+          "column": 20,
+          "line": 41,
+          "position": 1575
+        },
+        "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\admin\\promotions\\AdminViewPromotion\\useAdminViewPromotion.js",
+        "start": 30,
+        "startLoc": {
+          "column": 45,
+          "line": 30,
+          "position": 1097
+        }
+      },
+      "format": "javascript",
+      "fragment": "    const formatOrderDateTime = (dateStr) => {\n        if (!dateStr) return \"\";\n        const normalizedStr =\n            typeof dateStr === \"string\" &&\n            !dateStr.endsWith(\"Z\") &&\n            !/[+-]\\d{2}:\\d{2}$/.test(dateStr)\n                ? `${dateStr}Z`\n                : dateStr;\n        const parsed = new Date(normalizedStr);\n        const date = Number.isNaN(parsed.getTime()) ? new Date(dateStr) : parsed;\n        if (Number.isNaN(date.getTime())) return String(dateStr);\n        return date.toLocaleString(\"vi-VN\", {",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 12,
+      "secondFile": {
+        "end": 38,
+        "endLoc": {
+          "column": 16,
+          "line": 38,
+          "position": 1303
+        },
+        "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\user\\products\\ProductDetail\\productReviews.js",
+        "start": 27,
+        "startLoc": {
+          "column": 42,
+          "line": 27,
+          "position": 869
+        }
+      },
+      "tokens": 92
+    },
+    {
+      "firstFile": {
         "end": 75,
         "endLoc": {
           "column": 10,
@@ -4848,18 +4886,18 @@
       "kind": "exact",
       "lines": 11,
       "secondFile": {
-        "end": 165,
+        "end": 166,
         "endLoc": {
           "column": 131,
-          "line": 165,
-          "position": 5905
+          "line": 166,
+          "position": 5988
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 155,
+        "start": 156,
         "startLoc": {
           "column": 11,
-          "line": 155,
-          "position": 5473
+          "line": 156,
+          "position": 5556
         }
       },
       "tokens": 87
@@ -5000,18 +5038,18 @@
       "kind": "exact",
       "lines": 14,
       "secondFile": {
-        "end": 218,
+        "end": 219,
         "endLoc": {
           "column": 51,
-          "line": 218,
-          "position": 8183
+          "line": 219,
+          "position": 8266
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 205,
+        "start": 206,
         "startLoc": {
           "column": 15,
-          "line": 205,
-          "position": 7814
+          "line": 206,
+          "position": 7897
         }
       },
       "tokens": 71
@@ -5038,18 +5076,18 @@
       "kind": "exact",
       "lines": 5,
       "secondFile": {
-        "end": 222,
+        "end": 223,
         "endLoc": {
           "column": 26,
-          "line": 222,
-          "position": 8449
+          "line": 223,
+          "position": 8532
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 218,
+        "start": 219,
         "startLoc": {
           "column": 63,
-          "line": 218,
-          "position": 8195
+          "line": 219,
+          "position": 8278
         }
       },
       "tokens": 50
@@ -5076,18 +5114,18 @@
       "kind": "exact",
       "lines": 21,
       "secondFile": {
-        "end": 262,
+        "end": 263,
         "endLoc": {
           "column": 29,
-          "line": 262,
-          "position": 9985
+          "line": 263,
+          "position": 10068
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 242,
+        "start": 243,
         "startLoc": {
           "column": 68,
-          "line": 242,
-          "position": 9346
+          "line": 243,
+          "position": 9429
         }
       },
       "tokens": 85
@@ -5152,18 +5190,18 @@
       "kind": "exact",
       "lines": 16,
       "secondFile": {
-        "end": 281,
+        "end": 282,
         "endLoc": {
           "column": 34,
-          "line": 281,
-          "position": 10791
+          "line": 282,
+          "position": 10874
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 266,
+        "start": 267,
         "startLoc": {
           "column": 85,
-          "line": 266,
-          "position": 10225
+          "line": 267,
+          "position": 10308
         }
       },
       "tokens": 63
@@ -5190,18 +5228,18 @@
       "kind": "exact",
       "lines": 17,
       "secondFile": {
-        "end": 311,
+        "end": 312,
         "endLoc": {
           "column": 28,
-          "line": 311,
-          "position": 12099
+          "line": 312,
+          "position": 12182
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 295,
+        "start": 296,
         "startLoc": {
           "column": 78,
-          "line": 295,
-          "position": 11470
+          "line": 296,
+          "position": 11553
         }
       },
       "tokens": 73
@@ -5266,18 +5304,18 @@
       "kind": "exact",
       "lines": 26,
       "secondFile": {
-        "end": 337,
+        "end": 338,
         "endLoc": {
           "column": 33,
-          "line": 337,
-          "position": 13025
+          "line": 338,
+          "position": 13108
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 312,
+        "start": 313,
         "startLoc": {
           "column": 55,
-          "line": 312,
-          "position": 12195
+          "line": 313,
+          "position": 12278
         }
       },
       "tokens": 126
@@ -5380,18 +5418,18 @@
       "kind": "exact",
       "lines": 14,
       "secondFile": {
-        "end": 431,
+        "end": 432,
         "endLoc": {
           "column": 33,
-          "line": 431,
-          "position": 17688
+          "line": 432,
+          "position": 17754
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 418,
+        "start": 419,
         "startLoc": {
           "column": 38,
-          "line": 418,
-          "position": 17106
+          "line": 419,
+          "position": 17172
         }
       },
       "tokens": 50
@@ -5456,18 +5494,18 @@
       "kind": "exact",
       "lines": 14,
       "secondFile": {
-        "end": 558,
+        "end": 559,
         "endLoc": {
           "column": 9,
-          "line": 558,
-          "position": 23389
+          "line": 559,
+          "position": 23455
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 545,
+        "start": 546,
         "startLoc": {
           "column": 88,
-          "line": 545,
-          "position": 23012
+          "line": 546,
+          "position": 23078
         }
       },
       "tokens": 54
@@ -5570,18 +5608,18 @@
       "kind": "exact",
       "lines": 18,
       "secondFile": {
-        "end": 682,
+        "end": 683,
         "endLoc": {
           "column": 19,
-          "line": 682,
-          "position": 29080
+          "line": 683,
+          "position": 29129
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 665,
+        "start": 666,
         "startLoc": {
           "column": 19,
-          "line": 665,
-          "position": 28395
+          "line": 666,
+          "position": 28444
         }
       },
       "tokens": 61
@@ -5608,18 +5646,18 @@
       "kind": "exact",
       "lines": 23,
       "secondFile": {
-        "end": 717,
+        "end": 718,
         "endLoc": {
           "column": 9,
-          "line": 717,
-          "position": 30369
+          "line": 718,
+          "position": 30418
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 695,
+        "start": 696,
         "startLoc": {
           "column": 37,
-          "line": 695,
-          "position": 29620
+          "line": 696,
+          "position": 29669
         }
       },
       "tokens": 88
@@ -5646,18 +5684,18 @@
       "kind": "exact",
       "lines": 8,
       "secondFile": {
-        "end": 746,
+        "end": 747,
         "endLoc": {
           "column": 15,
-          "line": 746,
-          "position": 31683
+          "line": 747,
+          "position": 31732
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 739,
+        "start": 740,
         "startLoc": {
           "column": 42,
-          "line": 739,
-          "position": 31381
+          "line": 740,
+          "position": 31430
         }
       },
       "tokens": 60
@@ -7184,18 +7222,18 @@
     },
     {
       "firstFile": {
-        "end": 93,
+        "end": 94,
         "endLoc": {
           "column": 7,
-          "line": 93,
-          "position": 3062
+          "line": 94,
+          "position": 3145
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 78,
+        "start": 79,
         "startLoc": {
           "column": 2,
-          "line": 78,
-          "position": 2650
+          "line": 79,
+          "position": 2733
         }
       },
       "format": "jsx",
@@ -7222,18 +7260,18 @@
     },
     {
       "firstFile": {
-        "end": 222,
+        "end": 223,
         "endLoc": {
           "column": 26,
-          "line": 222,
-          "position": 8449
+          "line": 223,
+          "position": 8532
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 205,
+        "start": 206,
         "startLoc": {
           "column": 15,
-          "line": 205,
-          "position": 7814
+          "line": 206,
+          "position": 7897
         }
       },
       "format": "jsx",
@@ -7260,18 +7298,18 @@
     },
     {
       "firstFile": {
-        "end": 242,
+        "end": 243,
         "endLoc": {
           "column": 54,
-          "line": 242,
-          "position": 9332
+          "line": 243,
+          "position": 9415
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 224,
+        "start": 225,
         "startLoc": {
           "column": 80,
-          "line": 224,
-          "position": 8628
+          "line": 225,
+          "position": 8711
         }
       },
       "format": "jsx",
@@ -7298,18 +7336,18 @@
     },
     {
       "firstFile": {
-        "end": 281,
+        "end": 282,
         "endLoc": {
           "column": 34,
-          "line": 281,
-          "position": 10791
+          "line": 282,
+          "position": 10874
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 266,
+        "start": 267,
         "startLoc": {
           "column": 54,
-          "line": 266,
-          "position": 10194
+          "line": 267,
+          "position": 10277
         }
       },
       "format": "jsx",
@@ -7318,36 +7356,36 @@
       "kind": "exact",
       "lines": 16,
       "secondFile": {
-        "end": 310,
+        "end": 311,
         "endLoc": {
           "column": 34,
-          "line": 310,
-          "position": 12036
+          "line": 311,
+          "position": 12119
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 295,
+        "start": 296,
         "startLoc": {
           "column": 47,
-          "line": 295,
-          "position": 11439
+          "line": 296,
+          "position": 11522
         }
       },
       "tokens": 72
     },
     {
       "firstFile": {
-        "end": 583,
+        "end": 584,
         "endLoc": {
           "column": 58,
-          "line": 583,
-          "position": 24540
+          "line": 584,
+          "position": 24606
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 564,
+        "start": 565,
         "startLoc": {
           "column": 42,
-          "line": 564,
-          "position": 23696
+          "line": 565,
+          "position": 23762
         }
       },
       "format": "jsx",
@@ -7374,18 +7412,18 @@
     },
     {
       "firstFile": {
-        "end": 816,
+        "end": 817,
         "endLoc": {
           "column": 34,
-          "line": 816,
-          "position": 34771
+          "line": 817,
+          "position": 34820
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 797,
+        "start": 798,
         "startLoc": {
           "column": 49,
-          "line": 797,
-          "position": 34055
+          "line": 798,
+          "position": 34104
         }
       },
       "format": "jsx",
@@ -7394,18 +7432,18 @@
       "kind": "exact",
       "lines": 20,
       "secondFile": {
-        "end": 907,
+        "end": 908,
         "endLoc": {
           "column": 34,
-          "line": 907,
-          "position": 38700
+          "line": 908,
+          "position": 38749
         },
         "name": "\\\\?\\D:\\AnhHuy\\Code\\Project\\BookStore\\bookstore_fe\\src\\components\\manager\\ManagerReviews.jsx",
-        "start": 888,
+        "start": 889,
         "startLoc": {
           "column": 52,
-          "line": 888,
-          "position": 37984
+          "line": 889,
+          "position": 38033
         }
       },
       "tokens": 81
@@ -8134,56 +8172,56 @@
     }
   ],
   "statistics": {
-    "detectionDate": "2026-12-29T16:07:20.268Z",
+    "detectionDate": "2026-12-30T02:49:21.050Z",
     "formats": {
       "java": {
         "clones": 83,
         "duplicatedLines": 899,
         "duplicatedTokens": 8799,
-        "lines": 9201,
+        "lines": 9261,
         "newClones": 0,
         "newDuplicatedLines": 0,
-        "percentage": 9.770677100315183,
-        "percentageTokens": 14.389442182210665,
+        "percentage": 9.707375013497463,
+        "percentageTokens": 14.28919419273117,
         "sources": 102,
-        "tokens": 61149
+        "tokens": 61578
       },
       "javascript": {
-        "clones": 25,
-        "duplicatedLines": 556,
-        "duplicatedTokens": 2808,
-        "lines": 8908,
+        "clones": 26,
+        "duplicatedLines": 568,
+        "duplicatedTokens": 2900,
+        "lines": 8962,
         "newClones": 0,
         "newDuplicatedLines": 0,
-        "percentage": 6.241580601706332,
-        "percentageTokens": 5.928303002153443,
+        "percentage": 6.337871010935059,
+        "percentageTokens": 6.07813547954393,
         "sources": 58,
-        "tokens": 47366
+        "tokens": 47712
       },
       "jsx": {
         "clones": 106,
         "duplicatedLines": 1440,
         "duplicatedTokens": 9071,
-        "lines": 27509,
+        "lines": 27572,
         "newClones": 0,
         "newDuplicatedLines": 0,
-        "percentage": 5.234650478025373,
-        "percentageTokens": 6.229141201192127,
+        "percentage": 5.222689685187872,
+        "percentageTokens": 6.224055001681064,
         "sources": 59,
-        "tokens": 145622
+        "tokens": 145741
       }
     },
     "total": {
-      "clones": 214,
-      "duplicatedLines": 2895,
-      "duplicatedTokens": 20678,
-      "lines": 45618,
+      "clones": 215,
+      "duplicatedLines": 2907,
+      "duplicatedTokens": 20770,
+      "lines": 45795,
       "newClones": 0,
       "newDuplicatedLines": 0,
-      "percentage": 6.346179139813232,
-      "percentageTokens": 8.136556266895415,
+      "percentage": 6.347854569276122,
+      "percentageTokens": 8.144107971187816,
       "sources": 219,
-      "tokens": 254137
+      "tokens": 255031
     }
   }
 }
