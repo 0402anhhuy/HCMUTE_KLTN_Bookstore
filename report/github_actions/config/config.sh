@@ -1,9 +1,10 @@
+
 # ====== GITHUB ACTIONS CI/CD AUDIT CONFIG ======
 
-# GitHub repository: OWNER/REPOSITORY
+# GitHub repository
 : "${REPO:=0402anhhuy/HCMUTE_KLTN_Bookstore}"
 
-# Workflow filter
+# Analyze all workflows
 : "${CI_WORKFLOWS_REGEX:=.*}"
 
 # CI/CD category filters
@@ -13,10 +14,11 @@
 : "${RENDER_REGEX:=Render|Docker}"
 
 # Optional date filters (YYYY-MM-DD)
-# Empty = all available dates
+# Empty means all available workflow runs
 : "${SINCE_DATE:=}"
 : "${UNTIL_DATE:=}"
 
 # Output report
-: "${REPORT_FILE:=github-actions-report.md}"
+: "${REPORT_FILE:=report/github_actions/results/github-actions-report.md}"
 
+# ==============================================

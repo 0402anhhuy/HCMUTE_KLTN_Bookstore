@@ -1,0 +1,10 @@
+Module,Line Coverage (%),Branch Coverage (%),Function Coverage (%)
+"bookCardPricing.js",89.39,85.19,100.00
+"catalogFilterUrl.js",100.00,90.63,100.00
+"productReviews.js",100.00,71.43,100.00
+"notificationRealtime.js",97.37,80.00,100.00
+"couponDiscount.js",95.74,66.67,100.00
+"pagination.js",100.00,40.00,100.00
+"productImages.js",100.00,86.11,100.00
+"productPricing.js",82.46,53.15,95.00
+"ALL SELECTED MODULES",91.62,69.49,98.36

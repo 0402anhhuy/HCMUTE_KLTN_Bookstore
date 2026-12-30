@@ -46,7 +46,18 @@ New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 if ($SkipTests -ne 1) {
     if (-not $DbPassword) {
         if ($env:TEST_DB_PASSWORD) { $DbPassword = $env:TEST_DB_PASSWORD }
-        else { throw "Chua co mat khau MySQL. Set `$env:TEST_DB_PASSWORD hoac truyen -DbPassword." }
+        else {
+            $profileEnv = Join-Path $env:USERPROFILE '.bookstore\profile.env'
+            if (Test-Path $profileEnv) {
+                foreach ($line in Get-Content $profileEnv) {
+                    if ($line -match '^\s*#|^\s*$') { continue }
+                    if ($line -match '^([^=]+)=(.*)$' -and $Matches[1] -eq 'TEST_DB_PASSWORD') { $DbPassword = $Matches[2].Trim() }
+                }
+            }
+            if (-not $DbPassword) {
+                throw "Chua co mat khau MySQL. Set `$env:TEST_DB_PASSWORD, tao $env:USERPROFILE\.bookstore\profile.env hoac truyen -DbPassword."
+            }
+        }
     }
     $env:TEST_DB_URL = $DbUrl
     $env:TEST_DB_USERNAME = $DbUsername
