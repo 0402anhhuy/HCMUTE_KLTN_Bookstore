@@ -65,6 +65,11 @@ export function getRealtimeNotificationActions(notification, currentUser) {
             name: "product-updated",
             detail: { productId: refId },
         });
+    } else if (notification.referenceType === "reviews") {
+        events.push({
+            name: "review-updated",
+            detail: { reviewId: refId },
+        });
     }
 
     return { shouldDeliver: true, events };

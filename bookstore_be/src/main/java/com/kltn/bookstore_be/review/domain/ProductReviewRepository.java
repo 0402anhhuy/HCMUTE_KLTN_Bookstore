@@ -6,6 +6,7 @@ import java.util.List;
 
 @Repository
 public interface ProductReviewRepository extends JpaRepository<ProductReview, Long> {
+    List<ProductReview> findAllByOrderByReviewedAtDescIdDesc();
     List<ProductReview> findByProductIdAndStatusOrderByReviewedAtDesc(Long productId, ProductReview.ReviewStatus status);
     boolean existsByUserIdAndProductIdAndOrderId(Long userId, Long productId, Long orderId);
     boolean existsByUserId(Long userId);

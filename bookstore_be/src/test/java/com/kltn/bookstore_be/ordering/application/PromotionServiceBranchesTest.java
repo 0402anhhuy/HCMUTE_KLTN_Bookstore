@@ -194,24 +194,49 @@ class PromotionServiceBranchesTest {
     }
 
     @Test
-    @DisplayName("getPromotionReport counts only non-cancelled/non-refunded orders and missing promotion throws")
+    @DisplayName("getPromotionReport counts only non-cancelled/non-refunded orders, returns order summaries newest first, and missing promotion throws")
     void getPromotionReport_countsValidOrders() {
         when(promotionRepository.findById(99L)).thenReturn(Optional.empty());
         assertThrows(RuntimeException.class, () -> promotionService.getPromotionReport(99L));
 
+        User customerA = User.builder().id(10L).fullName("Nguyen Van A").build();
+        User customerB = User.builder().id(11L).fullName("Tran Thi B").build();
+        LocalDateTime olderTime = now().minusHours(2);
+        LocalDateTime newerTime = now().minusMinutes(10);
+
         Promotion promotion = Promotion.builder().id(1L).title("Sale").build();
         when(promotionRepository.findById(1L)).thenReturn(Optional.of(promotion));
         when(orderRepository.findByPromotionId(1L)).thenReturn(List.of(
-                Order.builder().status(Order.OrderStatus.delivered).finalAmount(BigDecimal.valueOf(100000)).build(),
-                Order.builder().status(Order.OrderStatus.cancelled).finalAmount(BigDecimal.valueOf(50000)).build(),
-                Order.builder().status(Order.OrderStatus.cancel_requested).finalAmount(BigDecimal.valueOf(70000)).build(),
-                Order.builder().status(Order.OrderStatus.refunded).finalAmount(BigDecimal.valueOf(80000)).build(),
-                Order.builder().status(Order.OrderStatus.pending).finalAmount(null).build()
+                Order.builder().id(101L).user(customerA).status(Order.OrderStatus.delivered)
+                        .paymentMethod(Order.PaymentMethod.VNPAY).finalAmount(BigDecimal.valueOf(100000))
+                        .createdAt(olderTime).build(),
+                Order.builder().id(102L).user(customerB).status(Order.OrderStatus.cancelled)
+                        .paymentMethod(Order.PaymentMethod.COD).finalAmount(BigDecimal.valueOf(50000))
+                        .createdAt(newerTime).build(),
+                Order.builder().id(103L).user(customerA).status(Order.OrderStatus.cancel_requested)
+                        .finalAmount(BigDecimal.valueOf(70000)).createdAt(olderTime.plusMinutes(5)).build(),
+                Order.builder().id(104L).user(customerA).status(Order.OrderStatus.refunded)
+                        .finalAmount(BigDecimal.valueOf(80000)).createdAt(olderTime.plusMinutes(10)).build(),
+                Order.builder().id(105L).user(customerB).status(Order.OrderStatus.pending)
+                        .paymentMethod(Order.PaymentMethod.COD).finalAmount(null)
+                        .createdAt(newerTime.minusMinutes(1)).build()
         ));
 
         PromotionReportResponse report = promotionService.getPromotionReport(1L);
         assertEquals(2L, report.getTotalUses());
         assertEquals(BigDecimal.valueOf(100000), report.getTotalRevenue());
         assertSame(promotion, report.getPromotion());
+        assertEquals(5, report.getOrders().size());
+        assertEquals(102L, report.getOrders().get(0).getId());
+        assertEquals("Tran Thi B", report.getOrders().get(0).getCustomerName());
+        assertEquals("cancelled", report.getOrders().get(0).getStatus());
+        assertEquals("COD", report.getOrders().get(0).getPaymentMethod());
+        assertFalse(report.getOrders().get(0).isCountedInRevenue());
+        assertEquals(105L, report.getOrders().get(1).getId());
+        assertTrue(report.getOrders().get(1).isCountedInRevenue());
+        assertEquals(101L, report.getOrders().get(4).getId());
+        assertEquals("Nguyen Van A", report.getOrders().get(4).getCustomerName());
+        assertEquals(BigDecimal.valueOf(100000), report.getOrders().get(4).getFinalAmount());
+        assertTrue(report.getOrders().get(4).isCountedInRevenue());
     }
 }

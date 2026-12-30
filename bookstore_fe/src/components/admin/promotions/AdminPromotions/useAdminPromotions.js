@@ -122,6 +122,7 @@ export const useAdminPromotions = () => {
             await promotionService.createPromotion(payload);
             showToast("Tạo chương trình khuyến mãi thành công", "success");
             setIsAddModalOpen(false);
+            setCurrentPage(1);
             await loadPromotions();
         } catch (error) {
             console.error("Lỗi tạo promotion", error);

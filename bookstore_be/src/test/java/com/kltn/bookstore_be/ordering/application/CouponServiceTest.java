@@ -51,14 +51,19 @@ class CouponServiceTest {
     }
 
     @Test
-    @DisplayName("Truy vấn danh sách coupon theo user và tất cả coupon")
+    @DisplayName("Truy vấn danh sách coupon theo user và tất cả coupon sắp xếp mới nhất trước")
     void queryCoupons_returnsExpectedLists() {
-        Coupon coupon = Coupon.builder().id(1L).code("SALE10").build();
-        when(couponRepository.findByUserIdOrUserIsNull(5L)).thenReturn(List.of(coupon));
-        when(couponRepository.findAll()).thenReturn(List.of(coupon));
+        Coupon older = Coupon.builder().id(1L).code("SALE10").build();
+        Coupon newer = Coupon.builder().id(2L).code("NEW20").build();
+        when(couponRepository.findByUserIdOrUserIsNull(5L)).thenReturn(List.of(older));
+        when(couponRepository.findAllByOrderByIdDesc()).thenReturn(List.of(newer, older));
 
         assertEquals(1, couponService.getCouponsForUser(5L).size());
-        assertEquals(1, couponService.getAllCoupons().size());
+        List<Coupon> allCoupons = couponService.getAllCoupons();
+        assertEquals(2, allCoupons.size());
+        assertEquals(2L, allCoupons.get(0).getId());
+        assertEquals(1L, allCoupons.get(1).getId());
+        verify(couponRepository).findAllByOrderByIdDesc();
     }
 
     @Test

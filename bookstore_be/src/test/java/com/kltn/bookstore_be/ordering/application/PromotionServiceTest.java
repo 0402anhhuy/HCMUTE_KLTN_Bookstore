@@ -79,13 +79,16 @@ class PromotionServiceTest {
                 .status(Promotion.PromotionStatus.PENDING)
                 .build();
 
-        when(promotionRepository.findAll()).thenReturn(List.of(overdueActive, duePending));
+        when(promotionRepository.findAllByOrderByIdDesc()).thenReturn(List.of(duePending, overdueActive));
         when(orderRepository.findByPromotionId(any())).thenReturn(List.of());
 
         List<Promotion> result = promotionService.getAllPromotions();
 
-        assertEquals(Promotion.PromotionStatus.EXPIRED, result.get(0).getStatus());
-        assertEquals(Promotion.PromotionStatus.ACTIVE, result.get(1).getStatus());
+        assertEquals(2L, result.get(0).getId());
+        assertEquals(Promotion.PromotionStatus.ACTIVE, result.get(0).getStatus());
+        assertEquals(1L, result.get(1).getId());
+        assertEquals(Promotion.PromotionStatus.EXPIRED, result.get(1).getStatus());
+        verify(promotionRepository).findAllByOrderByIdDesc();
         verify(promotionRepository).saveAll(anyList());
     }
 

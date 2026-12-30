@@ -328,13 +328,14 @@ class ReviewServiceTest {
     class GetAllReviewsTests {
 
         @Test
-        @DisplayName("Lấy tất cả đánh giá")
-        void getAllReviews_returnsList() {
-            when(reviewRepository.findAll()).thenReturn(List.of(sampleReview));
+        @DisplayName("Lấy tất cả đánh giá sắp xếp mới nhất trước")
+        void getAllReviews_returnsListOrderedByNewestFirst() {
+            when(reviewRepository.findAllByOrderByReviewedAtDescIdDesc()).thenReturn(List.of(sampleReview));
 
             List<ProductReview> result = reviewService.getAllReviews();
 
             assertEquals(1, result.size());
+            verify(reviewRepository).findAllByOrderByReviewedAtDescIdDesc();
         }
     }
 }
